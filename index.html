@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="sport%20examples/web-optimized/IMG_2018.webp" fetchpriority="high" type="image/webp">
+<link rel="preload" as="image" href="sport%20examples/web-optimized/IMG_2018.webp" fetchpriority="high" type="image/webp" media="(min-width:481px)">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 
@@ -769,7 +769,7 @@ footer{
 
 <!-- HERO -->
 <section id="hero">
-  <div class="hero-img" aria-hidden="true"><picture><source srcset="sport%20examples/web-optimized/IMG_2018.webp" type="image/webp"><img src="sport%20examples/web-optimized/IMG_2018.jpg" alt="" loading="eager" fetchpriority="high" width="1135" height="1280"></picture></div>
+  <div class="hero-img" aria-hidden="true"><picture><source media="(min-width:481px)" srcset="sport%20examples/web-optimized/IMG_2018.webp" type="image/webp"><source media="(min-width:481px)" srcset="sport%20examples/web-optimized/IMG_2018.jpg"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" loading="eager" fetchpriority="high" width="1135" height="1280"></picture></div>
   <p class="hero-kicker" data-i18n="hero.kicker">Montréal</p>
   <h1 class="hero-title">
     <div class="hero-title-bottom">
@@ -848,8 +848,8 @@ footer{
   </div>
 
   <div class="tabs-row">
-    <button class="tab-btn active" data-tab="sport" data-i18n="services.tab.sport">Sport</button>
-    <button class="tab-btn" data-tab="events" data-i18n="services.tab.events">Events</button>
+    <button class="tab-btn active" data-tab="events" data-i18n="services.tab.events">Events</button>
+    <button class="tab-btn" data-tab="sport" data-i18n="services.tab.sport">Sport</button>
     <button class="tab-btn" data-tab="portraits" data-i18n="services.tab.portraits">People</button>
     <button class="tab-btn" data-tab="commercial" data-i18n="services.tab.commercial">Commercial</button>
   </div>
@@ -885,7 +885,7 @@ footer{
     </div>
   </div>
 
-  <div class="tab-content" id="tab-events">
+  <div class="tab-content active" id="tab-events">
     <div class="tab-top">
       <h3 class="tab-title" data-i18n="services.events.title">EVENTS</h3>
       <a href="#contact" class="tab-cta magnetic" data-i18n="services.enquire">Enquire Now →</a>
@@ -915,7 +915,7 @@ footer{
     </div>
   </div>
 
-  <div class="tab-content active" id="tab-sport">
+  <div class="tab-content" id="tab-sport">
     <div class="tab-top">
       <h3 class="tab-title" data-i18n="services.sport.title">SPORT</h3>
       <a href="#contact" class="tab-cta magnetic" data-i18n="services.enquire">Enquire Now →</a>
@@ -1105,25 +1105,27 @@ footer{
 
 
 <script>
-// ── CURSOR ──
-const cursor = document.getElementById('cursor');
-const ring = document.getElementById('cursor-ring');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{
-  mx=e.clientX;my=e.clientY;
-  cursor.style.left=mx+'px';cursor.style.top=my+'px';
-});
-(function animRing(){
-  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
-  ring.style.left=rx+'px';ring.style.top=ry+'px';
-  requestAnimationFrame(animRing);
-})();
-document.querySelectorAll('a,button,[role="button"],.process-trigger,.tab-btn').forEach(el=>{
-  el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-hover'));
-  el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-hover'));
-});
-document.addEventListener('mousedown',()=>document.body.classList.add('cursor-active'));
-document.addEventListener('mouseup',()=>document.body.classList.remove('cursor-active'));
+// ── CURSOR ── (skip entirely on touch/no-hover devices — CSS already hides #cursor/#cursor-ring there, this stops the perpetual rAF loop from running for nothing)
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{
+    mx=e.clientX;my=e.clientY;
+    cursor.style.left=mx+'px';cursor.style.top=my+'px';
+  });
+  (function animRing(){
+    rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+    ring.style.left=rx+'px';ring.style.top=ry+'px';
+    requestAnimationFrame(animRing);
+  })();
+  document.querySelectorAll('a,button,[role="button"],.process-trigger,.tab-btn').forEach(el=>{
+    el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-hover'));
+  });
+  document.addEventListener('mousedown',()=>document.body.classList.add('cursor-active'));
+  document.addEventListener('mouseup',()=>document.body.classList.remove('cursor-active'));
+}
 
 // ── SCROLL PROGRESS ──
 const bar = document.getElementById('progress-bar');
