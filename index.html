@@ -151,7 +151,7 @@ hr{border:none;border-top:1px solid var(--rule);margin:0;}
   position:relative;
   isolation:isolate;
 }
-.hero-img img,.featured-img img{
+.hero-img img{
   width:100%;height:100%;object-fit:cover;display:block;
 }
 .hero-img{
@@ -303,71 +303,82 @@ hr{border:none;border-top:1px solid var(--rule);margin:0;}
 }
 .section-container{padding:0 3rem;max-width:1600px;margin:0 auto;}
 
-/* ── FEATURED STRIP ── */
-#featured-strip{padding:4rem 3rem 5rem;max-width:1600px;margin:0 auto;}
-.featured-strip-grid{
-  display:grid;
-  grid-template-columns:.8fr 1fr 1.35fr 1fr .8fr;
-  gap:1rem;align-items:end;
-}
-.featured-img{overflow:hidden;position:relative;}
-.featured-img img{transition:transform .6s ease;}
-.featured-img:hover img{transform:scale(1.05);}
-.featured-cap{
-  display:block;margin-top:.5rem;
-  font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;
-  color:var(--mid);
-}
-/* the offsets are transforms, not margins: the row stays bottom-aligned
-   in layout and the frames sit off the line like prints on a lightbox */
-.featured-item{display:block;}
-.featured-img-a{aspect-ratio:3/4;}
-.featured-item-a{transform:translateY(-2.5rem);}
-.featured-img-b{aspect-ratio:4/5;}
-.featured-item-b{transform:translateY(1.5rem);}
-.featured-img-c{
-  aspect-ratio:4/5;
-  box-shadow:0 18px 40px rgba(0,0,0,.4);
-  position:relative;z-index:2;
-}
-.featured-item-c{transform:translateY(-3.5rem);}
-.featured-img-d{aspect-ratio:4/5;}
-.featured-item-d{transform:translateY(2rem);}
-.featured-img-e{aspect-ratio:4/3;}
-.featured-item-e{transform:translateY(-1rem);}
-
-/* ── PHOTO BAND (full-bleed contact sheet in motion) ── */
-.photo-band{
-  --band-h:clamp(140px,17vw,240px);
+/* ── REEL (the contact sheet curved into a drum) ──
+   Eighteen prints pinned around a cylinder. One float in JS (`pos`) drives
+   every frame; depth, scale and overlap fall out of real perspective instead
+   of being faked with per-card scale values. CSS owns the shell, the shading
+   and the flat fallback — nothing else. */
+#reel{
+  /* height drives the print size, but a 3:2 frame at full height can outgrow a
+     narrow viewport and swallow its own neighbours — so cap it against width too */
+  --reel-h:min(clamp(200px,36vh,430px),46vw);
   position:relative;
   border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
   margin:3.5rem 0;
 }
-.band-head{
-  display:flex;justify-content:space-between;align-items:baseline;
-  padding:.7rem 3rem;
-  border-bottom:1px solid var(--rule);
+.reel-head{
+  display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  padding:.7rem 3rem;border-bottom:1px solid var(--rule);
 }
-.band-label,.band-count{
-  font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;
-  color:var(--mid);
+.reel-label,.reel-hint{
+  font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--mid);
 }
-.band-viewport{overflow:hidden;}
-.band-track{
-  display:flex;gap:.4rem;width:max-content;
-  animation:band-scroll 75s linear infinite;
-  will-change:transform;
+.reel-stage{
+  position:relative;
+  height:calc(var(--reel-h) + 4rem);
+  perspective:1500px;
+  overflow:hidden;
+  touch-action:pan-y;
+  cursor:grab;
 }
-.photo-band[data-dir="reverse"] .band-track{animation-direction:reverse;}
-.photo-band:hover .band-track,
-.photo-band:focus-within .band-track{animation-play-state:paused;}
-@keyframes band-scroll{from{transform:translate3d(0,0,0);}to{transform:translate3d(-50%,0,0);}}
-.band-frame{
-  flex:0 0 auto;position:relative;overflow:hidden;
-  height:var(--band-h);width:calc(var(--band-h)*1.45);
+.reel-stage.is-dragging{cursor:grabbing;}
+.reel-stage:focus-visible{outline:1px solid var(--accent);outline-offset:-4px;}
+.reel-drum{position:absolute;inset:0;transform-style:preserve-3d;}
+/* the prints run off both ends: fade the edges so the drum reads as continuing
+   past the stage rather than being cut by it */
+.reel-stage::before,.reel-stage::after{
+  content:'';position:absolute;top:0;bottom:0;width:clamp(40px,9vw,130px);
+  z-index:5;pointer-events:none;
 }
-.band-frame.is-portrait{width:calc(var(--band-h)*.72);}
-.band-frame img{width:100%;height:100%;object-fit:cover;display:block;}
+.reel-stage::before{left:0;background:linear-gradient(to right,var(--bg),transparent);}
+.reel-stage::after{right:0;background:linear-gradient(to left,var(--bg),transparent);}
+.reel-frame{
+  position:absolute;top:50%;left:50%;margin:0;
+  height:var(--reel-h);width:calc(var(--reel-h) * var(--ar,1));
+  backface-visibility:hidden;
+}
+/* The frame carries transforms and nothing else. opacity and filter both flatten
+   an element out of its parent's preserve-3d context, which costs the drum its
+   depth sorting, so all the shading rides on the print inside instead. */
+.reel-frame picture{display:block;width:100%;height:100%;}
+.reel-frame img{
+  width:100%;height:100%;object-fit:cover;display:block;background:var(--light);
+  outline:1px solid var(--rule);outline-offset:-1px;
+}
+/* photographs vary wildly in their own luminance, so recession can't rely on the
+   image alone — the print in front gets the page's own hairline to claim the eye */
+.reel-frame.is-front img{outline-color:var(--fg);}
+
+.reel-rail{
+  display:flex;align-items:center;gap:1.1rem;
+  padding:.8rem 3rem;border-top:1px solid var(--rule);
+}
+.reel-nav{
+  flex:0 0 auto;width:2.1rem;height:2.1rem;
+  background:none;border:1px solid var(--rule);color:var(--fg);
+  font-size:1.05rem;line-height:1;cursor:pointer;
+  transition:background .25s ease,color .25s ease,border-color .25s ease;
+}
+.reel-nav:hover{background:var(--fg);color:var(--bg);border-color:var(--fg);}
+.reel-count{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.24em;color:var(--mid);
+}
+.reel-count b{font-weight:400;color:var(--accent);}
+.reel-cat{
+  margin-left:auto;
+  font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--cat,var(--mid));transition:color .45s ease;
+}
 
 /* ── SERVICES TABS ── */
 #services{padding:3rem 0;}
@@ -605,8 +616,7 @@ footer{
 /* ── FRAME EDGE ──
    dark photographs on a black field lose their own edges; a hairline
    inside the frame gives every print a boundary without adding depth */
-.gallery-thumb,.band-frame,.hero-sheet-frame,.contact-strip-frame,
-.featured-img{
+.gallery-thumb,.hero-sheet-frame,.contact-strip-frame{
   outline:1px solid var(--rule);
   outline-offset:-1px;
 }
@@ -741,9 +751,8 @@ footer{
   .tab-includes-col{padding:1.5rem 1.5rem;}
   .tab-gallery{padding:0 1.5rem 1.5rem;}
 
-  #featured-strip{padding:2rem 1.5rem 2.5rem;}
-  .featured-strip-grid{grid-template-columns:1fr 1fr;gap:.75rem;}
-  .featured-item{transform:none;}
+  .reel-head,.reel-rail{padding-left:1.5rem;padding-right:1.5rem;}
+  .reel-hint{display:none;}
 
   /* hero sheet: three frames is enough evidence on a phone */
   .hero-sheet{grid-template-columns:repeat(3,1fr);margin-top:1.5rem;}
@@ -754,10 +763,6 @@ footer{
   .gallery-thumb.is-feature{grid-column:1/3;grid-row:auto;aspect-ratio:4/3;}
   .gallery-thumb.is-stack,.gallery-thumb.is-third{grid-column:span 1;aspect-ratio:4/3;}
   .gallery-thumb:last-child{grid-column:span 2;aspect-ratio:2/1;}
-
-  /* photo bands */
-  .band-head{padding:.7rem 1.5rem;}
-  .band-count{display:none;}
 
   /* process */
   .process-trigger{padding-left:1.5rem;padding-right:1.5rem;gap:1.5rem;}
@@ -790,13 +795,22 @@ footer{
   .reveal{transition:none;opacity:1;transform:none;}
   .hero-title-top-word,.hero-title-by,.hero-title-main,.hero-title-inner{animation:none!important;transform:none!important;}
   .process-body,.gallery-grid{transition:none;}
-  .gallery-thumb:hover img,.featured-img:hover img,
+  .gallery-thumb:hover img,
   .hero-sheet-frame:hover img,.contact-strip-frame:hover img{transform:none;}
   #typewriter-text::after{animation:none;}
   .availability-dot{animation:none;}
-  /* bands stop moving and become a hand-scrolled contact sheet instead */
-  .band-track{animation:none;}
-  .photo-band{overflow-x:auto;}
+  /* the drum unrolls: no perspective, no motion, just a sheet you push by hand */
+  .reel-stage::before,.reel-stage::after{display:none;}
+  .reel-stage{perspective:none;height:auto;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;padding:1.5rem 3rem;cursor:default;}
+  .reel-drum{position:relative;inset:auto;display:flex;gap:.5rem;transform-style:flat;}
+  .reel-frame{position:relative;top:auto;left:auto;flex:0 0 auto;
+    scroll-snap-align:center;
+    transform:none!important;visibility:visible!important;}
+  .reel-frame img{filter:none!important;opacity:1!important;}
+  /* the drum's script is off, so its controls would be dead buttons —
+     the sheet scrolls natively instead */
+  .reel-rail,.reel-hint{display:none;}
   .frame-meta{transition:none;opacity:1;transform:none;}
 }
 
@@ -862,50 +876,39 @@ footer{
   </div>
 </section>
 
-<!-- PHOTO BAND — A -->
-<section class="photo-band" data-dir="forward" aria-label="Selected work">
-  <div class="band-head">
-    <span class="band-label" data-i18n="band.a">Contact sheet — Sport / Events / People</span>
-    <span class="band-count">09 / 18</span>
+<!-- REEL -->
+<section id="reel" aria-label="Selected work">
+  <div class="reel-head">
+    <span class="reel-label" data-i18n="reel.label">Contact sheet — Sport / Events / People</span>
+    <span class="reel-hint" data-i18n="reel.hint">Drag to turn</span>
   </div>
-  <div class="band-viewport">
-  <div class="band-track" data-lb-group="band-a">
-    <figure class="band-frame js-lb"><picture><source srcset="sport%20examples/web-optimized/IMG_2018.webp" type="image/webp"><img src="sport%20examples/web-optimized/IMG_2018.jpg" alt="Sport photograph" loading="lazy" width="1135" height="1280"></picture></figure>
-    <figure class="band-frame js-lb"><picture><source srcset="event%20examples/web-optimized/DSCF9492.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9492.jpg" alt="Event photograph" loading="lazy" width="1280" height="854"></picture></figure>
-    <figure class="band-frame is-portrait js-lb"><picture><source srcset="people%20examples/web-optimized/DSCF2055.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2055.jpg" alt="Portrait photograph" loading="lazy" width="720" height="1280"></picture></figure>
-    <figure class="band-frame js-lb"><picture><source srcset="sport%20examples/web-optimized/DSCF4981.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF4981.jpg" alt="Sport photograph" loading="lazy" width="1280" height="1021"></picture></figure>
-    <figure class="band-frame js-lb"><picture><source srcset="event%20examples/web-optimized/DSCF0115%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF0115%20copy.jpg" alt="Event photograph" loading="lazy" width="1280" height="854"></picture></figure>
-    <figure class="band-frame is-portrait js-lb"><picture><source srcset="sport%20examples/web-optimized/DSCF5056.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF5056.jpg" alt="Sport photograph" loading="lazy" width="720" height="1280"></picture></figure>
-    <figure class="band-frame js-lb"><picture><source srcset="people%20examples/web-optimized/DSCF8578%20copy.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF8578%20copy.jpg" alt="Portrait photograph" loading="lazy" width="1280" height="854"></picture></figure>
-    <figure class="band-frame js-lb"><picture><source srcset="event%20examples/web-optimized/DSCF9794%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9794%20copy.jpg" alt="Event photograph" loading="lazy" width="1280" height="854"></picture></figure>
-    <figure class="band-frame is-portrait js-lb"><picture><source srcset="people%20examples/web-optimized/DSCF2981.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2981.jpg" alt="Portrait photograph" loading="lazy" width="720" height="1280"></picture></figure>
+  <div class="reel-stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Eighteen photographs, use the arrow keys to turn">
+    <div class="reel-drum" data-lb-group="reel">
+      <figure class="reel-frame js-lb" style="--ar:0.887" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/IMG_2018.webp" type="image/webp"><img src="sport%20examples/web-optimized/IMG_2018.jpg" alt="Sport photograph" loading="eager" fetchpriority="low" width="1135" height="1280"></picture></figure>
+      <figure class="reel-frame js-lb" style="--ar:1.499" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF9492.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9492.jpg" alt="Event photograph" loading="eager" fetchpriority="low" width="1280" height="854"></picture></figure>
+      <figure class="reel-frame js-lb" style="--ar:0.62" data-cat="PPL"><picture><source srcset="people%20examples/web-optimized/DSCF2055.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2055.jpg" alt="Portrait photograph" loading="eager" fetchpriority="low" width="720" height="1280"></picture></figure>
+      <figure class="reel-frame js-lb" style="--ar:1.254" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/DSCF4981.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF4981.jpg" alt="Sport photograph" loading="lazy" width="1280" height="1021"></picture></figure>
+      <figure class="reel-frame js-lb" style="--ar:1.499" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF0115%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF0115%20copy.jpg" alt="Event photograph" loading="lazy" width="1280" height="854"></picture></figure>
+      <figure class="reel-frame js-lb" style="--ar:0.62" data-cat="PPL"><picture><source srcset="people%20examples/web-optimized/DSCF2981.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2981.jpg" alt="Portrait photograph" loading="lazy" width="720" height="1280"></picture></figure>
+      <figure class="reel-frame js-lb" style="--ar:0.62" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/DSCF5056.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF5056.jpg" alt="Sport photograph" loading="lazy" width="720" height="1280"></picture></figure>
+      <figure class="reel-frame js-lb" style="--ar:1.499" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF9794%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9794%20copy.jpg" alt="Event photograph" loading="lazy" width="1280" height="854"></picture></figure>
+      <figure class="reel-frame js-lb" style="--ar:1.499" data-cat="PPL"><picture><source srcset="people%20examples/web-optimized/DSCF8578%20copy.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF8578%20copy.jpg" alt="Portrait photograph" loading="lazy" width="1280" height="854"></picture></figure>
+      <figure class="reel-frame js-lb" style="--ar:1.499" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/IMG_2042.webp" type="image/webp"><img src="sport%20examples/web-optimized/IMG_2042.jpg" alt="Sport photograph" loading="lazy" width="1280" height="854"></picture></figure>
+      <figure class="reel-frame js-lb" style="--ar:0.666" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF0605%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF0605%20copy.jpg" alt="Event photograph" loading="lazy" width="853" height="1280"></picture></figure>
+      <figure class="reel-frame js-lb" style="--ar:1.6" data-cat="PPL"><picture><source srcset="people%20examples/web-optimized/DSCF8359.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF8359.jpg" alt="Portrait photograph" loading="lazy" width="1280" height="720"></picture></figure>
+      <figure class="reel-frame js-lb" style="--ar:0.62" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/DSCF4764.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF4764.jpg" alt="Sport photograph" loading="lazy" width="720" height="1280"></picture></figure>
+      <figure class="reel-frame js-lb" style="--ar:1.501" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF0433%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF0433%20copy.jpg" alt="Event photograph" loading="lazy" width="1280" height="853"></picture></figure>
+      <figure class="reel-frame js-lb" style="--ar:0.62" data-cat="PPL"><picture><source srcset="people%20examples/web-optimized/DSCF2963.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2963.jpg" alt="Portrait photograph" loading="lazy" width="720" height="1280"></picture></figure>
+      <figure class="reel-frame js-lb" style="--ar:0.62" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/DSCF6163.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF6163.jpg" alt="Sport photograph" loading="lazy" width="720" height="1280"></picture></figure>
+      <figure class="reel-frame js-lb" style="--ar:1.499" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF9757.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9757.jpg" alt="Event photograph" loading="lazy" width="1280" height="854"></picture></figure>
+      <figure class="reel-frame js-lb" style="--ar:1.6" data-cat="PPL"><picture><source srcset="people%20examples/web-optimized/DSCF7999.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF7999.jpg" alt="Portrait photograph" loading="lazy" width="1280" height="720"></picture></figure>
+    </div>
   </div>
-  </div>
-</section>
-
-<!-- FEATURED STRIP -->
-<section id="featured-strip" class="reveal">
-  <div class="featured-strip-grid" data-lb-group="featured">
-    <figure class="featured-item featured-item-a">
-      <div class="featured-img featured-img-a js-lb"><picture><source srcset="sport%20examples/web-optimized/DSCF4764.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF4764.jpg" alt="Sport photograph" loading="lazy" width="720" height="1280"></picture></div>
-      <figcaption class="featured-cap">SPT · 001</figcaption>
-    </figure>
-    <figure class="featured-item featured-item-b">
-      <div class="featured-img featured-img-b js-lb"><picture><source srcset="event%20examples/web-optimized/DSCF0605%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF0605%20copy.jpg" alt="Event photograph" loading="lazy" width="853" height="1280"></picture></div>
-      <figcaption class="featured-cap">EVT · 002</figcaption>
-    </figure>
-    <figure class="featured-item featured-item-c">
-      <div class="featured-img featured-img-c js-lb"><picture><source srcset="sport%20examples/web-optimized/DSCF6163.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF6163.jpg" alt="Sport photograph" loading="lazy" width="720" height="1280"></picture></div>
-      <figcaption class="featured-cap">SPT · 003</figcaption>
-    </figure>
-    <figure class="featured-item featured-item-d">
-      <div class="featured-img featured-img-d js-lb"><picture><source srcset="people%20examples/web-optimized/DSCF2981.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2981.jpg" alt="Portrait photograph" loading="lazy" width="720" height="1280"></picture></div>
-      <figcaption class="featured-cap">PPL · 004</figcaption>
-    </figure>
-    <figure class="featured-item featured-item-e">
-      <div class="featured-img featured-img-e js-lb"><picture><source srcset="sport%20examples/web-optimized/IMG_2042.webp" type="image/webp"><img src="sport%20examples/web-optimized/IMG_2042.jpg" alt="Sport photograph" loading="lazy" width="1280" height="854"></picture></div>
-      <figcaption class="featured-cap">SPT · 005</figcaption>
-    </figure>
+  <div class="reel-rail">
+    <button class="reel-nav" type="button" data-step="-1" aria-label="Previous photograph">‹</button>
+    <button class="reel-nav" type="button" data-step="1" aria-label="Next photograph">›</button>
+    <span class="reel-count" aria-live="polite"><b>01</b> / 18</span>
+    <span class="reel-cat">SPT</span>
   </div>
 </section>
 
@@ -1097,27 +1100,6 @@ footer{
   </ul>
 </section>
 
-
-<!-- PHOTO BAND — B -->
-<section class="photo-band" data-dir="reverse" aria-label="More selected work">
-  <div class="band-head">
-    <span class="band-label" data-i18n="band.b">Contact sheet — 2023 / 2026</span>
-    <span class="band-count">18 / 18</span>
-  </div>
-  <div class="band-viewport">
-  <div class="band-track" data-lb-group="band-b">
-    <figure class="band-frame is-portrait js-lb"><picture><source srcset="people%20examples/web-optimized/DSCF2963.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2963.jpg" alt="Portrait photograph" loading="lazy" width="720" height="1280"></picture></figure>
-    <figure class="band-frame js-lb"><picture><source srcset="event%20examples/web-optimized/DSCF9757.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9757.jpg" alt="Event photograph" loading="lazy" width="1280" height="854"></picture></figure>
-    <figure class="band-frame js-lb"><picture><source srcset="sport%20examples/web-optimized/IMG_2042.webp" type="image/webp"><img src="sport%20examples/web-optimized/IMG_2042.jpg" alt="Sport photograph" loading="lazy" width="1280" height="854"></picture></figure>
-    <figure class="band-frame js-lb"><picture><source srcset="people%20examples/web-optimized/DSCF8359.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF8359.jpg" alt="Portrait photograph" loading="lazy" width="1280" height="720"></picture></figure>
-    <figure class="band-frame is-portrait js-lb"><picture><source srcset="event%20examples/web-optimized/DSCF0605%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF0605%20copy.jpg" alt="Event photograph" loading="lazy" width="853" height="1280"></picture></figure>
-    <figure class="band-frame is-portrait js-lb"><picture><source srcset="sport%20examples/web-optimized/DSCF4764.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF4764.jpg" alt="Sport photograph" loading="lazy" width="720" height="1280"></picture></figure>
-    <figure class="band-frame js-lb"><picture><source srcset="event%20examples/web-optimized/DSCF0433%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF0433%20copy.jpg" alt="Event photograph" loading="lazy" width="1280" height="853"></picture></figure>
-    <figure class="band-frame js-lb"><picture><source srcset="people%20examples/web-optimized/DSCF7999.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF7999.jpg" alt="Portrait photograph" loading="lazy" width="1280" height="720"></picture></figure>
-    <figure class="band-frame is-portrait js-lb"><picture><source srcset="sport%20examples/web-optimized/DSCF6163.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF6163.jpg" alt="Sport photograph" loading="lazy" width="720" height="1280"></picture></figure>
-  </div>
-  </div>
-</section>
 
 <!-- CONTACT -->
 <section id="contact">
@@ -1384,7 +1366,7 @@ const translations = {
     'hero.kicker':'Montréal',
     'hero.desc':'Photography for people, sport, and brands.<br>Portraits, events &amp; commercial.',
     'hero.meta':'Available 2026<br>3 Years Active<br>20+ Happy Clients<br><br>↓ Scroll to explore',
-    'band.a':'Contact sheet — Sport / Events / People','band.b':'Contact sheet — 2023 / 2026',
+    'reel.label':'Contact sheet — Sport / Events / People','reel.hint':'Drag to turn',
     'services.label':'Services','services.pricing.note':'Pricing is per job and varies from shoot to shoot. Get in touch for a quote tailored to your project.',
     'services.tab.portraits':'People','services.tab.events':'Events','services.tab.sport':'Sport','services.tab.commercial':'Commercial',
     'services.enquire':'Enquire Now →','services.included':'What\'s included',
@@ -1424,7 +1406,7 @@ const translations = {
     'hero.kicker':'Montréal',
     'hero.desc':'Photographie pour les personnes, le sport et les marques.<br>Portraits, événements &amp; commercial.',
     'hero.meta':'Disponible 2026<br>3 ans d\'activité<br>20+ clients satisfaits<br><br>↓ Défiler pour explorer',
-    'band.a':'Planche contact — Sport / Événements / Personnes','band.b':'Planche contact — 2023 / 2026',
+    'reel.label':'Planche contact — Sport / Événements / Personnes','reel.hint':'Faites glisser',
 
     'services.label':'Services','services.pricing.note':'Les tarifs sont établis au projet et varient d\'une séance à l\'autre — contactez-moi pour un devis adapté à votre projet.',
     'services.tab.portraits':'Personnes','services.tab.events':'Événements','services.tab.sport':'Sport','services.tab.commercial':'Commercial',
@@ -1540,16 +1522,159 @@ document.querySelectorAll('.tab-gallery').forEach(gallery => {
   gallery.appendChild(note);
 });
 
-// ── PHOTO BANDS ──
-// The track is duplicated once so translateX(-50%) loops seamlessly.
-document.querySelectorAll('.photo-band .band-track').forEach(track => {
-  Array.from(track.children).forEach(frame => {
-    const clone = frame.cloneNode(true);
-    clone.setAttribute('aria-hidden', 'true');
-    clone.dataset.clone = '';
-    track.appendChild(clone);
+// ── REEL ──
+// Eighteen prints on a cylinder. A single float, `pos`, is the whole model:
+// every frame's angle is (index - pos), so the drag, the arrows, the page
+// scroll and the idle drift are all just different ways of moving one number.
+(() => {
+  const stage = document.querySelector('.reel-stage');
+  if (!stage) return;
+  const drum = stage.querySelector('.reel-drum');
+  const frames = Array.from(drum.querySelectorAll('.reel-frame'));
+  const imgs = frames.map(f => f.querySelector('img'));
+  const N = frames.length;
+  if (!N) return;
+
+  const countEl = document.querySelector('.reel-count b');
+  const catEl = document.querySelector('.reel-cat');
+  const CAT_COLOR = {SPT:'var(--accent-sport)', EVT:'var(--accent-events)', PPL:'var(--accent-people)'};
+
+  // a drum with no perspective is just a row — let CSS hand-scroll it instead
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const STEP = 26;          // degrees between neighbouring prints
+  const VISIBLE = 3;        // prints drawn either side of the front one
+                            // (3 x 26deg keeps every print inside 90deg, so none
+                            //  of them turns its back to the camera)
+  const CHORD = 0.46;       // neighbour offset as a fraction of the widest print,
+                            // i.e. how far each one peeks out from behind the front
+  let radius = 700;
+  const measure = () => {
+    const widest = frames.reduce((m, f) => Math.max(m, f.offsetWidth), 0);
+    radius = (widest * CHORD) / (2 * Math.sin(STEP * Math.PI / 360));
+  };
+
+  let pos = 0, vel = 0, snapTo = null, idleAt = performance.now(), front = -1;
+
+  // deterministic jitter: the prints were pinned by hand, not milled
+  const wob = i => ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1;
+  // shortest way round the drum, in cards
+  const wrap = d => ((d % N) + N + N / 2) % N - N / 2;
+
+  const render = () => {
+    const f0 = ((Math.round(pos) % N) + N) % N;
+    for (let i = 0; i < N; i++) {
+      const el = frames[i];
+      const p = wrap(i - pos), a = Math.abs(p);
+      if (a > VISIBLE + 0.5) { el.style.visibility = 'hidden'; el.tabIndex = -1; continue; }
+      const t = Math.min(a, VISIBLE) / VISIBLE;
+      el.style.visibility = 'visible';
+      el.style.transform =
+        'translate(-50%,-50%) translateZ(' + (-radius).toFixed(0) + 'px)' +
+        ' rotateY(' + (p * STEP).toFixed(2) + 'deg) translateZ(' + radius.toFixed(0) + 'px)' +
+        ' translateY(' + ((wob(i) - 0.5) * 20).toFixed(1) + 'px)' +
+        ' rotateZ(' + ((wob(i + 7) - 0.5) * 3).toFixed(2) + 'deg)';
+      imgs[i].style.opacity = (1 - Math.pow(a / (VISIBLE + 0.6), 1.6)).toFixed(3);
+      imgs[i].style.filter =
+        'grayscale(' + (t * 0.95).toFixed(2) + ') brightness(' + (1 - t * 0.68).toFixed(2) + ')';
+      el.classList.toggle('is-front', a < 0.5);
+      el.tabIndex = i === f0 ? 0 : -1;   // one tab stop, not eighteen
+    }
+    if (f0 !== front) {
+      front = f0;
+      const cat = frames[f0].dataset.cat;
+      if (countEl) countEl.textContent = String(f0 + 1).padStart(2, '0');
+      if (catEl) { catEl.textContent = cat; catEl.style.setProperty('--cat', CAT_COLOR[cat] || ''); }
+    }
+  };
+
+  const goTo = target => { snapTo = target; vel = 0; idleAt = performance.now(); };
+
+  const tick = () => {
+    if (!dragging) {
+      if (snapTo !== null) {
+        pos += (snapTo - pos) * 0.16;
+        if (Math.abs(snapTo - pos) < 0.0015) {
+          pos = ((snapTo % N) + N) % N;   // keep the float small over a long visit
+          snapTo = null; idleAt = performance.now();
+        }
+      } else if (Math.abs(vel) > 0.0005) {
+        pos += vel; vel *= 0.93;
+        if (Math.abs(vel) <= 0.0005) { vel = 0; goTo(Math.round(pos)); }
+      } else if (performance.now() - idleAt > 3400) {
+        // left alone, the drum turns one print at a time and rests on each —
+        // a continuous creep would mean no photograph is ever properly in front
+        goTo(Math.round(pos) + 1);
+      }
+    }
+    render();
+    requestAnimationFrame(tick);
+  };
+
+  // ── drag ──
+  let dragging = false, lastX = 0, moved = 0, perCard = 320;
+  stage.addEventListener('pointerdown', e => {
+    if (e.button !== undefined && e.button !== 0) return;
+    dragging = true; lastX = e.clientX; moved = 0; vel = 0; snapTo = null;
+    perCard = Math.max(140, stage.clientWidth / 4.5);
+    stage.classList.add('is-dragging');
+    stage.setPointerCapture(e.pointerId);
   });
-});
+  stage.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX;
+    lastX = e.clientX; moved += Math.abs(dx);
+    const d = -dx / perCard;
+    pos += d; vel = d;
+  });
+  const endDrag = e => {
+    if (!dragging) return;
+    dragging = false;
+    stage.classList.remove('is-dragging');
+    if (e.pointerId !== undefined && stage.hasPointerCapture(e.pointerId)) stage.releasePointerCapture(e.pointerId);
+    // a flick carries, but never so far that the visitor loses their place
+    goTo(Math.round(pos + Math.max(-4, Math.min(4, vel * 7))));
+  };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  // ── click: bring the print to the front first, open it second ──
+  // Registered before the lightbox wiring below, so stopImmediatePropagation wins.
+  frames.forEach((el, i) => {
+    el.addEventListener('click', e => {
+      const p = wrap(i - pos);
+      if (moved > 6 || Math.abs(p) > 0.5) {
+        e.stopImmediatePropagation(); e.preventDefault();
+        if (moved <= 6) goTo(pos + p);
+      }
+    });
+  });
+
+  // ── arrows and keys ──
+  document.querySelectorAll('.reel-nav').forEach(btn => {
+    btn.addEventListener('click', () => goTo(Math.round(pos) + Number(btn.dataset.step)));
+  });
+  stage.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(Math.round(pos) - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); goTo(Math.round(pos) + 1); }
+  });
+
+  // ── page scroll nudges the drum while the section is on screen ──
+  let onScreen = false, lastY = window.scrollY;
+  new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; }, {threshold: 0.2})
+    .observe(stage);
+  window.addEventListener('scroll', () => {
+    const dy = window.scrollY - lastY;
+    lastY = window.scrollY;
+    if (!onScreen || dragging || snapTo !== null) return;
+    pos += dy * 0.0016;
+    idleAt = performance.now();
+  }, {passive: true});
+
+  window.addEventListener('resize', measure, {passive: true});
+  measure();
+  requestAnimationFrame(tick);
+})();
 
 // ── LIGHTBOX WIRING ──
 // Any container with data-lb-group turns its .js-lb frames into one set.
