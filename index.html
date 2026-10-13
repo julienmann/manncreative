@@ -510,13 +510,6 @@ hr{border:none;border-top:1px solid var(--rule);margin:0;}
   color:var(--mid);margin-bottom:.4rem;
 }
 .contact-detail-val{font-size:.95rem;}
-.contact-strip{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:.4rem;margin-top:2.5rem;
-}
-.contact-strip-frame{position:relative;overflow:hidden;aspect-ratio:3/4;}
-.contact-strip-frame img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;}
-.contact-strip-frame:hover img{transform:scale(1.06);}
 .availability-dot{
   display:inline-block;width:7px;height:7px;border-radius:50%;
   background:#000;animation:pulse 2s ease-in-out infinite;
@@ -603,7 +596,7 @@ footer{
 /* ── FRAME EDGE ──
    dark photographs on a black field lose their own edges; a hairline
    inside the frame gives every print a boundary without adding depth */
-.gallery-thumb,.hero-sheet-frame,.contact-strip-frame{
+.gallery-thumb,.hero-sheet-frame{
   outline:1px solid var(--rule);
   outline-offset:-1px;
 }
@@ -777,7 +770,6 @@ footer{
   .hero-title-main{font-size:clamp(5rem,18vw,22rem);}
   .tab-btn{padding:.8rem 1rem;font-size:.62rem;}
   .hero-img{display:none;}
-  .contact-strip{gap:.3rem;}
 }
 
 /* ── REDUCED MOTION ── */
@@ -786,7 +778,7 @@ footer{
   .hero-title-top-word,.hero-title-by,.hero-title-main,.hero-title-inner{animation:none!important;transform:none!important;}
   .process-body,.gallery-grid{transition:none;}
   .gallery-thumb:hover img,
-  .hero-sheet-frame:hover img,.contact-strip-frame:hover img{transform:none;}
+  .hero-sheet-frame:hover img{transform:none;}
   #typewriter-text::after{animation:none;}
   .availability-dot{animation:none;}
   /* filtering swaps the prints over without the fade */
@@ -1020,19 +1012,6 @@ footer{
         <div class="include-item" data-i18n="services.commercial.i5">Full commercial licensing</div>
       </div>
     </div>
-    <div class="tab-gallery">
-      <div class="gallery-header">
-        <span class="gallery-label" data-i18n="services.commercial.gallery">Selected frames — full commercial portfolio on request</span>
-      </div>
-      <div class="gallery-grid" data-lb-group="commercial">
-        <figure class="gallery-thumb is-feature js-lb"><picture><source srcset="people%20examples/web-optimized/DSCF7999.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF7999.jpg" alt="Selected photograph" loading="lazy" width="1280" height="720"></picture><figcaption class="frame-meta"><span>SEL · 01</span><span class="frame-meta-view" data-i18n="gallery.view">View +</span></figcaption></figure>
-        <figure class="gallery-thumb is-stack js-lb"><picture><source srcset="people%20examples/web-optimized/DSCF8359.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF8359.jpg" alt="Selected photograph" loading="lazy" width="1280" height="720"></picture><figcaption class="frame-meta"><span>SEL · 02</span><span class="frame-meta-view" data-i18n="gallery.view">View +</span></figcaption></figure>
-        <figure class="gallery-thumb is-stack js-lb"><picture><source srcset="event%20examples/web-optimized/DSCF0433%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF0433%20copy.jpg" alt="Selected photograph" loading="lazy" width="1280" height="853"></picture><figcaption class="frame-meta"><span>SEL · 03</span><span class="frame-meta-view" data-i18n="gallery.view">View +</span></figcaption></figure>
-        <figure class="gallery-thumb is-third js-lb"><picture><source srcset="sport%20examples/web-optimized/IMG_2018.webp" type="image/webp"><img src="sport%20examples/web-optimized/IMG_2018.jpg" alt="Selected photograph" loading="lazy" width="1135" height="1280"></picture><figcaption class="frame-meta"><span>SEL · 04</span><span class="frame-meta-view" data-i18n="gallery.view">View +</span></figcaption></figure>
-        <figure class="gallery-thumb is-third js-lb"><picture><source srcset="event%20examples/web-optimized/DSCF9757.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9757.jpg" alt="Selected photograph" loading="lazy" width="1280" height="854"></picture><figcaption class="frame-meta"><span>SEL · 05</span><span class="frame-meta-view" data-i18n="gallery.view">View +</span></figcaption></figure>
-        <figure class="gallery-thumb is-third js-lb"><picture><source srcset="people%20examples/web-optimized/DSCF2055.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2055.jpg" alt="Selected photograph" loading="lazy" width="720" height="1280"></picture><figcaption class="frame-meta"><span>SEL · 06</span><span class="frame-meta-view" data-i18n="gallery.view">View +</span></figcaption></figure>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -1110,11 +1089,6 @@ footer{
       <div class="contact-detail" style="border:none;margin-bottom:0;padding-bottom:0;">
         <div class="contact-detail-label" data-i18n="contact.response.label">Response Time</div>
         <div class="contact-detail-val" data-i18n="contact.response.val">Within 24 hours</div>
-      </div>
-      <div class="contact-strip" data-lb-group="contact">
-        <div class="contact-strip-frame js-lb"><picture><source srcset="people%20examples/web-optimized/DSCF2055.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2055.jpg" alt="Portrait photograph" loading="lazy" width="720" height="1280"></picture></div>
-        <div class="contact-strip-frame js-lb"><picture><source srcset="sport%20examples/web-optimized/DSCF5056.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF5056.jpg" alt="Sport photograph" loading="lazy" width="720" height="1280"></picture></div>
-        <div class="contact-strip-frame js-lb"><picture><source srcset="event%20examples/web-optimized/DSCF0115%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF0115%20copy.jpg" alt="Event photograph" loading="lazy" width="1280" height="854"></picture></div>
       </div>
     </div>
     <div class="contact-right reveal">
@@ -1346,7 +1320,6 @@ const translations = {
     'services.commercial.title':'COMMERCIAL',
     'services.commercial.desc':'Product shots, brand campaigns, and corporate portraits. I can handle the full shoot — planning, on-set direction, and post-production — or work within your existing team. Licensing terms are agreed upfront, no surprises later.',
     'services.commercial.i1':'Creative brief &amp; mood board review','services.commercial.i2':'Multi-day rates available','services.commercial.i4':'Post-production &amp; retouching','services.commercial.i5':'Full commercial licensing',
-    'services.commercial.gallery':'Selected frames — full commercial portfolio on request',
     'process.label':'How It Works',
     'process.s1.title':'Initial Enquiry','process.s1.body':'Fill in the contact form or email me directly. Tell me roughly what you need — even a vague brief is fine to start. I\'ll get back to you within 24 hours. I\'m not taking on huge numbers of projects at once, so if your dates work, we can usually move quickly.',
     'process.s2.title':'Consultation','process.s2.body':'A quick call to talk through what you need, where, and when. We\'ll cover the logistics, the look you\'re after, and the budget. No obligation — if it\'s not the right fit for either of us, that\'s fine too.',
@@ -1387,7 +1360,6 @@ const translations = {
     'services.commercial.title':'COMMERCIAL',
     'services.commercial.desc':'Photos produit, campagnes de marque et portraits corporate. Je peux gérer toute la prise de vue — planification, direction sur place, post-production — ou m\'intégrer à votre équipe existante. Les conditions de licence sont fixées en amont.',
     'services.commercial.i1':'Révision du brief &amp; moodboard','services.commercial.i2':'Tarifs multi-jours disponibles','services.commercial.i4':'Post-production &amp; retouche','services.commercial.i5':'Licence commerciale complète',
-    'services.commercial.gallery':'Images sélectionnées — portfolio commercial complet sur demande',
     'process.label':'Comment ça marche',
     'process.s1.title':'Première prise de contact','process.s1.body':'Remplissez le formulaire de contact ou envoyez-moi un e-mail directement. Dites-moi globalement ce dont vous avez besoin — même une idée vague suffit pour commencer. Je vous répondrai dans les 24 heures.',
     'process.s2.title':'Consultation','process.s2.body':'Un rapide appel pour discuter de ce dont vous avez besoin, où et quand. On abordera la logistique, le rendu souhaité et le budget. Sans engagement — si ça ne correspond pas à l\'un ou l\'autre, pas de problème.',
