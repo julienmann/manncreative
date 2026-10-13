@@ -122,6 +122,29 @@ hr{border:none;border-top:1px solid var(--rule);margin:0;}
 .nav-cta:hover{background:var(--fg);color:var(--bg);}
 
 /* ── HERO ── */
+/* ── WORDMARK ──
+   One MANN CREATIVE serves both the hero and the gallery. It lives in a field
+   spanning the two sections, so it can pin to the viewport as the hero scrolls
+   away and still be stuck when the photographs arrive and start passing over it.
+   Two separate copies could never hand off without a seam. */
+#markfield{position:relative;overflow:clip;}
+.mark-sticky{
+  position:sticky;
+  /* set from JS to the hero h1's own resting position, so the wordmark pins
+     exactly where the hero drew it rather than jumping on the first scroll */
+  top:var(--mark-top,26vh);
+  height:0;z-index:0;pointer-events:none;
+}
+.mark{
+  position:relative;left:50%;width:100vw;transform:translateX(-50%);
+  font-family:var(--bebas);font-weight:400;
+  font-size:clamp(3.5rem,21vw,22rem);line-height:.78;letter-spacing:-.01em;
+  text-align:center;white-space:nowrap;color:var(--fg);
+  user-select:none;
+}
+/* the heading keeps its box so the hero lays out around it, but not its ink */
+.hero-title-main.is-ghost{color:transparent;}
+
 #hero{
   --sheet-h:clamp(72px,7.5vw,116px);
   /* The stack is bottom-anchored, so the bottom padding is what lifts it. With
@@ -199,6 +222,10 @@ hr{border:none;border-top:1px solid var(--rule);margin:0;}
   text-align:center;
   width:100%;
   display:block;
+  /* the line starts empty and types itself in, and the hero stack is anchored to
+     its foot — without a reserved line the whole stack, wordmark included, jumps
+     by a line height the moment the first character lands */
+  min-height:1.6em;line-height:1.6;
 }
 #typewriter-text::after{
   content:'|';animation:blink 1s step-end infinite;
@@ -269,19 +296,7 @@ hr{border:none;border-top:1px solid var(--rule);margin:0;}
   padding:4.5rem 3rem 1.5rem;max-width:1600px;margin:0 auto;
 }
 
-/* The name holds still at mid-viewport while the photographs travel over it.
-   Its sticky range is .work-field, which ends with the last print — otherwise it
-   would hang on past them and collide with the filter bar over bare ground. */
 .work-field{position:relative;}
-.work-name-wrap{position:sticky;top:50vh;height:0;z-index:0;pointer-events:none;}
-.work-name{
-  position:relative;left:50%;width:100vw;
-  transform:translate(-50%,-50%);
-  font-family:var(--bebas);font-weight:400;
-  font-size:clamp(3.5rem,21vw,22rem);line-height:.78;letter-spacing:-.01em;
-  text-align:center;white-space:nowrap;color:var(--fg);
-  user-select:none;
-}
 
 .work-cols{
   position:relative;z-index:1;
@@ -775,11 +790,14 @@ footer{
 </nav>
 
 <!-- HERO -->
+<div id="markfield">
+<div class="mark-sticky" aria-hidden="true"><div class="mark">MANN CREATIVE</div></div>
+
 <section id="hero">
   <div class="hero-img" aria-hidden="true"><picture><source media="(min-width:481px)" srcset="sport%20examples/web-optimized/IMG_2018.webp" type="image/webp"><source media="(min-width:481px)" srcset="sport%20examples/web-optimized/IMG_2018.jpg"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" loading="eager" fetchpriority="high" width="1135" height="1280"></picture></div>
   <h1 class="hero-title">
     <div class="hero-title-bottom">
-      <span class="hero-title-main">MANN CREATIVE</span>
+      <span class="hero-title-main is-ghost">MANN CREATIVE</span>
     </div>
   </h1>
   <div class="hero-bottom">
@@ -813,8 +831,6 @@ footer{
   </div>
 
   <div class="work-field">
-  <div class="work-name-wrap" aria-hidden="true"><div class="work-name">MANN CREATIVE</div></div>
-
   <div class="work-cols" data-lb-group="work">
     <figure class="work-item js-lb" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/IMG_2018.webp" type="image/webp"><img src="sport%20examples/web-optimized/IMG_2018.jpg" alt="Sport photograph" loading="eager" fetchpriority="low" width="1135" height="1280"></picture><figcaption class="work-cap">SPT · 01</figcaption></figure>
     <figure class="work-item js-lb" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF9492.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9492.jpg" alt="Event photograph" loading="eager" fetchpriority="low" width="1280" height="854"></picture><figcaption class="work-cap">EVT · 02</figcaption></figure>
@@ -838,6 +854,7 @@ footer{
   </div>
 
 </section>
+</div>
 
 <!-- SERVICES TABS -->
 <section id="services">
@@ -1404,6 +1421,35 @@ document.querySelectorAll('.tab-gallery').forEach(gallery => {
   note.textContent = 'More examples available on request.';
   gallery.appendChild(note);
 });
+
+// ── WORDMARK ──
+// The sticky wordmark pins at whatever height the hero's own heading sits at, so
+// the two read as one object: measure the ghost heading once the fonts are in,
+// and hand the figure to CSS.
+(() => {
+  const field = document.getElementById('markfield');
+  const ghost = document.querySelector('.hero-title-main.is-ghost');
+  if (!field || !ghost) return;
+  // the ghost's distance from the field's top does not depend on scroll position
+  const measure = () => {
+    const top = ghost.getBoundingClientRect().top - field.getBoundingClientRect().top;
+    field.style.setProperty('--mark-top', Math.round(top) + 'px');
+  };
+  // Measuring once is not enough: the display face lands after first paint and
+  // relays the hero, moving the heading ~100px. ResizeObserver alone will not
+  // catch it — the heading *moves* rather than resizes, and now that the
+  // typewriter line is reserved nothing around it resizes either — so the font
+  // and load events are the real signals. The observer stays for viewport
+  // changes. Writing --mark-top only sets a sticky offset, so none of this can
+  // feed back into layout.
+  measure();
+  requestAnimationFrame(measure);
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  const ro = new ResizeObserver(measure);
+  ro.observe(ghost);                              // its line box fills in when the face lands
+  ro.observe(document.getElementById('hero'));    // and for viewport changes
+})();
 
 // ── WORK ──
 // The figures are dealt round-robin into however many columns the breakpoint
