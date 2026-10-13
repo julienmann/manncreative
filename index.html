@@ -1446,9 +1446,17 @@ document.querySelectorAll('.tab-gallery').forEach(gallery => {
   requestAnimationFrame(measure);
   window.addEventListener('load', measure);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  // The stack is anchored to its foot, so the heading's position is set by the
+  // total height of everything BELOW it. That is what to watch: the heading's own
+  // box never changes (line-height is computed from font-size, not from the face
+  // that lands), and the hero is a fixed 100vh, so observing either of those
+  // alone catches nothing and the pin keeps the first, pre-font measurement.
   const ro = new ResizeObserver(measure);
-  ro.observe(ghost);                              // its line box fills in when the face lands
-  ro.observe(document.getElementById('hero'));    // and for viewport changes
+  ['.hero-title', '.hero-bottom', '.hero-sheet']
+    .map(sel => document.querySelector(sel))
+    .concat(document.getElementById('hero'), ghost)
+    .filter(Boolean)
+    .forEach(el => ro.observe(el));
 })();
 
 // ── WORK ──
