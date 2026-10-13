@@ -283,56 +283,89 @@ hr{border:none;border-top:1px solid var(--rule);margin:0;}
 }
 .section-container{padding:0 3rem;max-width:1600px;margin:0 auto;}
 
-/* ── LIGHT TABLE ──
-   The whole take spread out at once, the way prints get laid on a light table.
-   One of them is the enlargement; every few seconds it passes to another print
-   and the sheet re-lays itself around it. Every position is computed in JS and
-   the move is a FLIP, so the layout itself never animates — only transforms. */
-#lighttable{
-  --lt-cols:6;--lt-rows:4;
-  --lt-gap:.45rem;
-  padding:3.5rem 3rem 4.5rem;max-width:1600px;margin:0 auto;
+/* ── WORK ──
+   The prints run down four columns of their own natural heights and pass over
+   the name, which is pinned at mid-viewport a layer below them. Nothing here is
+   cropped: a photograph keeps the shape it was taken in, and the columns are
+   offset against each other so the sheet reads as laid by hand, not tiled. */
+#work{
+  position:relative;
+  /* `clip`, not `hidden`: clip is not a scroll container, so the name inside
+     can still stick to the viewport while its overflow is cut off */
+  overflow:clip;
+  padding:4.5rem 3rem 1.5rem;max-width:1600px;margin:0 auto;
 }
-.lt-head{
+.work-head{
   display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
-  padding-bottom:.8rem;margin-bottom:1.1rem;border-bottom:1px solid var(--rule);
+  padding-bottom:.8rem;margin-bottom:2.5rem;border-bottom:1px solid var(--rule);
+  position:relative;z-index:2;
 }
-.lt-label,.lt-meta{
+.work-label,.work-count{
   font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--mid);
 }
-.lt-meta b{font-weight:400;color:var(--accent);}
-.lt-meta i{font-style:normal;color:var(--cat,var(--mid));transition:color .5s ease;}
-.lt-grid{
-  display:grid;
-  grid-template-columns:repeat(var(--lt-cols),1fr);
-  grid-template-rows:repeat(var(--lt-rows),1fr);
-  gap:var(--lt-gap);
-  aspect-ratio:calc(var(--lt-cols) / var(--lt-rows));
+.work-count b{font-weight:400;color:var(--accent);}
+
+/* The name holds still at mid-viewport while the photographs travel over it.
+   Its sticky range is .work-field, which ends with the last print — otherwise it
+   would hang on past them and collide with the filter bar over bare ground. */
+.work-field{position:relative;}
+.work-name-wrap{position:sticky;top:50vh;height:0;z-index:0;pointer-events:none;}
+.work-name{
+  position:relative;left:50%;width:100vw;
+  transform:translate(-50%,-50%);
+  font-family:var(--bebas);font-weight:400;
+  font-size:clamp(3.5rem,21vw,22rem);line-height:.78;letter-spacing:-.01em;
+  text-align:center;white-space:nowrap;color:var(--fg);
+  user-select:none;
 }
-.lt-tile{
-  position:relative;overflow:hidden;margin:0;min-width:0;min-height:0;
-  cursor:pointer;
-  outline:1px solid var(--rule);outline-offset:-1px;
-  transform-origin:0 0;
+
+.work-cols{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:repeat(var(--work-cols,4),1fr);
+  gap:2.5rem;align-items:start;
 }
-.lt-tile img{
-  width:100%;height:100%;object-fit:cover;display:block;
-  transform-origin:0 0;
-  /* the sheet reads as one take, so the prints sit back until they are the
-     enlargement — that is what makes the one in play obvious at a glance */
-  filter:grayscale(.5) brightness(.78);
-  transition:filter .6s ease;
+.work-col{display:flex;flex-direction:column;gap:2.5rem;}
+/* the columns start at different heights, which is what stops four tidy rows
+   from forming across the top */
+.work-col:nth-child(2){margin-top:5.5rem;}
+.work-col:nth-child(3){margin-top:1.25rem;}
+.work-col:nth-child(4){margin-top:8rem;}
+
+.work-item{
+  position:relative;margin:0;cursor:pointer;
+  opacity:1;transition:opacity .35s ease,transform .35s ease;
 }
-.lt-tile:hover img,.lt-tile:focus-visible img{filter:grayscale(0) brightness(.95);}
-.lt-tile.is-lead{outline-color:var(--fg);}
-.lt-tile.is-lead img{filter:none;}
-.lt-tile:focus-visible{outline:1px solid var(--accent);outline-offset:-2px;}
-/* the enlargement comes up the way a print comes up in the developer */
-@keyframes lt-develop{
-  from{filter:grayscale(.9) brightness(.3) contrast(1.5);}
-  to{filter:none;}
+.work-item img{width:100%;height:auto;display:block;}
+.work-item:focus-visible{outline:1px solid var(--accent);outline-offset:3px;}
+.work-cols.is-swapping .work-item{opacity:0;transform:translateY(.6rem);}
+.work-cap{
+  position:absolute;left:0;bottom:0;
+  padding:.4rem .6rem;
+  font-family:var(--mono);font-size:.52rem;letter-spacing:.22em;
+  color:var(--bg);background:var(--fg);
+  opacity:0;transform:translateY(.4rem);
+  transition:opacity .3s ease,transform .3s ease;
 }
-.lt-tile.is-lead.is-fresh img{animation:lt-develop .9s ease-out;}
+.work-item:hover .work-cap,.work-item:focus-visible .work-cap{opacity:1;transform:none;}
+
+/* the filters ride the bottom of the viewport for as long as the work is on it */
+.work-bar{
+  position:sticky;bottom:1.25rem;z-index:3;
+  display:flex;justify-content:space-between;align-items:center;gap:.8rem;
+  margin-top:3rem;padding-bottom:.25rem;
+  pointer-events:none;
+}
+.work-filters{display:flex;gap:.4rem;flex-wrap:wrap;pointer-events:auto;}
+.work-f{
+  pointer-events:auto;
+  font-family:var(--mono);font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;
+  padding:.6rem 1rem;line-height:1;
+  color:var(--fg);background:var(--bg);border:1px solid var(--rule);
+  cursor:pointer;text-decoration:none;
+  transition:background .25s ease,color .25s ease,border-color .25s ease;
+}
+.work-f:hover{border-color:var(--fg);}
+.work-f.is-on{background:var(--fg);color:var(--bg);border-color:var(--fg);}
 
 /* ── SERVICES TABS ── */
 #services{padding:3rem 0;}
@@ -639,7 +672,8 @@ footer{
 .gallery-thumb:focus-visible .frame-meta{opacity:1;transform:none;}
 .frame-meta-view{white-space:nowrap;}
 @media(hover:none){
-  .frame-meta{opacity:1;transform:none;}
+  /* nothing to hover with, so the labels simply stay on */
+  .frame-meta,.work-cap{opacity:1;transform:none;}
 }
 
 /* ── LIGHTBOX ── */
@@ -699,9 +733,10 @@ footer{
   .tab-gallery{padding:0 1.5rem 1.5rem;}
 
   /* a phone gets a taller, narrower sheet — same tiles, different sheet shape */
-  #lighttable{--lt-cols:4;--lt-rows:6;padding:2rem 1.5rem 2.5rem;}
-  /* the label and the readout each get their own line rather than colliding */
-  .lt-head{flex-direction:column;align-items:flex-start;gap:.35rem;}
+  #work{--work-cols:3;padding:3rem 1.5rem 1rem;}
+  .work-cols,.work-col{gap:1.25rem;}
+  .work-col:nth-child(2){margin-top:3rem;}
+  .work-col:nth-child(3){margin-top:.75rem;}
 
   /* hero sheet: three frames is enough evidence on a phone */
   .hero-sheet{grid-template-columns:repeat(3,1fr);margin-top:1.5rem;}
@@ -731,6 +766,12 @@ footer{
 
 /* ── SMALL PHONES (≤480px) ── */
 @media(max-width:480px){
+  #work{--work-cols:2;padding:2.5rem 1.25rem 1rem;}
+  .work-cols,.work-col{gap:.9rem;}
+  .work-col:nth-child(2){margin-top:2rem;}
+  .work-head{flex-direction:column;align-items:flex-start;gap:.35rem;}
+  .work-bar{flex-direction:column;align-items:flex-start;gap:.5rem;}
+
   .gallery-grid{gap:.3rem;}
   .gallery-thumb.is-feature{aspect-ratio:3/2;}
   .hero-title-main{font-size:clamp(5rem,18vw,22rem);}
@@ -748,10 +789,9 @@ footer{
   .hero-sheet-frame:hover img,.contact-strip-frame:hover img{transform:none;}
   #typewriter-text::after{animation:none;}
   .availability-dot{animation:none;}
-  /* the sheet stops re-laying itself: the prints stay where they are and every
-     one of them is legible, since none is being singled out by motion */
-  .lt-tile img{filter:none;transition:none;animation:none!important;}
-  .lt-tile.is-lead img{filter:none;}
+  /* filtering swaps the prints over without the fade */
+  .work-item{transition:none;}
+  .work-cols.is-swapping .work-item{opacity:1;transform:none;}
   .frame-meta{transition:none;opacity:1;transform:none;}
 }
 
@@ -815,31 +855,46 @@ footer{
   </div>
 </section>
 
-<!-- LIGHT TABLE -->
-<section id="lighttable" aria-label="Selected work">
-  <div class="lt-head">
-    <span class="lt-label" data-i18n="lt.label">Light table — Sport / Events / People</span>
-    <span class="lt-meta" aria-live="polite"><b>01</b> / 18 &nbsp;·&nbsp; <i>SPT</i></span>
+<!-- WORK -->
+<section id="work" aria-label="Selected work">
+  <div class="work-head">
+    <span class="work-label" data-i18n="work.label">Selected work</span>
+    <span class="work-count" aria-live="polite"><b>18</b> / 18</span>
   </div>
-  <div class="lt-grid" data-lb-group="lighttable">
-      <figure class="lt-tile js-lb" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/IMG_2018.webp" type="image/webp"><img src="sport%20examples/web-optimized/IMG_2018.jpg" alt="Sport photograph" loading="eager" fetchpriority="low" width="1135" height="1280"></picture></figure>
-      <figure class="lt-tile js-lb" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF9492.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9492.jpg" alt="Event photograph" loading="eager" fetchpriority="low" width="1280" height="854"></picture></figure>
-      <figure class="lt-tile js-lb" data-cat="PPL"><picture><source srcset="people%20examples/web-optimized/DSCF2055.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2055.jpg" alt="Portrait photograph" loading="eager" fetchpriority="low" width="720" height="1280"></picture></figure>
-      <figure class="lt-tile js-lb" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/DSCF4981.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF4981.jpg" alt="Sport photograph" loading="eager" fetchpriority="low" width="1280" height="1021"></picture></figure>
-      <figure class="lt-tile js-lb" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF0115%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF0115%20copy.jpg" alt="Event photograph" loading="eager" fetchpriority="low" width="1280" height="854"></picture></figure>
-      <figure class="lt-tile js-lb" data-cat="PPL"><picture><source srcset="people%20examples/web-optimized/DSCF2981.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2981.jpg" alt="Portrait photograph" loading="eager" fetchpriority="low" width="720" height="1280"></picture></figure>
-      <figure class="lt-tile js-lb" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/DSCF5056.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF5056.jpg" alt="Sport photograph" loading="lazy" width="720" height="1280"></picture></figure>
-      <figure class="lt-tile js-lb" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF9794%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9794%20copy.jpg" alt="Event photograph" loading="lazy" width="1280" height="854"></picture></figure>
-      <figure class="lt-tile js-lb" data-cat="PPL"><picture><source srcset="people%20examples/web-optimized/DSCF8578%20copy.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF8578%20copy.jpg" alt="Portrait photograph" loading="lazy" width="1280" height="854"></picture></figure>
-      <figure class="lt-tile js-lb" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/IMG_2042.webp" type="image/webp"><img src="sport%20examples/web-optimized/IMG_2042.jpg" alt="Sport photograph" loading="lazy" width="1280" height="854"></picture></figure>
-      <figure class="lt-tile js-lb" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF0605%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF0605%20copy.jpg" alt="Event photograph" loading="lazy" width="853" height="1280"></picture></figure>
-      <figure class="lt-tile js-lb" data-cat="PPL"><picture><source srcset="people%20examples/web-optimized/DSCF8359.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF8359.jpg" alt="Portrait photograph" loading="lazy" width="1280" height="720"></picture></figure>
-      <figure class="lt-tile js-lb" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/DSCF4764.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF4764.jpg" alt="Sport photograph" loading="lazy" width="720" height="1280"></picture></figure>
-      <figure class="lt-tile js-lb" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF0433%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF0433%20copy.jpg" alt="Event photograph" loading="lazy" width="1280" height="853"></picture></figure>
-      <figure class="lt-tile js-lb" data-cat="PPL"><picture><source srcset="people%20examples/web-optimized/DSCF2963.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2963.jpg" alt="Portrait photograph" loading="lazy" width="720" height="1280"></picture></figure>
-      <figure class="lt-tile js-lb" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/DSCF6163.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF6163.jpg" alt="Sport photograph" loading="lazy" width="720" height="1280"></picture></figure>
-      <figure class="lt-tile js-lb" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF9757.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9757.jpg" alt="Event photograph" loading="lazy" width="1280" height="854"></picture></figure>
-      <figure class="lt-tile js-lb" data-cat="PPL"><picture><source srcset="people%20examples/web-optimized/DSCF7999.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF7999.jpg" alt="Portrait photograph" loading="lazy" width="1280" height="720"></picture></figure>
+
+  <div class="work-field">
+  <div class="work-name-wrap" aria-hidden="true"><div class="work-name">JULIEN MANN</div></div>
+
+  <div class="work-cols" data-lb-group="work">
+    <figure class="work-item js-lb" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/IMG_2018.webp" type="image/webp"><img src="sport%20examples/web-optimized/IMG_2018.jpg" alt="Sport photograph" loading="eager" fetchpriority="low" width="1135" height="1280"></picture><figcaption class="work-cap">SPT · 01</figcaption></figure>
+    <figure class="work-item js-lb" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF9492.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9492.jpg" alt="Event photograph" loading="eager" fetchpriority="low" width="1280" height="854"></picture><figcaption class="work-cap">EVT · 02</figcaption></figure>
+    <figure class="work-item js-lb" data-cat="PPL"><picture><source srcset="people%20examples/web-optimized/DSCF2055.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2055.jpg" alt="Portrait photograph" loading="eager" fetchpriority="low" width="720" height="1280"></picture><figcaption class="work-cap">PPL · 03</figcaption></figure>
+    <figure class="work-item js-lb" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/DSCF4981.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF4981.jpg" alt="Sport photograph" loading="eager" fetchpriority="low" width="1280" height="1021"></picture><figcaption class="work-cap">SPT · 04</figcaption></figure>
+    <figure class="work-item js-lb" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF0115%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF0115%20copy.jpg" alt="Event photograph" loading="lazy" width="1280" height="854"></picture><figcaption class="work-cap">EVT · 05</figcaption></figure>
+    <figure class="work-item js-lb" data-cat="PPL"><picture><source srcset="people%20examples/web-optimized/DSCF2981.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2981.jpg" alt="Portrait photograph" loading="lazy" width="720" height="1280"></picture><figcaption class="work-cap">PPL · 06</figcaption></figure>
+    <figure class="work-item js-lb" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/DSCF5056.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF5056.jpg" alt="Sport photograph" loading="lazy" width="720" height="1280"></picture><figcaption class="work-cap">SPT · 07</figcaption></figure>
+    <figure class="work-item js-lb" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF9794%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9794%20copy.jpg" alt="Event photograph" loading="lazy" width="1280" height="854"></picture><figcaption class="work-cap">EVT · 08</figcaption></figure>
+    <figure class="work-item js-lb" data-cat="PPL"><picture><source srcset="people%20examples/web-optimized/DSCF8578%20copy.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF8578%20copy.jpg" alt="Portrait photograph" loading="lazy" width="1280" height="854"></picture><figcaption class="work-cap">PPL · 09</figcaption></figure>
+    <figure class="work-item js-lb" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/IMG_2042.webp" type="image/webp"><img src="sport%20examples/web-optimized/IMG_2042.jpg" alt="Sport photograph" loading="lazy" width="1280" height="854"></picture><figcaption class="work-cap">SPT · 10</figcaption></figure>
+    <figure class="work-item js-lb" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF0605%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF0605%20copy.jpg" alt="Event photograph" loading="lazy" width="853" height="1280"></picture><figcaption class="work-cap">EVT · 11</figcaption></figure>
+    <figure class="work-item js-lb" data-cat="PPL"><picture><source srcset="people%20examples/web-optimized/DSCF8359.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF8359.jpg" alt="Portrait photograph" loading="lazy" width="1280" height="720"></picture><figcaption class="work-cap">PPL · 12</figcaption></figure>
+    <figure class="work-item js-lb" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/DSCF4764.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF4764.jpg" alt="Sport photograph" loading="lazy" width="720" height="1280"></picture><figcaption class="work-cap">SPT · 13</figcaption></figure>
+    <figure class="work-item js-lb" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF0433%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF0433%20copy.jpg" alt="Event photograph" loading="lazy" width="1280" height="853"></picture><figcaption class="work-cap">EVT · 14</figcaption></figure>
+    <figure class="work-item js-lb" data-cat="PPL"><picture><source srcset="people%20examples/web-optimized/DSCF2963.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2963.jpg" alt="Portrait photograph" loading="lazy" width="720" height="1280"></picture><figcaption class="work-cap">PPL · 15</figcaption></figure>
+    <figure class="work-item js-lb" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/DSCF6163.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF6163.jpg" alt="Sport photograph" loading="lazy" width="720" height="1280"></picture><figcaption class="work-cap">SPT · 16</figcaption></figure>
+    <figure class="work-item js-lb" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF9757.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9757.jpg" alt="Event photograph" loading="lazy" width="1280" height="854"></picture><figcaption class="work-cap">EVT · 17</figcaption></figure>
+    <figure class="work-item js-lb" data-cat="PPL"><picture><source srcset="people%20examples/web-optimized/DSCF7999.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF7999.jpg" alt="Portrait photograph" loading="lazy" width="1280" height="720"></picture><figcaption class="work-cap">PPL · 18</figcaption></figure>
+  </div>
+  </div>
+
+  <div class="work-bar">
+    <div class="work-filters" role="group" aria-label="Filter by category">
+      <button type="button" class="work-f is-on" data-f="all" aria-pressed="true" data-i18n="work.f.all">All</button>
+      <button type="button" class="work-f" data-f="SPT" aria-pressed="false" data-i18n="work.f.sport">Sport</button>
+      <button type="button" class="work-f" data-f="EVT" aria-pressed="false" data-i18n="work.f.events">Events</button>
+      <button type="button" class="work-f" data-f="PPL" aria-pressed="false" data-i18n="work.f.people">People</button>
+    </div>
+    <a href="#contact" class="work-f work-contact" data-i18n="work.contact">Contact</a>
   </div>
 </section>
 
@@ -1275,7 +1330,7 @@ const translations = {
     'hero.kicker':'Montréal',
     'hero.desc':'Photography for people, sport, and brands.<br>Portraits, events &amp; commercial.',
     'hero.meta':'Available 2026<br>3 Years Active<br>20+ Happy Clients<br><br>↓ Scroll to explore',
-    'lt.label':'Light table — Sport / Events / People',
+    'work.label':'Selected work','work.f.all':'All','work.f.sport':'Sport','work.f.events':'Events','work.f.people':'People','work.contact':'Contact',
     'services.label':'Services','services.pricing.note':'Pricing is per job and varies from shoot to shoot. Get in touch for a quote tailored to your project.',
     'services.tab.portraits':'People','services.tab.events':'Events','services.tab.sport':'Sport','services.tab.commercial':'Commercial',
     'services.enquire':'Enquire Now →','services.included':'What\'s included',
@@ -1315,7 +1370,7 @@ const translations = {
     'hero.kicker':'Montréal',
     'hero.desc':'Photographie pour les personnes, le sport et les marques.<br>Portraits, événements &amp; commercial.',
     'hero.meta':'Disponible 2026<br>3 ans d\'activité<br>20+ clients satisfaits<br><br>↓ Défiler pour explorer',
-    'lt.label':'Table lumineuse — Sport / Événements / Personnes',
+    'work.label':'Travaux choisis','work.f.all':'Tout','work.f.sport':'Sport','work.f.events':'Événements','work.f.people':'Personnes','work.contact':'Contact',
 
     'services.label':'Services','services.pricing.note':'Les tarifs sont établis au projet et varient d\'une séance à l\'autre — contactez-moi pour un devis adapté à votre projet.',
     'services.tab.portraits':'Personnes','services.tab.events':'Événements','services.tab.sport':'Sport','services.tab.commercial':'Commercial',
@@ -1431,158 +1486,88 @@ document.querySelectorAll('.tab-gallery').forEach(gallery => {
   gallery.appendChild(note);
 });
 
-// ── LIGHT TABLE ──
-// Prints are packed into a fixed cell grid: one enlargement (3x2), one wide print
-// (2x1) and singles for the rest. Every few seconds the enlargement passes to the
-// next print and the pack is recomputed. Nothing animates layout — the new grid
-// areas are written, both positions are measured, and the difference is played
-// back as a transform (FLIP), with the image counter-scaled so it never stretches.
+// ── WORK ──
+// The figures are dealt round-robin into however many columns the breakpoint
+// asks for, so a column is a real element that can be offset and the prints keep
+// their own heights. Filtering hides figures and deals again, which keeps the
+// columns balanced instead of leaving one of them stranded.
 (() => {
-  const grid = document.querySelector('.lt-grid');
-  if (!grid) return;
-  const tiles = Array.from(grid.querySelectorAll('.lt-tile'));
-  const imgs = tiles.map(t => t.querySelector('img'));
-  const N = tiles.length;
-  if (!N) return;
-
-  const numEl = document.querySelector('.lt-meta b');
-  const catEl = document.querySelector('.lt-meta i');
-  const CAT_COLOR = {SPT:'var(--accent-sport)', EVT:'var(--accent-events)', PPL:'var(--accent-people)'};
+  const cols = document.querySelector('.work-cols');
+  if (!cols) return;
+  const items = Array.from(cols.querySelectorAll('.work-item'));
+  if (!items.length) return;
+  const countEl = document.querySelector('.work-count b');
+  const buttons = Array.from(document.querySelectorAll('.work-f[data-f]'));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let filter = 'all';
 
-  const LEAD = [3, 2], WIDE = [2, 1];   // [cols, rows]
-  let lead = 0, anchorStep = 0, timer = null;
+  const colCount = () =>
+    Math.max(1, parseInt(getComputedStyle(cols).getPropertyValue('--work-cols')) || 4);
 
-  const dims = () => {
-    const cs = getComputedStyle(grid);
-    return [cs.gridTemplateColumns.split(' ').length, cs.gridTemplateRows.split(' ').length];
-  };
+  const deal = () => {
+    const n = colCount();
+    const shown = items.filter(el => filter === 'all' || el.dataset.cat === filter);
+    items.forEach(el => { el.hidden = !shown.includes(el); });
 
-  // Anchors for the enlargement: the corners and the middle of the sheet, so the
-  // composition actually changes rather than the big print hopping one cell over.
-  const anchors = (cols, rows) => {
-    const cs = [...new Set([0, Math.max(0, Math.round((cols - LEAD[0]) / 2)), cols - LEAD[0]])];
-    const rs = [...new Set([0, rows - LEAD[1]])].filter(r => r >= 0);
-    const out = [];
-    rs.forEach(r => cs.forEach(c => out.push([c, r])));
-    return out.length ? out : [[0, 0]];
-  };
-
-  // Pack: place the enlargement, then the wide print, then singles row-major.
-  const pack = () => {
-    const [cols, rows] = dims();
-    const taken = Array.from({length: rows}, () => new Array(cols).fill(false));
-    const fits = (c, r, w, h) => {
-      if (c < 0 || r < 0 || c + w > cols || r + h > rows) return false;
-      for (let y = r; y < r + h; y++) for (let x = c; x < c + w; x++) if (taken[y][x]) return false;
-      return true;
-    };
-    const claim = (c, r, w, h) => {
-      for (let y = r; y < r + h; y++) for (let x = c; x < c + w; x++) taken[y][x] = true;
-    };
-    const place = (el, c, r, w, h) => {
-      claim(c, r, w, h);
-      el.style.gridArea = (r + 1) + ' / ' + (c + 1) + ' / span ' + h + ' / span ' + w;
-    };
-    const firstFit = (w, h) => {
-      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (fits(c, r, w, h)) return [c, r];
-      return null;
-    };
-
-    const an = anchors(cols, rows);
-    let [ac, ar] = an[anchorStep % an.length];
-    if (!fits(ac, ar, LEAD[0], LEAD[1])) { const f = firstFit(LEAD[0], LEAD[1]); if (f) [ac, ar] = f; }
-    place(tiles[lead], ac, ar, LEAD[0], LEAD[1]);
-
-    // the rest keep their document order, starting just after the enlargement
-    const rest = [];
-    for (let k = 1; k < N; k++) rest.push(tiles[(lead + k) % N]);
-
-    const wideAt = firstFit(WIDE[0], WIDE[1]);
-    let wideTile = null;
-    // a single 2x1 print absorbs the odd cell left over by a 3x2 in a 24-cell sheet
-    if (wideAt && (cols * rows - LEAD[0] * LEAD[1] - (N - 1)) === 1) {
-      wideTile = rest.shift();
-      place(wideTile, wideAt[0], wideAt[1], WIDE[0], WIDE[1]);
+    cols.textContent = '';
+    const lanes = [];
+    for (let i = 0; i < n; i++) {
+      const lane = document.createElement('div');
+      lane.className = 'work-col';
+      cols.appendChild(lane);
+      lanes.push(lane);
     }
-    for (const el of rest) {
-      const at = firstFit(1, 1);
-      if (!at) { el.style.gridArea = ''; el.hidden = true; continue; }
-      el.hidden = false;
-      place(el, at[0], at[1], 1, 1);
-    }
+    shown.forEach((el, i) => lanes[i % n].appendChild(el));
+    if (countEl) countEl.textContent = String(shown.length).padStart(2, '0');
+  };
 
-    tiles.forEach((t, i) => {
-      t.classList.toggle('is-lead', i === lead);
-      t.tabIndex = 0;
+  const setFilter = next => {
+    if (next === filter) return;
+    filter = next;
+    buttons.forEach(b => {
+      const on = b.dataset.f === filter;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
     });
-    const cat = tiles[lead].dataset.cat;
-    if (numEl) numEl.textContent = String(lead + 1).padStart(2, '0');
-    if (catEl) { catEl.textContent = cat; catEl.style.setProperty('--cat', CAT_COLOR[cat] || ''); }
+    if (reduce.matches) { deal(); return; }
+    // fade the sheet out, swap it, fade it back — a reflow this large reads
+    // better as a change of sheet than as every print flying to a new place
+    cols.classList.add('is-swapping');
+    setTimeout(() => {
+      deal();
+      requestAnimationFrame(() => cols.classList.remove('is-swapping'));
+    }, 340);
   };
 
-  // FLIP: measure, re-pack, measure, invert, play.
-  const relayout = () => {
-    if (reduce.matches) { pack(); return; }
-    const before = tiles.map(t => t.getBoundingClientRect());
-    pack();
-    const after = tiles.map(t => t.getBoundingClientRect());
-    tiles.forEach((t, i) => {
-      const a = before[i], b = after[i];
-      if (!a.width || !b.width) return;
-      const dx = a.left - b.left, dy = a.top - b.top;
-      const sx = a.width / b.width, sy = a.height / b.height;
-      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5 && Math.abs(sx - 1) < 0.005 && Math.abs(sy - 1) < 0.005) return;
-      const opt = {duration: 760, easing: 'cubic-bezier(.22,1,.36,1)'};
-      t.animate([
-        {transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')'},
-        {transform: 'none'}
-      ], opt);
-      // the print inside is counter-scaled, or it would stretch across the move
-      imgs[i].animate([
-        {transform: 'scale(' + (1 / sx) + ',' + (1 / sy) + ')'},
-        {transform: 'none'}
-      ], opt);
-    });
-    const el = tiles[lead];
-    el.classList.remove('is-fresh');
-    void el.offsetWidth;
-    el.classList.add('is-fresh');
-  };
+  buttons.forEach(b => b.addEventListener('click', () => setFilter(b.dataset.f)));
 
-  const promote = i => {
-    if (i === lead) return;
-    lead = i; anchorStep++;
-    relayout();
-    schedule();
+  // The generic lightbox wiring below takes every print in the group, which would
+  // arrow a visitor who filtered to Sport straight into an event photo. These
+  // handlers run first and hand it just what is on screen.
+  const srcOf = el => {
+    const im = el.querySelector('img');
+    if (im.currentSrc) return im.currentSrc;
+    const src = webpOK && el.querySelector('source[type="image/webp"]');
+    return src ? new URL(src.srcset, document.baseURI).href : im.src;
   };
-
-  const schedule = () => {
-    clearTimeout(timer);
-    if (reduce.matches) return;
-    timer = setTimeout(() => { lead = (lead + 1) % N; anchorStep++; relayout(); schedule(); }, 5200);
+  const openShown = el => {
+    const shown = items.filter(x => !x.hidden);
+    openLightbox(shown.map(srcOf), Math.max(0, shown.indexOf(el)));
   };
-
-  // click a print to bring it up; click the enlargement to open it full size.
-  // Registered before the lightbox wiring, so stopImmediatePropagation wins.
-  tiles.forEach((t, i) => {
-    t.addEventListener('click', e => {
-      if (i !== lead) { e.stopImmediatePropagation(); e.preventDefault(); promote(i); }
+  items.forEach(el => {
+    el.addEventListener('click', e => { e.stopImmediatePropagation(); e.preventDefault(); openShown(el); });
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.stopImmediatePropagation(); e.preventDefault(); openShown(el); }
     });
   });
 
-  // only run the sheet while it is actually on screen
-  let onScreen = false;
-  new IntersectionObserver(([en]) => {
-    onScreen = en.isIntersecting;
-    if (onScreen) schedule(); else clearTimeout(timer);
-  }, {threshold: 0.15}).observe(grid);
+  let lanes = colCount(), rt;
+  window.addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => { const n = colCount(); if (n !== lanes) { lanes = n; deal(); } }, 180);
+  }, {passive: true});
 
-  let rt;
-  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(pack, 180); }, {passive: true});
-  reduce.addEventListener('change', () => { clearTimeout(timer); pack(); if (onScreen) schedule(); });
-
-  pack();
+  deal();
 })();
 
 // ── LIGHTBOX WIRING ──
