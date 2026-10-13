@@ -133,8 +133,14 @@ hr{border:none;border-top:1px solid var(--rule);margin:0;}
   /* set from JS to the hero h1's own resting position, so the wordmark pins
      exactly where the hero drew it rather than jumping on the first scroll */
   top:var(--mark-top,26vh);
-  height:0;z-index:0;pointer-events:none;
+  height:0;pointer-events:none;
+  /* Over the hero photograph, under the gallery prints. #hero is its own
+     stacking context at auto, so z-index 1 clears it; .work-cols is also 1 but
+     comes later in the tree, so the prints still win. */
+  z-index:1;
 }
+/* ...until the gold rule rises past it, after which it slips behind the photo */
+.mark-sticky.is-behind{z-index:0;}
 .mark{
   position:relative;left:50%;width:100vw;transform:translateX(-50%);
   font-family:var(--bebas);font-weight:400;
@@ -208,7 +214,10 @@ hr{border:none;border-top:1px solid var(--rule);margin:0;}
 
 .hero-bottom{
   display:grid;grid-template-columns:1fr 1fr 1fr;
-  gap:3rem;margin-top:4rem;padding-top:2rem;
+  /* The stack is anchored to its foot, so this margin is what lifts the wordmark:
+     widening the gap to the rule pushes the heading up and leaves everything
+     from the rule down exactly where it sits. */
+  gap:3rem;margin-top:8rem;padding-top:2rem;
   border-top:2px solid rgba(196,146,42,.45);
   align-items:end;
 }
@@ -1442,21 +1451,48 @@ document.querySelectorAll('.tab-gallery').forEach(gallery => {
   // and load events are the real signals. The observer stays for viewport
   // changes. Writing --mark-top only sets a sticky offset, so none of this can
   // feed back into layout.
+  // The wordmark rides over the hero photograph until the gold rule climbs past
+  // it; from there down it sits behind the imagery, which is where it stays for
+  // the whole gallery.
+  const rule = document.querySelector('.hero-bottom');
+  const sticky = document.querySelector('.mark-sticky');
+  if (rule && sticky) {
+    let queued = false;
+    const depth = () => {
+      queued = false;
+      measure();            // cheap, and keeps the pin true after any late reflow
+      sticky.classList.toggle('is-behind',
+        sticky.getBoundingClientRect().top >= rule.getBoundingClientRect().top);
+    };
+    addEventListener('scroll', () => {
+      if (!queued) { queued = true; requestAnimationFrame(depth); }
+    }, {passive: true});
+    addEventListener('resize', () => { if (!queued) { queued = true; requestAnimationFrame(depth); } }, {passive: true});
+    depth();
+  }
+
+  // The heading does not jump once and settle — it drifts ~100px over the first
+  // ~800ms as the three display faces land one after another, each reflowing the
+  // hero's text. There is no single event at the end of that, and ResizeObserver
+  // reports none of it (the heading moves rather than resizes), so the honest
+  // thing is to keep measuring until it stops: a bounded rAF settle loop, then
+  // scroll and resize keep it true. Two rect reads a frame for a second or so.
+  let settleUntil = 0;
+  let settling = false;
+  const settle = () => {
+    measure();
+    if (performance.now() < settleUntil) requestAnimationFrame(settle);
+    else settling = false;
+  };
+  const resettle = ms => {
+    settleUntil = performance.now() + ms;
+    if (!settling) { settling = true; requestAnimationFrame(settle); }
+  };
   measure();
-  requestAnimationFrame(measure);
-  window.addEventListener('load', measure);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-  // The stack is anchored to its foot, so the heading's position is set by the
-  // total height of everything BELOW it. That is what to watch: the heading's own
-  // box never changes (line-height is computed from font-size, not from the face
-  // that lands), and the hero is a fixed 100vh, so observing either of those
-  // alone catches nothing and the pin keeps the first, pre-font measurement.
-  const ro = new ResizeObserver(measure);
-  ['.hero-title', '.hero-bottom', '.hero-sheet']
-    .map(sel => document.querySelector(sel))
-    .concat(document.getElementById('hero'), ghost)
-    .filter(Boolean)
-    .forEach(el => ro.observe(el));
+  resettle(3000);
+  addEventListener('load', () => resettle(600));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => resettle(400));
+  addEventListener('resize', () => resettle(400), {passive: true});
 })();
 
 // ── WORK ──
