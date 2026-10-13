@@ -150,15 +150,7 @@ hr{border:none;border-top:1px solid var(--rule);margin:0;}
   content:'';position:absolute;inset:0;
   background:linear-gradient(to bottom,transparent 32%,var(--bg) 97%);
 }
-.hero-kicker,.hero-title,.hero-bottom{position:relative;z-index:1;}
-.hero-kicker{
-  font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;
-  color:var(--mid);margin-bottom:2rem;
-  display:flex;align-items:center;gap:1.5rem;
-}
-.hero-kicker::before{
-  content:'';display:block;width:3rem;height:1px;background:var(--mid);
-}
+.hero-title,.hero-bottom{position:relative;z-index:1;}
 .hero-title{
   margin-bottom:.5rem;
 }
@@ -780,7 +772,6 @@ footer{
 <!-- HERO -->
 <section id="hero">
   <div class="hero-img" aria-hidden="true"><picture><source media="(min-width:481px)" srcset="sport%20examples/web-optimized/IMG_2018.webp" type="image/webp"><source media="(min-width:481px)" srcset="sport%20examples/web-optimized/IMG_2018.jpg"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" loading="eager" fetchpriority="high" width="1135" height="1280"></picture></div>
-  <p class="hero-kicker" data-i18n="hero.kicker">Montréal</p>
   <h1 class="hero-title">
     <div class="hero-title-bottom">
       <span class="hero-title-main">MANN CREATIVE</span>
@@ -792,13 +783,7 @@ footer{
     <div class="hero-typewriter">
       <span id="typewriter-text"></span>
     </div>
-    <div class="hero-meta" data-i18n="hero.meta">
-      Available 2026<br>
-      3 Years Active<br>
-      20+ Happy Clients<br>
-      <br>
-      ↓ Scroll to explore
-    </div>
+    <div class="hero-meta" data-i18n="hero.meta">↓ Scroll to explore</div>
   </div>
   <div class="hero-sheet" data-lb-group="hero">
     <figure class="hero-sheet-frame js-lb"><span class="hero-sheet-index">01</span><picture><source srcset="event%20examples/web-optimized/DSCF9757.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9757.jpg" alt="Event photograph — Montréal" loading="lazy" width="1280" height="854"></picture></figure>
@@ -1260,9 +1245,8 @@ const translations = {
   en: {
     'nav.services':'Services','nav.process':'Process',
     'nav.contact':'Contact','nav.cta':'Book Now',
-    'hero.kicker':'Montréal',
     'hero.desc':'Photography for people, sport, and brands.<br>Portraits, events &amp; commercial.',
-    'hero.meta':'Available 2026<br>3 Years Active<br>20+ Happy Clients<br><br>↓ Scroll to explore',
+    'hero.meta':'↓ Scroll to explore',
     'work.f.all':'All','work.f.sport':'Sport','work.f.events':'Events','work.f.people':'People','work.contact':'Contact',
     'services.label':'Services','services.pricing.note':'Pricing is per job and varies from shoot to shoot. Get in touch for a quote tailored to your project.',
     'services.tab.portraits':'People','services.tab.events':'Events','services.tab.sport':'Sport','services.tab.commercial':'Commercial',
@@ -1299,9 +1283,8 @@ const translations = {
   fr: {
     'nav.services':'Services','nav.process':'Processus',
     'nav.contact':'Contact','nav.cta':'Réserver',
-    'hero.kicker':'Montréal',
     'hero.desc':'Photographie pour les personnes, le sport et les marques.<br>Portraits, événements &amp; commercial.',
-    'hero.meta':'Disponible 2026<br>3 ans d\'activité<br>20+ clients satisfaits<br><br>↓ Défiler pour explorer',
+    'hero.meta':'↓ Défiler pour explorer',
     'work.f.all':'Tout','work.f.sport':'Sport','work.f.events':'Événements','work.f.people':'Personnes','work.contact':'Contact',
 
     'services.label':'Services','services.pricing.note':'Les tarifs sont établis au projet et varient d\'une séance à l\'autre — contactez-moi pour un devis adapté à votre projet.',
