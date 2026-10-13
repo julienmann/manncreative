@@ -130,6 +130,7 @@ hr{border:none;border-top:1px solid var(--rule);margin:0;}
   max-width:1600px;margin:0 auto;
   position:relative;
   isolation:isolate;
+  overflow:clip;
 }
 .hero-img img{
   width:100%;height:100%;object-fit:cover;display:block;
@@ -159,32 +160,25 @@ hr{border:none;border-top:1px solid var(--rule);margin:0;}
   content:'';display:block;width:3rem;height:1px;background:var(--mid);
 }
 .hero-title{
-  overflow:hidden;
   margin-bottom:.5rem;
 }
 .hero-title-bottom{
+  /* break out of the hero's padded column to the full viewport width — the same
+     left:50% / 100vw / translateX(-50%) the gallery backdrop uses. overflow stays
+     hidden so it still masks the line sliding up on load. */
+  position:relative;left:50%;width:100vw;transform:translateX(-50%);
   overflow:hidden;
-  line-height:.82;
+  line-height:.78;
 }
 .hero-title-main{
   font-family:var(--bebas);
-  font-size:clamp(7rem,21vw,22rem);
-  letter-spacing:-.02em;
-  line-height:.82;
+  font-size:clamp(3.5rem,21vw,22rem);
+  letter-spacing:-.01em;
+  line-height:.78;
+  white-space:nowrap;text-align:center;
   display:block;
   transform:translateY(105%);
   animation:slideUp 1s cubic-bezier(.16,1,.3,1) .12s forwards;
-}
-.hero-title-sub{
-  font-family:var(--bebas);
-  /* sized so CREATIVE sets to the same width as MANN above it: eight narrow
-     caps against four, which is roughly half the size plus a little tracking */
-  font-size:clamp(4.1rem,12.35vw,13rem);
-  letter-spacing:.012em;
-  line-height:.92;
-  display:block;
-  transform:translateY(105%);
-  animation:slideUp 1s cubic-bezier(.16,1,.3,1) .22s forwards;
 }
 .hero-title-word{display:block;overflow:hidden;}
 .hero-title-inner{display:block;transform:translateY(100%);animation:slideUp .8s cubic-bezier(.16,1,.3,1) forwards;}
@@ -740,8 +734,6 @@ footer{
 
   .gallery-grid{gap:.3rem;}
   .gallery-thumb.is-feature{aspect-ratio:3/2;}
-  .hero-title-main{font-size:clamp(5rem,18vw,22rem);}
-  .hero-title-sub{font-size:clamp(2.95rem,10.6vw,13rem);}
   .tab-btn{padding:.8rem 1rem;font-size:.62rem;}
   .hero-img{display:none;}
 }
@@ -749,7 +741,7 @@ footer{
 /* ── REDUCED MOTION ── */
 @media(prefers-reduced-motion:reduce){
   .reveal{transition:none;opacity:1;transform:none;}
-  .hero-title-sub,.hero-title-main,.hero-title-inner{animation:none!important;transform:none!important;}
+  .hero-title-main,.hero-title-inner{animation:none!important;transform:none!important;}
   .process-body,.gallery-grid{transition:none;}
   .gallery-thumb:hover img,
   .hero-sheet-frame:hover img{transform:none;}
@@ -791,10 +783,7 @@ footer{
   <p class="hero-kicker" data-i18n="hero.kicker">Montréal</p>
   <h1 class="hero-title">
     <div class="hero-title-bottom">
-      <span class="hero-title-main">MANN</span>
-    </div>
-    <div class="hero-title-bottom">
-      <span class="hero-title-sub">CREATIVE</span>
+      <span class="hero-title-main">MANN CREATIVE</span>
     </div>
   </h1>
   <div class="hero-bottom">
