@@ -124,9 +124,14 @@ hr{border:none;border-top:1px solid var(--rule);margin:0;}
 /* ── HERO ── */
 #hero{
   --sheet-h:clamp(72px,7.5vw,116px);
+  /* The stack is bottom-anchored, so the bottom padding is what lifts it. With
+     the kicker and the stat lines gone a 3.5rem foot left a dead band on top;
+     shortening the section instead would let the gallery's own MANN CREATIVE
+     peek in below, and read as the wordmark twice over. */
+  --hero-foot:10rem;
   min-height:100vh;display:flex;flex-direction:column;
   justify-content:flex-end;
-  padding:calc(60px + 4vw) 3rem 3.5rem;
+  padding:calc(60px + 4vw) 3rem var(--hero-foot);
   max-width:1600px;margin:0 auto;
   position:relative;
   isolation:isolate;
@@ -138,7 +143,7 @@ hr{border:none;border-top:1px solid var(--rule);margin:0;}
 .hero-img{
   /* stops exactly at the top edge of the contact sheet below */
   position:absolute;top:0;right:0;width:40vw;
-  bottom:calc(3.5rem + var(--sheet-h));
+  bottom:calc(var(--hero-foot) + var(--sheet-h));
   z-index:0;overflow:hidden;
   clip-path:polygon(18% 0,100% 0,100% 100%,0% 100%);
 }
