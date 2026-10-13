@@ -297,7 +297,7 @@ hr{border:none;border-top:1px solid var(--rule);margin:0;}
 }
 .work-head{
   display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
-  padding-bottom:.8rem;margin-bottom:2.5rem;border-bottom:1px solid var(--rule);
+  padding-bottom:.8rem;margin-bottom:1.5rem;border-bottom:1px solid var(--rule);
   position:relative;z-index:2;
 }
 .work-label,.work-count{
@@ -348,11 +348,12 @@ hr{border:none;border-top:1px solid var(--rule);margin:0;}
 }
 .work-item:hover .work-cap,.work-item:focus-visible .work-cap{opacity:1;transform:none;}
 
-/* the filters ride the bottom of the viewport for as long as the work is on it */
+/* the filters lead the section and then ride the top of the viewport, clearing
+   the fixed nav, for as long as the work is on screen */
 .work-bar{
-  position:sticky;bottom:1.25rem;z-index:3;
+  position:sticky;top:var(--work-bar-top,5.5rem);z-index:3;
   display:flex;justify-content:space-between;align-items:center;gap:.8rem;
-  margin-top:3rem;padding-bottom:.25rem;
+  margin-bottom:2.25rem;
   pointer-events:none;
 }
 .work-filters{display:flex;gap:.4rem;flex-wrap:wrap;pointer-events:auto;}
@@ -763,7 +764,7 @@ footer{
   .work-cols,.work-col{gap:.9rem;}
   .work-col:nth-child(2){margin-top:2rem;}
   .work-head{flex-direction:column;align-items:flex-start;gap:.35rem;}
-  .work-bar{flex-direction:column;align-items:flex-start;gap:.5rem;}
+  .work-bar{flex-direction:column;align-items:flex-start;gap:.5rem;--work-bar-top:7.5rem;}
 
   .gallery-grid{gap:.3rem;}
   .gallery-thumb.is-feature{aspect-ratio:3/2;}
@@ -854,6 +855,16 @@ footer{
     <span class="work-count" aria-live="polite"><b>18</b> / 18</span>
   </div>
 
+  <div class="work-bar">
+    <div class="work-filters" role="group" aria-label="Filter by category">
+      <button type="button" class="work-f is-on" data-f="all" aria-pressed="true" data-i18n="work.f.all">All</button>
+      <button type="button" class="work-f" data-f="SPT" aria-pressed="false" data-i18n="work.f.sport">Sport</button>
+      <button type="button" class="work-f" data-f="EVT" aria-pressed="false" data-i18n="work.f.events">Events</button>
+      <button type="button" class="work-f" data-f="PPL" aria-pressed="false" data-i18n="work.f.people">People</button>
+    </div>
+    <a href="#contact" class="work-f work-contact" data-i18n="work.contact">Contact</a>
+  </div>
+
   <div class="work-field">
   <div class="work-name-wrap" aria-hidden="true"><div class="work-name">JULIEN MANN</div></div>
 
@@ -879,15 +890,6 @@ footer{
   </div>
   </div>
 
-  <div class="work-bar">
-    <div class="work-filters" role="group" aria-label="Filter by category">
-      <button type="button" class="work-f is-on" data-f="all" aria-pressed="true" data-i18n="work.f.all">All</button>
-      <button type="button" class="work-f" data-f="SPT" aria-pressed="false" data-i18n="work.f.sport">Sport</button>
-      <button type="button" class="work-f" data-f="EVT" aria-pressed="false" data-i18n="work.f.events">Events</button>
-      <button type="button" class="work-f" data-f="PPL" aria-pressed="false" data-i18n="work.f.people">People</button>
-    </div>
-    <a href="#contact" class="work-f work-contact" data-i18n="work.contact">Contact</a>
-  </div>
 </section>
 
 <!-- SERVICES TABS -->
