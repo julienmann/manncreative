@@ -28,9 +28,9 @@ Editorial precision meets direct, unembellished honesty. The voice is confident 
 1. **Craft earns the right to be seen.** The visual language should be as precise as the photography it represents. Every spacing decision, every typographic choice is a signal of the same eye that frames a shot.
 2. **Direct means direct.** No header that restates the nav item. No intro paragraph that explains what a photographer does. The site talks like the copy: get to the point, then get out of the way.
 3. **The work is the argument.** The layout exists to surface photographs and make enquiries easy — not to demonstrate web design skills. No element should compete with the images.
-4. **Dark by default, for a reason.** Photographs read better on a dark field. The choice is functional, not aesthetic fashion.
+4. **Paper, always.** One theme: a warm off-white ground with ink-black type, the way a print is looked at on a gallery wall. No dark mode, no toggle — a single surface the photographs are hung on, chosen once and committed to.
 5. **Bilingual without compromise.** EN and FR carry equal weight. Neither is a fallback.
 
 ## Accessibility & Inclusion
 
-WCAG AA minimum. Custom cursor replaced with default on touch/no-hover devices (already implemented). Respect prefers-reduced-motion for all entrance animations. Bilingual site currently covers EN/FR — both languages are fully translated throughout.
+WCAG AA minimum. Respect prefers-reduced-motion for all entrance animations and for the works wheel's easing. The wheel is reachable by keyboard (arrow keys turn it) and every frame has an accessible name; the scroll is read, never trapped. Bilingual site currently covers EN/FR — both languages are fully translated throughout.

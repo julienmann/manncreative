@@ -1,294 +1,265 @@
 ---
-name: Mann Photography
-description: Editorial photography portfolio for a Montréal-based photographer — precise, candid, dark by design.
+name: Julien Mann — Photography
+description: Editorial photography portfolio for a Montréal-based photographer — a gallery wall in four cool tones, where emphasis is a value, not a hue.
 colors:
-  darkroom-amber: "#c4922a"
-  accent-sport: "#b8552e"
-  accent-events: "#6b3a44"
-  accent-people: "#5f7a5e"
-  accent-commercial: "#4c6478"
-  void-black: "#000000"
-  paper-white: "#ffffff"
-  silver-gelatin: "#b0aba0"
-  press-gray: "#888888"
-  contact-shadow: "#111111"
-  ivory-ground: "#eeeeee"
+  ground: "#d8e6e8"
+  plate: "#c3d5d8"
+  ink: "#0d1e21"
+  ink-soft: "#2d464b"
+  mute: "#899da0"
+  signal: "#0d1e21"
+  rule: "rgba(13,30,33,0.16)"
+  rule-firm: "rgba(13,30,33,0.32)"
+  shadow: "rgba(13,30,33,0.4)"
 typography:
   display:
-    fontFamily: "Bebas Neue, sans-serif"
-    fontSize: "clamp(7rem, 21vw, 22rem)"
+    fontFamily: "Instrument Serif, Georgia, serif"
+    fontSize: "clamp(3.1rem, 9vw, 10.5rem)"
     fontWeight: 400
-    lineHeight: 0.82
-    letterSpacing: "-0.02em"
+    lineHeight: 0.9
+    letterSpacing: "-0.025em"
   headline:
-    fontFamily: "Bebas Neue, sans-serif"
-    fontSize: "clamp(3rem, 6vw, 6rem)"
+    fontFamily: "Instrument Serif, Georgia, serif"
+    fontSize: "clamp(2.1rem, 5vw, 4.4rem)"
     fontWeight: 400
-    lineHeight: 0.95
+    lineHeight: 0.98
   title:
-    fontFamily: "Bebas Neue, sans-serif"
-    fontSize: "clamp(2rem, 4vw, 3.5rem)"
+    fontFamily: "Instrument Serif, Georgia, serif"
+    fontSize: "clamp(1.6rem, 2.8vw, 2.6rem)"
     fontWeight: 400
-    lineHeight: 1
+    lineHeight: 1.05
   body:
-    fontFamily: "IBM Plex Mono, monospace"
-    fontSize: "0.88rem"
-    fontWeight: 300
-    lineHeight: 1.9
+    fontFamily: "Archivo, sans-serif"
+    fontSize: "0.95rem"
+    fontWeight: 400
+    lineHeight: 1.72
+  lede:
+    fontFamily: "Archivo, sans-serif"
+    fontSize: "clamp(1rem, 1.25vw, 1.15rem)"
+    lineHeight: 1.65
   label:
-    fontFamily: "IBM Plex Mono, monospace"
-    fontSize: "0.65rem"
-    fontWeight: 400
-    letterSpacing: "0.2em"
-  serif-accent:
-    fontFamily: "Playfair Display, Georgia, serif"
-    fontWeight: 400
+    fontFamily: "Archivo, sans-serif"
+    fontSize: "0.66rem"
+    fontWeight: 500
+    letterSpacing: "0.18em"
+    textTransform: "uppercase"
 rounded:
   none: "0px"
   circle: "50%"
 spacing:
   xs: "0.5rem"
-  sm: "1.5rem"
+  sm: "1rem"
   md: "2rem"
-  lg: "3rem"
+  lg: "clamp(3rem, 7vw, 6rem)"
+  pad: "clamp(1.25rem, 4vw, 3.5rem)"
 components:
   button-primary:
-    backgroundColor: "{colors.paper-white}"
-    textColor: "{colors.void-black}"
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.ground}"
     rounded: "{rounded.none}"
-    padding: "0.8rem 2.5rem"
+    padding: "0.85rem 2.4rem"
   button-primary-hover:
     backgroundColor: "transparent"
-    textColor: "{colors.paper-white}"
-  button-ghost:
+    textColor: "{colors.ink}"
+  button-outline:
     backgroundColor: "transparent"
-    textColor: "{colors.paper-white}"
+    textColor: "{colors.ink}"
+    border: "1px solid {colors.ink}"
+    padding: "0.55rem 1.1rem"
+  button-outline-hover:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.ground}"
+  link-underline:
+    textColor: "{colors.ink}"
+    border: "1px solid {colors.rule-firm}"
+  link-underline-hover:
+    textColor: "{colors.signal}"
+    border: "1px solid {colors.signal}"
+  input:
+    backgroundColor: "transparent"
+    border: "0 0 1px 0 solid {colors.rule-firm}"
     rounded: "{rounded.none}"
-    padding: "0.45rem 1.2rem"
-  button-ghost-hover:
-    backgroundColor: "{colors.paper-white}"
-    textColor: "{colors.void-black}"
-  tab-indicator:
-    backgroundColor: "transparent"
-    textColor: "{colors.silver-gelatin}"
-    rounded: "{rounded.none}"
-    padding: "1rem 2rem"
-  tab-indicator-active:
-    backgroundColor: "transparent"
-    textColor: "{colors.paper-white}"
+    padding: "0.55rem 0"
+  input-focus:
+    border: "0 0 1px 0 solid {colors.signal}"
 ---
 
-# Design System: Mann Photography
+# Design System: Julien Mann — Photography
 
 ## 1. Overview
 
-**Creative North Star: "The Darkroom"**
+A gallery wall in four cool tones. Pale blue ground, deep cyan type, hairline
+rules. The photographs are the only saturated thing on the page; everything
+else steps back so they can be looked at.
 
-Everything in this system originates from the same physical logic as a film darkroom: a dark field is the correct surface for photographic work. The amber accent is the safelight — functional warmth, not decoration, present precisely where it needs to be and nowhere else. Typography is the enlarger: massive, compressed, controlled. The system is not dark because dark looks cool. It is dark because photographs read on dark surfaces, and a photographer who makes his livelihood from visual precision should build the container to match.
+The language is editorial rather than technical: a high-contrast serif carries
+every piece of display type, a neutral grotesque carries everything the visitor
+has to read or operate. Nothing is rounded. Nothing glows.
 
-The aesthetic register is editorial-magazine crossed with photojournalism process. Think a working photographer's portfolio printed in a serious publication — not a lifestyle brand, not a tech startup, not a commercial agency showreel. The layout is grid-rigid, the voice is direct, and the visual language earns its confidence through restraint rather than assertion.
+**Emphasis is a value, not a hue.** The palette is four steps of one cold
+blue-green, so there is no accent colour to reach for — the accent is simply
+the darkest tone against a lighter one. A display line sits in Soft teal and
+its one italic word steps down to Deep cyan; a list is Cool Gray with its
+current item in Deep cyan. This holds the whole system together: every
+emphasis in the design is the same move, one step darker.
 
-Three typefaces carry three entirely distinct roles: Bebas Neue is the wall voice — compressed headlines at near-zero line-height, structural, commanding. IBM Plex Mono is the workbench voice — every label, caption, body copy, and UI element. Playfair Display italic is the human voice — quotes, signatures, editorial asides where warmth needs to surface. These registers do not mix. Bebas does not appear small. Playfair does not appear upright. Mono does not try to be expressive.
+**There is one theme.** No light/dark toggle. The site is paper, always.
 
-**Key Characteristics:**
-- Dark by function — the default theme is dark; photographs read better against it
-- Compressed display typography at sub-1 line-height
-- IBM Plex Mono as the system typeface for all functional text
-- Playfair Display italic reserved strictly for human moments
-- Zero border radius throughout the component layer — sharp cuts only
-- Hierarchy through 1px hairline rules, never through shadow depth
-- Five accent colors — one structural (Darkroom Amber) plus one per service vertical (Sport, Events, People, Commercial) — each individually capped at ≤10% of any screen, collectively still a minority of any view
-- Example photography shown in full color at all times — no grayscale-at-rest treatment — so the work itself supplies the system's richest color
-- Photographs recur throughout the page, not only inside the service galleries: a contact sheet under the hero, two full-bleed moving bands, a quote plate, a staggered featured spread
-- Every frame carries a 1px inset hairline so dark photographs keep their edges against the black field
-- Bilingual EN/FR with equal treatment of both languages
+**Centrepiece.** Selected work is a *works wheel*: at rest the photographs sit
+in a ring around a title; as the page scrolls the ring opens into a vertical
+drum and carries one frame at a time to the front. Adapted from crafterui's
+Works Wheel (21st.dev/@crafterui/components/works-wheel), ported to plain DOM
+and driven by page scroll rather than by trapping the wheel event — the stage
+is sticky inside a tall wrapper, so the page never fights the visitor.
 
-## 2. Colors: The Darkroom Palette
+## 2. Colour
 
-An achromatic field — deep blacks, warm near-whites, and mid-tones that read as silver gelatin prints — pierced by a single amber note.
+Four tones, named as given.
 
-### Primary
-- **Darkroom Amber** (`#c4922a`): The structural, global accent. Used on section label underlines (2px), nav shadow (`rgba(196,146,42,0.25)`), the scroll progress bar, and the hero rule (`rgba(196,146,42,0.45)`) — wherever the accent isn't scoped to a specific service vertical. Never a background, never a fill, never used decoratively.
-- **Vertical Accents**: Each service vertical carries one dedicated accent, used only within that vertical's own tab/gallery context (active tab indicator, tab-top border, gallery label underline) — never crossing into another vertical's markup, never used as fill:
-  - **Sport — Rust** (`#b8552e`)
-  - **Events — Wine** (`#6b3a44`)
-  - **People — Sage** (`#5f7a5e`)
-  - **Commercial — Slate** (`#4c6478`)
+| Token | Value | Name | Use |
+|---|---|---|---|
+| `ground` | `#d8e6e8` | Pale Blue | The page. |
+| `mute` | `#899da0` | Cool Gray | Labels, captions, meta, anything inactive. |
+| `ink-soft` | `#2d464b` | Soft teal | Body copy, display type, the arms in the hero drawing. |
+| `ink` | `#0d1e21` | Deep cyan | Headings, buttons, the camera and lens, and every accent. |
 
-### Neutral
-- **Void Black** (`#000000`): The primary background in dark mode. True black — photographs sit against it without a competing surface.
-- **Paper White** (`#ffffff`): Primary foreground in dark mode; primary background in light mode. Used for all large typography, button fills, and primary interactive states.
-- **Silver Gelatin** (`#b0aba0`): The working mid-tone in dark mode. Supporting text, metadata, labels, navigation links at rest, body copy. Warm-tinted toward amber — not neutral gray, not cool gray.
-- **Press Gray** (`#888888`): The working mid-tone in light mode. Same role as Silver Gelatin but cooler.
-- **Contact Shadow** (`#111111`): Secondary surface in dark mode — the interior of secondary containers such as the contact form column. Provides surface depth without shadows.
-- **Ivory Ground** (`#eeeeee`): Secondary surface in light mode. Mirrors Contact Shadow's structural role.
+Two values are derived, because the palette gives four and the page needs six:
+`plate` (`#c3d5d8`), a tint of the ground used behind photographs while they
+load, and the two rule alphas, which are Deep cyan at 16% and 32%.
 
-### Named Rules
-**The Vertical Accent Rule.** Darkroom Amber remains the system's structural/global accent. Each service vertical additionally carries one dedicated accent, scoped strictly to that vertical's own DOM (its tab indicator, its tab-top border, its gallery label) — never mixed with another vertical's accent, never used as a fill, hover background, or gradient component. Collectively, all five accents still appear on ≤10% of any given screen; individually, each is rarer still.
+`signal` is kept as a token and set to Deep cyan. It marks the same three
+things it always did — the italic in a display line, the current item in a
+list, the state of a live control — but it does so by being the darkest tone
+present, not by changing hue. Should a hue ever be reintroduced, that is the
+one token to change.
 
-**The Two-Mode Rule.** The system has a dark default and a light mode. Dark is primary. The amber accent does not change between modes; everything else inverts. Never introduce a third mode or a mode-specific accent variant.
+### Named rules
+- **Emphasis is one step darker, never a different colour.** Cool Gray → Soft
+  teal → Deep cyan. Nothing in the system jumps two steps.
+- **Display type sits in Soft teal so the accent has somewhere to go.** A
+  heading in the darkest tone leaves its italic word nowhere to step.
+- **Watch the contrast, not the palette.** Cool Gray on Pale Blue is the
+  weakest pair in the system; it is for labels, never for anything the visitor
+  has to read closely.
+- **Rules are hairlines.** `rule` for structure inside a section, `rule-firm`
+  for the line that opens one.
 
 ## 3. Typography
 
-**Display Font:** Bebas Neue (fallback: sans-serif)
-**Body Font:** IBM Plex Mono (fallback: monospace)
-**Accent Font:** Playfair Display (fallback: Georgia, serif)
+Two faces, no third.
 
-**Character:** Three voices, three distinct registers, no overlap. Bebas compresses information into physical mass — it fills space the way a large-format print fills a wall. Mono makes everything feel precise, measured, and accountable. Playfair italic introduces the one moment of warmth and humanity the system allows itself.
+| Role | Face | Notes |
+|---|---|---|
+| Display, headings, the wheel's titles | **Instrument Serif** | 400 only; italic reserved for the accented word. |
+| Body, labels, navigation, forms | **Archivo** | 300–600. |
 
 ### Hierarchy
-- **Display** (400, `clamp(7rem, 21vw, 22rem)`, line-height 0.82, letter-spacing -0.02em): The hero title only. Bebas Neue. The name "MANN" at this scale is the visual anchor of the entire page.
-- **Headline** (400, `clamp(3rem, 6vw, 6rem)`, line-height 0.95): The contact headline ("GET IN TOUCH") and the process section heading. Bebas Neue. Structural, commanding.
-- **Title** (400, `clamp(2rem, 4vw, 3.5rem)`, line-height 1): Service titles, work list items, process steps. Bebas Neue. Still large, but interactive — these expand, these react.
-- **Body** (IBM Plex Mono, 300 weight, 0.88rem, line-height 1.9): All descriptive text — service descriptions, process explanations, contact details. Max line length 70ch.
-- **Label** (IBM Plex Mono, 400 weight, 0.62–0.72rem, letter-spacing 0.2em, uppercase): Navigation links, tab buttons, "What's included" headers, contact detail labels, all UI metadata. The typeface for anything that organizes or names.
-- **Serif Accent** (Playfair Display, italic, 1rem–1.6rem): The hero's "creative" counterword, the hero typewriter phrases, and the interstitial quote plate. Always italic. Never used for headings or labels.
+1. `display` — the hero line and the contact headline. One per screen, at most.
+2. `headline` — a service plate's name.
+3. `title` — a process step.
+4. `lede` — the one paragraph that is allowed to be larger than body.
+5. `body` — everything else.
+6. `label` — uppercase, tracked, muted. Section names, captions, meta keys.
 
-### Named Rules
-**The Three-Register Rule.** Bebas for wall text. Mono for functional text. Playfair for human moments. Each register has a job and stays in it. No Bebas below title scale. No Playfair upright. No Mono in display positions.
-
-**The Compression Rule.** Bebas Neue headlines run at sub-1 line-height (0.82–0.95). Resist the urge to breathe them out. The compressed stack is intentional — it reads as a film contact sheet, not a layout with generous margins.
+### Named rules
+- **Italic is a highlight, not a style.** One italic word per display line,
+  in `signal`.
+- **Labels are tracked and tiny.** `0.18em`, uppercase, `mute`. They name a
+  region; they never explain it.
+- **Negative tracking on display type.** `-0.025em`. The serif is tight.
+- **No all-caps body copy.** Caps belong to labels and buttons only.
 
 ## 4. Elevation
 
-This system is flat by default, with one deliberate exception.
+Almost none. The page is flat paper; depth belongs to the photographs.
 
-All surface hierarchy is expressed through 1px hairline rules (`border: 1px solid rgba(--fg, 0.15)`) and background tonal steps (Void Black → Contact Shadow). No box-shadow for structural depth, no z-axis layering for content. A process row is distinguished from its neighbours by a shared hairline rule, not by a raised surface.
+| Use | Shadow |
+|---|---|
+| Wheel frame | `0 26px 60px -30px shadow` — a print lifted off the wall |
+| Lightbox image | `0 40px 90px -40px shadow` |
+| Everything else | none |
 
-Exactly one exception exists, scoped to a single editorial moment rather than general UI: the **Featured Strip** middle image, elevated above its neighbours in the five-image spread between the contact sheet and Services. The lift is contextual — it marks a deliberate "photograph as object" moment, not a permanent UI surface state.
-
-A lifted print anchors to a real element — a grid, a figure — never to the bottom of a stretched column. A print floating in leftover space reads as a layout accident, not an object.
-
-### Shadow Vocabulary
-- **Amber Nav Underlighting** (`box-shadow: 0 1px 0 0 rgba(196,146,42,0.25)`): Applied to the fixed navigation only. Not a depth signal — a structural accent that grounds the nav against the page surface.
-- **Lightbox Image Outline** (`box-shadow: 0 0 60px rgba(0,0,0,0.6)` + `outline: 2px solid rgba(255,255,255,0.8)`): Isolates the lightbox photograph in the overlay. Functional, not decorative.
-- **Photo-Object Lift** (`box-shadow: 0 18px 40px rgba(0,0,0,0.4)` on the Featured Strip's middle image): Used only on a photograph presented as a physical print — never on cards, containers, or UI chrome.
-- **Frame Edge** (`outline: 1px solid var(--rule); outline-offset: -1px`): Not a shadow at all — the hairline every photographic frame carries on its inside edge, so a dark photograph doesn't dissolve into the black field. Applied to gallery thumbs, band frames, hero sheet frames, contact strip frames, and featured frames. It replaces elevation entirely for photographs that are not Photo-Object Lifts.
-
-### Named Rules
-**The Hairline Rule.** Hierarchy comes from 1px rule lines and typographic scale — never from elevated surfaces or drop shadows on UI elements. The Photo-Object Lift exceptions above are the only places a photograph itself is allowed to cast a shadow; depth is earned, not decorative, and remains rare.
+### Named rules
+- **Rules do the work shadows would.** Sections are separated by hairlines, not
+  by cards and drop shadows.
+- **Nothing is rounded.** `rounded.none` everywhere except the availability dot
+  and the focus ring on a round control.
 
 ## 5. Components
 
-### Buttons
+### Nav
+Fixed, paper at 86% with a blur behind it, one hairline under. Hides on scroll
+down, returns on scroll up. Links are grotesque, `ink-soft`, with a `signal`
+underline that wipes in from the left on hover. The wordmark is serif with a
+vermilion full stop.
 
-Sharp-cornered, typographically-forward, two variants only.
+### Hero
+A two-column grid. On the left the studio wordmark sits at the top and the
+display line, lede and a one-line availability indicator at the bottom, pushed
+apart so the column is held open. The indicator is the label style with the
+pulsing dot — the only piece of live state above the fold, and the only reason
+the hero needs a second voice.
+On the right, a *nuage de points*: a photographer in profile, camera to the
+eye, drawn on a canvas as a scatter of dots. The figure is built part by part
+— head, hair, neck, torso, arms, camera, lens — and each part is rasterised on
+its own so it keeps its own contour; union them into one silhouette and the
+whole thing reads as a blob. A part's contour is dropped where a part in front
+covers it. The dots settle into place once, on first view, and then hold still.
 
-- **Shape:** Zero radius (0px) — hard cuts throughout
-- **Primary** (form submit, tab CTA): Filled with Paper White (`#ffffff`), text in Void Black (`#000000`), 1px solid border matching fill. IBM Plex Mono, 0.7rem, 400 weight, letter-spacing 0.2em, uppercase. Padding 0.8rem 2.5rem.
-- **Primary Hover:** Transparent background, Paper White text, border remains. The fill inverts — the button opens up.
-- **Ghost** (nav CTA, gallery toggle, lang toggle): Transparent background, Paper White border (1px solid), Paper White text. Padding 0.45rem 1.2rem. Fills on hover (reverse of primary).
-- **Focus:** 2px outline in Darkroom Amber (`#c4922a`), 2px offset. The one place amber appears on interactive elements.
-- **Transition:** `background 0.25s ease, color 0.25s ease` — no scale transforms, no positional shifts. The magnetic offset (`.magnetic`) is a micro-interaction layer, not a CSS state.
+The drawing carries the colour hierarchy in its purest form — it is the page's
+statement of it:
 
-### Tab Indicators
+| | Tone | Density |
+|---|---|---|
+| Lens | Deep cyan | densest, largest dots |
+| Camera body | Deep cyan | dense |
+| Arms, hands | Soft teal | medium |
+| Head, body | Cool Gray | sparse |
 
-Not filled states — indicator lines only.
+Density and dot size follow the colour, so the hierarchy survives in greyscale
+and at thumbnail size.
 
-- **Rest:** IBM Plex Mono, 0.7rem, letter-spacing 0.22em, uppercase. Silver Gelatin text. No background. Border-bottom: 2px solid transparent (reserving the space).
-- **Active:** Paper White text. Border-bottom: 2px solid Darkroom Amber.
-- **Hover:** Paper White text, border-bottom: 2px solid `rgba(196,146,42,0.35)` — the amber previewed at low opacity.
+### Works wheel
+Full-viewport sticky stage. Ring at rest with the year label at the centre; the
+drum opens as the page scrolls. The front frame's category sits large and serif
+on the left with `nn / nn` above it; an index of every frame runs down the right,
+the current one in `ink` with a vermilion dash. Click the front frame to enlarge
+it; click any other to turn the wheel to it. Drag with a mouse, arrow keys when
+focused.
 
-### Cards / Containers
+### Service plate
+Two columns, the left one sticky: numeral, name, description, an includes list
+ruled top and bottom, and an enquire link. The right column is a mosaic — one
+wide frame over a two-up grid. Captions appear on hover over a soft gradient.
 
-The system avoids lifted cards. Content is organized through ruled grids.
+### Process ledger
+A ruled list. Numeral, serif title, a `+` that rotates to `×`. One step open at
+a time; the body expands on `grid-template-rows`.
 
-- **Work List Items:** No background, no card. Content delimited by 1px border-bottom rule. The item expands in place.
+### Inputs
+Underline only, transparent ground, label floating up and shrinking into
+`signal` on focus. No boxes, no fills, no rounded corners.
 
-### Inputs / Fields
-
-Open, newspaper-style. No box, no fill, no radius.
-
-- **Style:** Transparent background. Bottom border only (`border-bottom: 1px solid var(--rule)`). No top, left, or right border.
-- **Focus:** Bottom border shifts to Paper White (`border-bottom-color: var(--fg)`). Label floats upward (0.58rem, Paper White, letter-spacing 0.2em) via CSS transition.
-- **Label:** Floating label pattern — starts at field top, moves to -1rem above on focus or fill. IBM Plex Mono, 0.65rem, uppercase, letter-spacing 0.2em.
-- **Textarea:** Same treatment. Fixed height 5rem, no resize handle.
-- **Select:** Appearance reset, monospace, 0.68rem, letter-spacing 0.12em. Silver Gelatin at rest.
-
-### Section Numeral
-
-The `NN / 04` marker in each section header is Bebas Neue at `clamp(2.5rem, 6vw, 6rem)`, drawn as an outline — `color: transparent` with `-webkit-text-stroke: 1px var(--rule)`, guarded by an `@supports` query that leaves it solid Silver Gelatin where text-stroke is unavailable. It is a structural watermark, not a label: never filled, never colored, never below Bebas title scale.
-
-### Navigation
-
-Fixed header, auto-hides on scroll-down (returns on scroll-up).
-
-- **Structure:** Full-width, max-width 1600px centered. Padding 0.9rem 3rem. Border-bottom 1px rule. Amber nav underlighting (shadow).
-- **Logo:** Bebas Neue, 1.6rem, letter-spacing 0.08em. Text scramble on hover.
-- **Links:** IBM Plex Mono, 0.7rem, letter-spacing 0.2em, uppercase. Silver Gelatin at rest, Paper White on hover.
-- **CTA:** Ghost button (see Buttons). "Book Now" / "Réserver".
-- **Mobile:** Nav links hidden. Controls (lang toggle + theme toggle + CTA) distributed across remaining width.
-
-### Gallery Grid
-
-A composed spread on a 6-column track, not a uniform grid and not a masonry flow. Six frames per vertical resolve into an exact rectangle — no ragged edge, no holes:
-- **`.is-feature`:** `grid-column: 1/5; grid-row: 1/3` — the lead frame, spanning both rows of the upper block. No aspect-ratio of its own; it takes its height from the pair beside it.
-- **`.is-stack`:** `grid-column: 5/7`, aspect-ratio 4:3 — two of them, stacked in the right two columns beside the lead.
-- **`.is-third`:** `span 2`, aspect-ratio 3:2 — three of them across the row underneath.
-- **Tablet/mobile (≤900px):** two columns. The lead goes full width at 4:3, the middle four sit two-up at 4:3, and the last frame closes full width at 2:1.
-- **Image treatment:** Full color at all times — no grayscale filter. `object-fit: cover` inside the frame; 5% scale-up on hover. Frame Edge hairline on every thumb.
-- **Frame metadata** (`.frame-meta`): a contact-sheet annotation, not a caption card. Bottom-anchored, IBM Plex Mono 0.55rem / 0.22em uppercase over a black-to-transparent scrim (functional legibility, never an accent fill). Left slot is a three-letter vertical code and frame number — `SPT · 03`, `EVT · 01`, `PPL · 05`, `SEL · 02` — deliberately language-neutral so it needs no translation. Right slot is the localized "View +". Fades in on hover; always visible on `hover: none` devices.
-- **Lightbox:** Black overlay (`rgba(0,0,0,0.92)`), full keyboard navigation (arrows, escape). Image outline: `outline: 2px solid rgba(255,255,255,0.8)`.
-
-### Photo Band
-
-A full-bleed contact sheet in motion — the one component that breaks the 1600px measure. One runs after the hero, one before Contact, in opposite directions.
-
-- **Structure:** A hairline header row (label + frame count, both mono 0.58rem / 0.28em uppercase in Silver Gelatin) over an `overflow: hidden` viewport holding the track. The label lives in the header, never floated over a photograph.
-- **Motion:** `translateX(0 → -50%)` over 75s linear, infinite. The track's children are cloned once in JS so the loop is seamless; clones carry `aria-hidden` and `data-clone`, take no tab stop, and resolve to the original frame's index when clicked.
-- **Direction:** `data-dir="reverse"` flips the second band.
-- **Pause:** on hover and on focus-within.
-- **Frames:** height `clamp(140px, 17vw, 240px)`; landscape frames run 1.45× that height wide, `.is-portrait` frames 0.72×.
-- **Reduced motion:** animation off, band becomes `overflow-x: auto` — a contact sheet you scroll by hand.
-
-### Interstitial
-
-A full-bleed photographic plate carrying one line of Playfair italic, placed between Services and Process.
-
-- **Height:** `clamp(380px, 62vh, 640px)`; `clamp(320px, 52vh, 460px)` under 900px.
-- **Scrim:** `linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.45) 48%, rgba(0,0,0,0.15))` — the minimum needed to hold white text at AA over any frame.
-- **Type:** Playfair Display italic, `clamp(1.5rem, 3.6vw, 3rem)`, max 22ch, white in both modes. This is a photographic plate, not a page surface — it does not invert with the theme.
-- **Parallax:** the image sits in a `inset: -12% 0` box and translates ±8% on scroll, rAF-throttled. Disabled outright under `prefers-reduced-motion`.
-
-### Hero Contact Sheet
-
-Six frames in a 6-column row directly under the hero's bottom rule — evidence before a single line of body copy. Frame height `clamp(72px, 7.5vw, 116px)`, mono index (`01`–`06`) in the top-left corner at `mix-blend-mode: difference`. Under 900px it drops to three frames. The hero photograph's bottom edge is pinned to the top of this row (`bottom: calc(3.5rem + var(--sheet-h))`) so the image never bleeds past it.
-
-### Featured Strip
-
-Five frames between the contact sheet and Services, bottom-aligned in layout and knocked off that line with `transform: translateY()` — never with margins, which would only inflate the row. The middle frame is the anchor: widest column, tallest ratio, and the one Photo-Object Lift. Captions sit under each frame in the same three-letter contact-sheet code as the galleries. Below 900px the offsets are removed and the strip becomes a plain two-up sheet.
+### Lightbox
+The paper ground at 94% with a heavy blur, the photograph centred with its one
+shadow, three square outline buttons. Escape and arrow keys work.
 
 ## 6. Do's and Don'ts
 
-### Do:
-- **Do** use Bebas Neue only at title scale and above. The minimum meaningful use is the service tab title (`clamp(2rem, 4vw, 3.5rem)`).
-- **Do** use IBM Plex Mono at 300 weight for all body copy and at 400 weight for all labels and UI text.
-- **Do** reserve Playfair Display italic for quotes, signatures, and editorial asides — never for headings.
-- **Do** let the dark background carry the photographs. Every layout choice should step back from the images, not compete with them.
-- **Do** express hierarchy through 1px hairline rules and typographic scale. Use border-bottom / border-top, not box-shadow.
-- **Do** use Darkroom Amber and the four vertical accents on ≤10% of any screen, collectively: rule lines, indicators, the nav underlighting, the hero rule. No more.
-- **Do** scope each vertical accent strictly to that vertical's own tab/gallery DOM — never mix accents within one tab-content block.
-- **Do** let example photography render in full color at all times — the photographs are the system's color source; the chrome around them stays achromatic.
-- **Do** maintain zero border-radius on all interactive components — buttons, inputs, tabs, cards, form selects.
-- **Do** match letter-spacing to functional role: 0.2em or more for uppercase labels; near-zero or negative for Bebas headlines.
-- **Do** apply `prefers-reduced-motion` media query to all entrance animations and transitions.
-- **Do** run both EN and FR through any new copy — the site is bilingual with full parity.
-- **Do** give every photographic frame the Frame Edge hairline. A dark photograph without one has no boundary on a black field.
-- **Do** keep frame annotations language-neutral where a three-letter code will do (`SPT`, `EVT`, `PPL`, `SEL`) — it reads as a photographer's shorthand and spares the translation table.
-- **Do** anchor overlapping prints to a real element — a grid, a figure, a frame edge. Never to the bottom of a stretched column.
-- **Do** offset editorial frames with `transform: translateY()`, and give the section the padding to absorb it.
+### Do
+- Let a section be mostly empty. White space is the material.
+- Use one italic word to carry a line, one step darker than the rest of it.
+- Keep every rule a hairline.
+- Size the wheel off the stage, so it keeps its proportions at any viewport.
+- Write labels as names, not sentences.
+- Respect `prefers-reduced-motion`: reveals, eases and hovers all drop out.
+- Keep EN and FR equal — both are written, neither is a fallback.
 
-### Don't:
-- **Don't** use any accent color — amber or vertical — as a fill, a hover background, or a gradient component. The moment one fills a surface, the system loses its precision.
-- **Don't** introduce rounded corners on components. Not `4px`, not `border-radius: 4px "for friendliness"`. Zero radius is a load-bearing decision.
-- **Don't** add shadows to content cards or section containers. Hairlines, not elevation — the only shadow in the system lands on the single named Photo-Object Lift exception, never on UI chrome.
-- **Don't** use this site's visual language to reference soft stock-photo photography aesthetics — no script fonts, no warm pastel backgrounds, no "capturing your precious moments" energy.
-- **Don't** bring in SaaS/startup patterns: Inter or Geist fonts, blue or purple primary CTAs, white card grids with icon-heading-text repeated, metric highlight boxes. This is a photography portfolio.
-- **Don't** use dark neon, purple gradients, cyan glows, or glassmorphism — wrong register entirely.
-- **Don't** animate CSS layout properties (height, width, padding, margin). Use max-height transitions with cubic-bezier(.16,1,.3,1) for accordions; use opacity + transform for reveals.
-- **Don't** use gradient text (`background-clip: text`). Typography uses a single solid color.
-- **Don't** use side-stripe left borders as accent treatments on any list item, card, or callout. The accent appears as bottom-border on tabs and as rule lines — never as a left-side stripe.
-- **Don't** add Bebas Neue below title scale. Using it at 12px or 14px destroys the typeface's character and looks like fallback font styling.
-- **Don't** float a band or plate label over a photograph and hope blend modes save it. Labels belong on a hairline header row.
-- **Don't** let a photo band animate under `prefers-reduced-motion` — it becomes a hand-scrolled sheet, not a paused one.
-- **Don't** present work from one vertical as another's. The Commercial tab shows selected frames under an explicit "full commercial portfolio on request" line rather than relabelling event or sport work.
+### Don't
+- Don't add a dark mode. There is one theme.
+- Don't introduce a third typeface, or a fifth colour.
+- Don't round a corner.
+- Don't put a drop shadow on anything that is not a photograph.
+- Don't animate text on entry — no scrambles, no typewriters, no letter stagger.
+- Don't trap the page scroll. The wheel reads the scroll; it never steals it.
+- Don't let a UI element out-contrast a photograph.

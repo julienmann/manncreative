@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <!-- Google tag (gtag.js) -->
@@ -11,1101 +11,603 @@
   gtag('config', 'G-2ZEZB4R3CP');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mann Photography</title>
+<title>Julien Mann — Photography</title>
+<meta name="description" content="Julien Mann, Montréal photographer. Sport, events, people and commercial work. Good photos, no fuss.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="sport%20examples/web-optimized/IMG_2018.webp" fetchpriority="high" type="image/webp" media="(min-width:481px)">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 
+/* ══ TOKENS ══════════════════════════════════════════════════════════
+   Gallery wall. A warm paper ground, ink-black type, one signal colour.
+   The photographs are the only saturated thing on the page.            */
 :root{
-  --bg:#ffffff;
-  --fg:#000000;
-  --mid:#888888;
-  --light:#eeeeee;
-  --rule:rgba(0,0,0,0.15);
-  --accent:#c4922a;
-  --accent-sport:#b8552e;
-  --accent-events:#6b3a44;
-  --accent-people:#5f7a5e;
-  --accent-commercial:#4c6478;
-  --bebas:'Bebas Neue',sans-serif;
-  --mono:'IBM Plex Mono',monospace;
-  --serif:'Playfair Display',serif;
-}
-[data-theme="dark"]{
-  --bg:#000000;
-  --fg:#ffffff;
-  --mid:#b0aba0;
-  --light:#111111;
-  --rule:rgba(255,255,255,0.15);
+  --ground:#d8e6e8;        /* Pale Blue  — the page */
+  --plate:#c3d5d8;         /* derived tint, for placeholders behind photographs */
+  --ink:#0d1e21;           /* Deep cyan  — strongest: headings, buttons, accents */
+  --ink-soft:#2d464b;      /* Soft teal  — body copy, display type */
+  --mute:#899da0;          /* Cool Gray  — labels, captions, anything inactive */
+  --rule:rgba(13,30,33,.16);
+  --rule-firm:rgba(13,30,33,.32);
+  --signal:#0d1e21;        /* the accent is a value, not a hue: the darkest tone */
+  --shadow:rgba(13,30,33,.4);
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:'Archivo',-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;
+  --pad:clamp(1.25rem,4vw,3.5rem);
+  --gut:clamp(1rem,2.2vw,2rem);
 }
 
-/* ── NOISE OVERLAY ── */
-#noise{
-  position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.04;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  background-repeat:repeat;background-size:128px;
-}
-
-/* ── PROGRESS BAR ── */
-#progress-bar{
-  position:fixed;top:0;left:0;height:2px;
-  background:var(--accent);width:0%;z-index:9997;
-  transition:width .1s linear;
-}
-
-/* ── GLOBAL ── */
-html{scroll-behavior:smooth;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
 body{
-  background:var(--bg);color:var(--fg);
-  font-family:var(--mono);font-weight:300;
-  font-size:14px;line-height:1.7;
-  overflow-x:hidden;
-  transition:background .3s,color .3s;
+  background:var(--ground);color:var(--ink);
+  font-family:var(--sans);font-size:.95rem;font-weight:400;line-height:1.72;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  transition:background .4s ease,color .4s ease;
 }
-::selection{background:var(--fg);color:var(--bg);}
+img{display:block;max-width:100%;}
 a{color:inherit;text-decoration:none;}
-hr{border:none;border-top:1px solid var(--rule);margin:0;}
+button,input,select,textarea{font:inherit;color:inherit;background:none;border:none;}
+button{cursor:pointer;}
+::selection{background:var(--signal);color:var(--ground);}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px;}
 
-/* ── NAV ── */
+/* ══ TYPE ═══════════════════════════════════════════════════════════ */
+.display{
+  font-family:var(--serif);font-weight:400;color:var(--ink-soft);
+  font-size:clamp(3.1rem,9vw,10.5rem);line-height:.9;letter-spacing:-.025em;
+}
+.display em{font-style:italic;color:var(--ink);}
+.h2{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(2.1rem,5vw,4.4rem);line-height:.98;letter-spacing:-.02em;
+}
+.h3{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(1.6rem,2.8vw,2.6rem);line-height:1.05;letter-spacing:-.015em;
+}
+.label{
+  font-family:var(--sans);font-size:.66rem;font-weight:500;
+  text-transform:uppercase;letter-spacing:.18em;color:var(--mute);
+}
+.lede{font-size:clamp(1rem,1.25vw,1.15rem);line-height:1.65;color:var(--ink-soft);max-width:46ch;}
+
+/* ══ SHELL ══════════════════════════════════════════════════════════ */
+.wrap{padding-inline:var(--pad);}
+.rule{height:1px;background:var(--rule);border:0;}
+section{position:relative;}
+
+
+/* ══ NAV ════════════════════════════════════════════════════════════ */
 #nav{
-  position:fixed;top:0;left:0;right:0;z-index:500;
-  background:var(--bg);
-  transition:transform .4s ease,background .3s;
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  background:color-mix(in srgb,var(--ground) 86%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border-bottom:1px solid var(--rule);
-  box-shadow:0 1px 0 0 rgba(196,146,42,.25);
+  transition:transform .45s cubic-bezier(.4,0,.2,1);
 }
 .nav-inner{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:.9rem 3rem;
-  max-width:1600px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+  padding:.85rem var(--pad);
 }
-.nav-logo{
-  font-family:var(--bebas);font-size:1.6rem;letter-spacing:.08em;
-}
-.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-logo{font-family:var(--serif);font-size:1.3rem;letter-spacing:-.01em;white-space:nowrap;}
+.nav-logo span{color:var(--signal);}
+.nav-links{display:flex;gap:1.9rem;list-style:none;}
 .nav-links a{
-  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--mid);position:relative;
-  transition:color .3s;
+  font-size:.78rem;letter-spacing:.02em;color:var(--ink-soft);
+  position:relative;padding-block:.2rem;transition:color .25s;
 }
-.nav-links a:hover{color:var(--fg);}
-.nav-right{display:flex;align-items:center;gap:1.5rem;}
+.nav-links a::after{
+  content:'';position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:var(--signal);transform:scaleX(0);transform-origin:left;
+  transition:transform .32s cubic-bezier(.4,0,.2,1);
+}
+.nav-links a:hover{color:var(--ink);}
+.nav-links a:hover::after{transform:scaleX(1);}
+.nav-right{display:flex;align-items:center;gap:.9rem;}
 #lang-toggle{
-  font-size:.62rem;letter-spacing:.18em;font-family:var(--mono);
-  color:var(--mid);background:none;border:1px solid var(--rule);
-  padding:.3rem .65rem;cursor:pointer;
-  transition:color .25s,border-color .25s;
+  font-size:.66rem;letter-spacing:.16em;color:var(--mute);
+  padding:.35rem .5rem;transition:color .25s;
 }
-#lang-toggle:hover{color:var(--fg);border-color:var(--fg);}
-#lang-toggle.active{color:var(--fg);border-color:var(--fg);}
-
-#theme-toggle{
-  width:36px;height:20px;border:1px solid var(--rule);border-radius:10px;
-  position:relative;cursor:pointer;
-  background:transparent;transition:border-color .3s;
-  flex-shrink:0;
-}
-#theme-toggle::after{
-  content:'';position:absolute;top:3px;left:3px;
-  width:12px;height:12px;border-radius:50%;background:var(--fg);
-  transition:transform .3s,background .3s;
-}
-[data-theme="dark"] #theme-toggle::after{transform:translateX(16px);}
+#lang-toggle:hover{color:var(--ink);}
 .nav-cta{
-  font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
-  border:1px solid var(--fg);padding:.45rem 1.2rem;
-  transition:background .25s,color .25s;
+  font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.55rem 1.1rem;border:1px solid var(--ink);
+  transition:background .3s,color .3s;
 }
-.nav-cta:hover{background:var(--fg);color:var(--bg);}
-
-/* ── HERO ── */
-/* ── WORDMARK ──
-   One MANN CREATIVE serves both the hero and the gallery. It lives in a field
-   spanning the two sections, so it can pin to the viewport as the hero scrolls
-   away and still be stuck when the photographs arrive and start passing over it.
-   Two separate copies could never hand off without a seam. */
-#markfield{position:relative;overflow:clip;}
-.mark-sticky{
-  position:sticky;
-  /* set from JS to the hero h1's own resting position, so the wordmark pins
-     exactly where the hero drew it rather than jumping on the first scroll */
-  top:var(--mark-top,26vh);
-  height:0;pointer-events:none;
-  /* Over the hero photograph, under the gallery prints. #hero is its own
-     stacking context at auto, so z-index 1 clears it; .work-cols is also 1 but
-     comes later in the tree, so the prints still win. */
-  z-index:1;
-}
-/* ...until the gold rule rises past it, after which it slips behind the photo */
-.mark-sticky.is-behind{z-index:0;}
-.mark{
-  position:relative;left:50%;width:100vw;transform:translateX(-50%);
-  font-family:var(--bebas);font-weight:400;
-  font-size:clamp(3.5rem,21vw,22rem);line-height:.78;letter-spacing:-.01em;
-  text-align:center;white-space:nowrap;color:var(--fg);
-  user-select:none;
-}
-/* the heading keeps its box so the hero lays out around it, but not its ink */
-.hero-title-main.is-ghost{color:transparent;}
-
-#hero{
-  --sheet-h:clamp(72px,7.5vw,116px);
-  /* The stack is bottom-anchored, so the bottom padding is what lifts it. With
-     the kicker and the stat lines gone a 3.5rem foot left a dead band on top;
-     shortening the section instead would let the gallery's own MANN CREATIVE
-     peek in below, and read as the wordmark twice over. */
-  --hero-foot:10rem;
-  min-height:100vh;display:flex;flex-direction:column;
-  justify-content:flex-end;
-  padding:calc(60px + 4vw) 3rem var(--hero-foot);
-  max-width:1600px;margin:0 auto;
-  position:relative;
-  isolation:isolate;
-  overflow:clip;
-}
-.hero-img img{
-  width:100%;height:100%;object-fit:cover;display:block;
-}
-.hero-img{
-  /* stops exactly at the top edge of the contact sheet below */
-  position:absolute;top:0;right:0;width:40vw;
-  bottom:calc(var(--hero-foot) + var(--sheet-h));
-  z-index:0;overflow:hidden;
-  clip-path:polygon(18% 0,100% 0,100% 100%,0% 100%);
-}
-.hero-img::before{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(115deg,var(--bg) 0%,transparent 38%,transparent 75%,var(--bg) 100%);
-}
-.hero-img::after{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(to bottom,transparent 32%,var(--bg) 97%);
-}
-.hero-title,.hero-bottom{position:relative;z-index:1;}
-.hero-title{
-  margin-bottom:.5rem;
-}
-.hero-title-bottom{
-  /* break out of the hero's padded column to the full viewport width — the same
-     left:50% / 100vw / translateX(-50%) the gallery backdrop uses. overflow stays
-     hidden so it still masks the line sliding up on load. */
-  position:relative;left:50%;width:100vw;transform:translateX(-50%);
-  overflow:hidden;
-  line-height:.78;
-}
-.hero-title-main{
-  font-family:var(--bebas);
-  font-size:clamp(3.5rem,21vw,22rem);
-  letter-spacing:-.01em;
-  line-height:.78;
-  white-space:nowrap;text-align:center;
-  display:block;
-  transform:translateY(105%);
-  animation:slideUp 1s cubic-bezier(.16,1,.3,1) .12s forwards;
-}
-.hero-title-word{display:block;overflow:hidden;}
-.hero-title-inner{display:block;transform:translateY(100%);animation:slideUp .8s cubic-bezier(.16,1,.3,1) forwards;}
-.hero-title-word:nth-child(2) .hero-title-inner{animation-delay:.1s;}
-.hero-title-word:nth-child(3) .hero-title-inner{animation-delay:.2s;}
-@keyframes slideUp{to{transform:translateY(0);}}
-
-.hero-bottom{
-  display:grid;grid-template-columns:1fr 1fr 1fr;
-  /* The stack is anchored to its foot, so this margin is what lifts the wordmark:
-     widening the gap to the rule pushes the heading up and leaves everything
-     from the rule down exactly where it sits. */
-  gap:3rem;margin-top:8rem;padding-top:2rem;
-  border-top:2px solid rgba(196,146,42,.45);
-  align-items:end;
-}
-.hero-desc{
-  font-size:.88rem;line-height:1.9;color:var(--mid);
+.nav-cta:hover{background:var(--ink);color:var(--ground);}
+@media(max-width:860px){
+  .nav-links{display:none;}
 }
 
-.hero-typewriter{
-  font-family:var(--serif);font-style:italic;font-size:1.1rem;
-  color:var(--fg);
-  text-align:center;
-  width:100%;
-  display:block;
-  /* the line starts empty and types itself in, and the hero stack is anchored to
-     its foot — without a reserved line the whole stack, wordmark included, jumps
-     by a line height the moment the first character lands */
-  min-height:1.6em;line-height:1.6;
+/* ══ HERO ═══════════════════════════════════════════════════════════ */
+#hero{padding-top:clamp(7rem,13vh,10rem);padding-bottom:clamp(2rem,5vw,4rem);}
+.hero-grid{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:clamp(1.5rem,4vw,4rem);align-items:stretch;
 }
-#typewriter-text::after{
-  content:'|';animation:blink 1s step-end infinite;
-  font-style:normal;font-family:var(--mono);
+.hero-left{display:flex;flex-direction:column;justify-content:space-between;gap:2rem;}
+.hero-mark{
+  font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,2.4rem);
+  letter-spacing:-.01em;line-height:1;color:var(--mute);
 }
-@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
-
-.hero-meta{
-  text-align:right;
-  font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;
-  color:var(--mid);line-height:2;
+.hero-mark::after{content:'.';color:var(--signal);}
+.hero-statement{max-width:14ch;}
+.hero-sub{margin-top:clamp(1.5rem,3vw,2.4rem);display:flex;flex-direction:column;gap:1.4rem;}
+.hero-avail{
+  display:flex;align-items:center;gap:.65rem;
+  font-size:.66rem;font-weight:500;text-transform:uppercase;letter-spacing:.18em;
+  color:var(--ink-soft);
 }
-
-/* hero contact sheet — the first evidence, before a single word of copy */
-.hero-sheet{
-  position:relative;z-index:1;
-  display:grid;grid-template-columns:repeat(6,1fr);
-  gap:.4rem;margin-top:2.25rem;
+.hero-avail .dot{margin:0;}
+.hero-figure{position:relative;}
+.hero-figure canvas{
+  display:block;width:100%;aspect-ratio:4/5;
 }
-.hero-sheet-frame{
-  position:relative;overflow:hidden;
-  height:var(--sheet-h);
-}
-.hero-sheet-frame img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;}
-.hero-sheet-frame:hover img{transform:scale(1.06);}
-.hero-sheet-index{
-  position:absolute;top:.35rem;left:.4rem;z-index:1;
-  font-size:.55rem;letter-spacing:.18em;color:#fff;
-  mix-blend-mode:difference;pointer-events:none;
-}
-
-/* ── SECTION STRUCTURE ── */
-.section-header{
-  display:flex;justify-content:space-between;align-items:flex-end;
-  padding:1.2rem 3rem 1rem;
-  max-width:1600px;margin:0 auto;
-  gap:2rem;
-}
-.section-label{
-  font-family:var(--bebas);font-size:2rem;letter-spacing:.12em;text-transform:uppercase;color:var(--fg);
-  border-bottom:2px solid var(--accent);padding-bottom:.15rem;
-}
-.section-num{
-  font-family:var(--bebas);
-  font-size:clamp(2.5rem,6vw,6rem);
-  letter-spacing:.02em;line-height:.72;
-  color:var(--mid);
-  user-select:none;
-}
-@supports((-webkit-text-stroke:1px #000) or (text-stroke:1px #000)){
-  .section-num{
-    color:transparent;
-    -webkit-text-stroke:1px var(--rule);
-  }
-}
-.section-container{padding:0 3rem;max-width:1600px;margin:0 auto;}
-
-/* ── WORK ──
-   The prints run down four columns of their own natural heights and pass over
-   the name, which is pinned at mid-viewport a layer below them. Nothing here is
-   cropped: a photograph keeps the shape it was taken in, and the columns are
-   offset against each other so the sheet reads as laid by hand, not tiled. */
-#work{
-  position:relative;
-  /* `clip`, not `hidden`: clip is not a scroll container, so the name inside
-     can still stick to the viewport while its overflow is cut off */
-  overflow:clip;
-  padding:4.5rem 3rem 1.5rem;max-width:1600px;margin:0 auto;
-}
-
-.work-field{position:relative;}
-
-.work-cols{
-  position:relative;z-index:1;
-  display:grid;grid-template-columns:repeat(var(--work-cols,4),1fr);
-  gap:2.5rem;align-items:start;
-}
-.work-col{display:flex;flex-direction:column;gap:2.5rem;}
-/* the columns start at different heights, which is what stops four tidy rows
-   from forming across the top */
-.work-col:nth-child(2){margin-top:5.5rem;}
-.work-col:nth-child(3){margin-top:1.25rem;}
-.work-col:nth-child(4){margin-top:8rem;}
-
-.work-item{
-  position:relative;margin:0;cursor:pointer;
-  opacity:1;transition:opacity .35s ease,transform .35s ease;
-}
-.work-item img{width:100%;height:auto;display:block;}
-.work-item:focus-visible{outline:1px solid var(--accent);outline-offset:3px;}
-.work-cols.is-swapping .work-item{opacity:0;transform:translateY(.6rem);}
-.work-cap{
-  position:absolute;left:0;bottom:0;
-  padding:.4rem .6rem;
-  font-family:var(--mono);font-size:.52rem;letter-spacing:.22em;
-  color:var(--bg);background:var(--fg);
-  opacity:0;transform:translateY(.4rem);
-  transition:opacity .3s ease,transform .3s ease;
-}
-.work-item:hover .work-cap,.work-item:focus-visible .work-cap{opacity:1;transform:none;}
-
-/* the filters lead the section and then ride the top of the viewport, clearing
-   the fixed nav, for as long as the work is on screen */
-.work-bar{
-  position:sticky;top:var(--work-bar-top,5.5rem);z-index:3;
-  display:flex;justify-content:space-between;align-items:center;gap:.8rem;
-  margin-bottom:2.25rem;
-  pointer-events:none;
-}
-.work-filters{display:flex;gap:.4rem;flex-wrap:wrap;pointer-events:auto;}
-.work-f{
-  pointer-events:auto;
-  font-family:var(--mono);font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;
-  padding:.6rem 1rem;line-height:1;
-  color:var(--fg);background:var(--bg);border:1px solid var(--rule);
-  cursor:pointer;text-decoration:none;
-  transition:background .25s ease,color .25s ease,border-color .25s ease;
-}
-.work-f:hover{border-color:var(--fg);}
-.work-f.is-on{background:var(--fg);color:var(--bg);border-color:var(--fg);}
-
-/* ── SERVICES TABS ── */
-#services{padding:3rem 0;}
-.services-pricing-note{
-  max-width:1600px;margin:0 auto;
-  padding:.9rem 3rem 0;
-  font-size:.72rem;letter-spacing:.08em;color:var(--mid);font-family:var(--mono);
-  border-top:1px solid var(--rule);
-}
-.tabs-row{
-  display:flex;gap:0;border-bottom:1px solid var(--rule);
-  max-width:1600px;margin:0 auto;padding:0 3rem;
-}
-.tab-btn{
-  font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;
-  padding:1rem 2rem;cursor:pointer;
-  border-bottom:2px solid transparent;margin-bottom:-1px;
-  color:var(--mid);transition:color .3s,border-color .3s;
-  background:none;border-top:none;border-left:none;border-right:none;
-  font-family:var(--mono);
-}
-.tab-btn:hover{color:var(--fg);border-bottom-color:color-mix(in srgb, var(--tab-accent,var(--accent)) 35%, transparent);}
-.tab-btn.active{color:var(--fg);border-bottom-color:var(--tab-accent,var(--accent));}
-.tab-btn[data-tab="sport"]{--tab-accent:var(--accent-sport);}
-.tab-btn[data-tab="events"]{--tab-accent:var(--accent-events);}
-.tab-btn[data-tab="portraits"]{--tab-accent:var(--accent-people);}
-.tab-btn[data-tab="commercial"]{--tab-accent:var(--accent-commercial);}
-
-.tab-content{display:none;}
-.tab-content.active{display:block;}
-#tab-sport{--tab-accent:var(--accent-sport);}
-#tab-events{--tab-accent:var(--accent-events);}
-#tab-portraits{--tab-accent:var(--accent-people);}
-#tab-commercial{--tab-accent:var(--accent-commercial);}
-
-.tab-top{
-  display:flex;justify-content:space-between;align-items:baseline;
-  padding:2.5rem 3rem 1.5rem;
-  border-bottom:2px solid var(--tab-accent,var(--rule));
-}
-.tab-title{
-  font-family:var(--bebas);
-  font-size:clamp(2rem,4vw,3.5rem);
-  line-height:1;
-}
-.tab-cta{
-  display:inline-block;
-  padding:.6rem 1.8rem;border:1px solid var(--fg);
-  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
-  transition:background .25s,color .25s;flex-shrink:0;
-}
-.tab-cta:hover{background:var(--fg);color:var(--bg);border-color:var(--tab-accent,var(--fg));}
-
-.tab-body{
-  display:grid;grid-template-columns:1fr 1fr;
-  border-bottom:1px solid var(--rule);
-}
-.tab-desc-col{
-  padding:2rem 3rem;
-  border-right:1px solid var(--rule);
-}
-.tab-desc{font-size:.9rem;color:var(--mid);line-height:1.95;}
-
-.tab-includes-col{padding:2rem 3rem;}
-.tab-includes-label{
-  font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;
-  color:var(--mid);margin-bottom:1rem;display:block;
-}
-.include-item{
-  display:flex;align-items:flex-start;gap:.75rem;
-  padding:.5rem 0;border-bottom:1px solid var(--rule);
-  font-size:.82rem;
-}
-.include-item:last-child{border-bottom:none;}
-.include-item::before{
-  content:'→';color:var(--mid);flex-shrink:0;
-}
-
-/* ── PROCESS ── */
-#process{padding:3rem 0;}
-.process-list{list-style:none;}
-.process-item{
-  border-bottom:1px solid var(--rule);
-  cursor:pointer;
-}
-.process-trigger{
-  display:flex;align-items:center;gap:3rem;
-  padding:1.5rem 3rem;
-  max-width:1600px;margin:0 auto;
-  transition:padding .3s;
-}
-.process-item.open .process-trigger{padding-top:2rem;}
-.process-step-num{
-  font-family:var(--bebas);font-size:1.2rem;color:var(--mid);
-  width:3rem;flex-shrink:0;
-}
-.process-step-title{
-  font-family:var(--bebas);
-  font-size:clamp(1.5rem,3vw,2.5rem);
-  flex:1;transition:letter-spacing .4s;
-}
-.process-item.open .process-step-title{letter-spacing:.05em;}
-.process-icon{
-  font-size:.9rem;color:var(--mid);
-  transition:transform .4s;
-}
-.process-item.open .process-icon{transform:rotate(45deg);color:var(--fg);}
-
-.process-body{
-  max-height:0;overflow:hidden;
-  transition:max-height .5s cubic-bezier(.16,1,.3,1);
-}
-.process-item.open .process-body{max-height:200px;}
-.process-body-inner{
-  padding:0 3rem 2.5rem calc(3rem + 3rem + 3rem);
-  font-size:.88rem;color:var(--mid);line-height:1.9;
-  max-width:700px;
-}
-
-
-/* ── CONTACT ── */
-#contact{padding:3rem 0;}
-.contact-grid{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:0;
-}
-.contact-left{
-  padding:2.5rem 3rem;border-right:1px solid var(--rule);
-}
-.contact-headline{
-  font-family:var(--bebas);
-  font-size:clamp(3rem,6vw,7rem);
-  line-height:.9;margin-bottom:3rem;
-}
-.contact-detail{
-  margin-bottom:2rem;
-  padding-bottom:2rem;
-  border-bottom:1px solid var(--rule);
-}
-.contact-detail-label{
-  font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;
-  color:var(--mid);margin-bottom:.4rem;
-}
-.contact-detail-val{font-size:.95rem;}
-.availability-dot{
-  display:inline-block;width:7px;height:7px;border-radius:50%;
-  background:#000;animation:pulse 2s ease-in-out infinite;
-  margin-right:.5rem;
-  /* in dark mode stays white due to mix-blend */
-  background:var(--fg);
+.dot{
+  display:inline-block;width:.42rem;height:.42rem;border-radius:50%;
+  background:var(--signal);margin-right:.45rem;vertical-align:middle;
+  animation:pulse 2.6s ease-in-out infinite;
 }
 @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;align-items:start;}
+  .hero-statement{max-width:none;}
+  .hero-figure{margin-top:2.5rem;}
+  .hero-figure canvas{aspect-ratio:3/4;}
+}
 
-.contact-right{padding:2.5rem 3rem;}
-.form-field{
-  position:relative;margin-bottom:2rem;
+/* ══ WORKS WHEEL ════════════════════════════════════════════════════
+   The ring opens into a drum as the page scrolls past it. The stage is
+   sticky inside a tall wrapper, so nothing hijacks the scroll — the
+   wheel is simply read off how far through the wrapper the page is.   */
+#wheel-wrap{position:relative;background:var(--ground);}
+#wheel-stage{
+  position:sticky;top:0;height:100svh;overflow:hidden;
+  display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;
 }
-.form-input,.form-textarea,.form-select{
-  width:100%;background:transparent;
-  border:none;border-bottom:1px solid var(--rule);
-  padding:.8rem 0 .6rem;
-  color:var(--fg);font-family:var(--mono);font-size:.88rem;font-weight:300;
-  outline:none;
-  transition:border-color .3s;
+.wheel-plane{position:absolute;top:50%;left:50%;transform-style:preserve-3d;}
+.wheel-card{
+  position:absolute;backface-visibility:hidden;will-change:transform;cursor:pointer;
 }
-.form-label-float{
-  position:absolute;top:.8rem;left:0;
-  font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--mid);pointer-events:none;
-  transition:all .25s ease;
+.wheel-card .face{
+  display:block;width:100%;height:100%;overflow:hidden;background:var(--plate);
+  box-shadow:0 26px 60px -30px var(--shadow);transform-origin:center center;
 }
-.form-input:focus~.form-label-float,
-.form-input:not(:placeholder-shown)~.form-label-float,
-.form-textarea:focus~.form-label-float,
-.form-textarea:not(:placeholder-shown)~.form-label-float{
-  top:-1rem;font-size:.58rem;color:var(--fg);
+.wheel-card img{width:100%;height:100%;object-fit:cover;pointer-events:none;}
+.wheel-label{
+  position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+  font-family:var(--serif);letter-spacing:-.02em;line-height:1;text-align:center;
 }
-.form-input:focus,.form-textarea:focus{border-bottom-color:var(--fg);}
-.form-input::placeholder,.form-textarea::placeholder{opacity:0;}
-.form-textarea{resize:none;height:5rem;}
-.char-count{
-  position:absolute;right:0;top:.8rem;
-  font-size:.62rem;color:var(--mid);transition:color .3s;
+.wheel-title{
+  position:absolute;top:50%;left:var(--pad);transform:translateY(-50%);
+  pointer-events:none;opacity:0;max-width:30%;
+  font-family:var(--serif);letter-spacing:-.02em;line-height:1.02;
 }
-.char-count.warn{color:var(--fg);}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
-.form-select{
-  appearance:none;cursor:pointer;
-  font-size:.68rem;letter-spacing:.12em;
-  color:var(--mid);
+.wheel-title small{
+  display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.6rem;
 }
-option{background:var(--bg);}
-.submit-row{
-  display:flex;align-items:center;gap:2rem;
-  margin-top:1rem;
+.wheel-index{
+  position:absolute;top:14vh;right:var(--pad);text-align:right;list-style:none;
+  line-height:1.9;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
 }
-.form-submit{
-  padding:.8rem 2.5rem;background:var(--fg);
-  border:1px solid var(--fg);color:var(--bg);
-  font-family:var(--mono);font-size:.7rem;
-  letter-spacing:.2em;text-transform:uppercase;
-  font-weight:400;cursor:pointer;
-  transition:background .25s,color .25s;
+.wheel-index button{color:var(--mute);transition:color .3s;letter-spacing:inherit;font-size:inherit;}
+.wheel-index button:hover{color:var(--ink);}
+.wheel-index li.on button{color:var(--ink);}
+.wheel-index li.on button::before{
+  content:'';display:inline-block;width:1.2rem;height:1px;background:var(--signal);
+  vertical-align:middle;margin-right:.5rem;
 }
-.form-submit:hover{background:transparent;color:var(--fg);}
-.form-submit span{position:relative;}
-.submit-note{font-size:.65rem;color:var(--mid);}
+.wheel-hint{
+  position:absolute;left:0;right:0;bottom:1.1rem;text-align:center;
+  font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);
+  pointer-events:none;transition:opacity .4s;
+}
+@media(max-width:720px){
+  .wheel-index{display:none;}
+  .wheel-title{left:var(--pad);right:var(--pad);max-width:none;top:auto;bottom:9vh;transform:none;}
+}
 
-/* ── FOOTER ── */
-footer{
-  border-top:1px solid var(--rule);
-  padding:2rem 3rem;
+/* ══ SERVICES ═══════════════════════════════════════════════════════ */
+#services{padding-top:clamp(4rem,9vw,8rem);}
+.plate{
+  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  gap:clamp(1.5rem,4vw,4rem);
+  padding-block:clamp(3rem,7vw,6rem);border-top:1px solid var(--rule);
+}
+.plate-left{position:sticky;top:6rem;align-self:start;}
+.plate-num{font-size:.66rem;letter-spacing:.2em;color:var(--signal);display:block;margin-bottom:1rem;}
+.plate-title{margin-bottom:1.3rem;}
+.plate-desc{color:var(--ink-soft);max-width:44ch;margin-bottom:2rem;}
+.includes{list-style:none;border-top:1px solid var(--rule);}
+.includes li{
+  padding:.65rem 0;border-bottom:1px solid var(--rule);
+  font-size:.82rem;color:var(--ink-soft);display:flex;gap:.9rem;
+}
+.includes li::before{content:'—';color:var(--signal);flex:none;}
+.plate-cta{
+  display:inline-block;margin-top:1.8rem;font-size:.72rem;letter-spacing:.12em;
+  text-transform:uppercase;border-bottom:1px solid var(--rule-firm);padding-bottom:.3rem;
+  transition:border-color .3s,color .3s;
+}
+.plate-cta:hover{border-color:var(--signal);color:var(--signal);}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:var(--gut);align-content:start;}
+.mosaic figure{position:relative;overflow:hidden;cursor:pointer;background:var(--plate);}
+.mosaic figure:first-child{grid-column:1/-1;}
+.mosaic img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .5s;}
+.mosaic figure:first-child img{aspect-ratio:3/2;}
+.mosaic figure:hover img{transform:scale(1.035);}
+.mosaic figcaption{
+  position:absolute;left:0;bottom:0;right:0;padding:.7rem .8rem;
   display:flex;justify-content:space-between;align-items:center;
-  max-width:1600px;margin:0 auto;
+  font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:#fff;
+  background:linear-gradient(to top,rgba(0,0,0,.55),transparent);
+  opacity:0;transform:translateY(.4rem);transition:opacity .35s,transform .35s;
 }
-.footer-logo{font-family:var(--bebas);font-size:1.4rem;letter-spacing:.1em;}
-.footer-copy{font-size:.65rem;letter-spacing:.12em;color:var(--mid);}
-.footer-social{display:flex;gap:2rem;}
-.footer-social a{
-  font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--mid);transition:color .3s;
+.mosaic figure:hover figcaption,.mosaic figure:focus-visible figcaption{opacity:1;transform:none;}
+.pricing-note{
+  color:var(--mute);font-size:.82rem;max-width:52ch;margin-bottom:clamp(2rem,5vw,4rem);
 }
-.footer-social a:hover{color:var(--fg);}
-
-/* ── MAGNETIC BTN ── */
-.magnetic{display:inline-block;transition:transform .3s cubic-bezier(.16,1,.3,1);}
-
-/* ── FRAME EDGE ──
-   dark photographs on a black field lose their own edges; a hairline
-   inside the frame gives every print a boundary without adding depth */
-.gallery-thumb,.hero-sheet-frame{
-  outline:1px solid var(--rule);
-  outline-offset:-1px;
+@media(max-width:860px){
+  .plate{grid-template-columns:1fr;}
+  .plate-left{position:static;}
 }
 
-/* ── REVEAL ── */
-.reveal{opacity:0;transform:translateY(1.5rem);transition:opacity .7s ease,transform .7s ease;}
-.reveal.visible{opacity:1;transform:none;}
-
-/* ── SCRAMBLE ── */
-.scramble{display:inline-block;}
-
-/* ── SERVICE PHOTO GALLERY ── */
-.tab-gallery{
-  padding:0 3rem 2rem;
+/* ══ PROCESS ════════════════════════════════════════════════════════ */
+#process{padding-top:clamp(4rem,9vw,8rem);}
+.ledger{list-style:none;border-top:1px solid var(--rule-firm);}
+.step{border-bottom:1px solid var(--rule);}
+.step-trigger{
+  width:100%;display:grid;grid-template-columns:4rem 1fr 2rem;gap:1rem;align-items:baseline;
+  padding:clamp(1.2rem,2.6vw,2rem) 0;text-align:left;
 }
-.gallery-note{
-  font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;
-  color:var(--mid);margin-top:.9rem;display:none;
+.step-n{font-size:.66rem;letter-spacing:.2em;color:var(--mute);}
+.step-t{font-family:var(--serif);font-size:clamp(1.5rem,3.2vw,2.5rem);line-height:1.05;letter-spacing:-.015em;color:var(--ink-soft);transition:color .3s;}
+.step:hover .step-t{color:var(--ink);}
+.step-i{justify-self:end;color:var(--mute);font-size:1.1rem;transition:transform .4s cubic-bezier(.4,0,.2,1);}
+.step.open .step-i{transform:rotate(45deg);}
+.step-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.4,0,.2,1);}
+.step.open .step-body{grid-template-rows:1fr;}
+.step-body-in{overflow:hidden;}
+.step-body-in p{
+  padding:0 0 clamp(1.4rem,3vw,2.4rem) 5rem;max-width:62ch;color:var(--ink-soft);font-size:.9rem;
 }
-.gallery-note.visible{display:block;}
-.gallery-header{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:1.2rem 0;
-  margin-bottom:0;
-}
-.gallery-label{
-  font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;
-  color:var(--mid);margin-bottom:0;display:block;
-  border-bottom:1px solid var(--tab-accent,var(--rule));padding-bottom:.4rem;
-}
-/* a composed spread, not a uniform grid: one lead frame, a stacked pair
-   beside it, three across underneath — the rows resolve exactly, no holes */
-.gallery-grid{
-  display:grid;
-  grid-template-columns:repeat(6,1fr);
-  gap:.5rem;
-  margin-top:.75rem;
-  margin-bottom:0;
-}
-.gallery-thumb{
-  overflow:hidden;
-  position:relative;
-}
-.gallery-thumb img{
-  width:100%;height:100%;object-fit:cover;display:block;
-  transition:transform .5s ease;
-}
-.gallery-thumb.is-feature{grid-column:1/5;grid-row:1/3;}
-.gallery-thumb.is-stack{grid-column:5/7;aspect-ratio:4/3;}
-.gallery-thumb.is-third{grid-column:span 2;aspect-ratio:3/2;}
-.gallery-thumb:hover img{transform:scale(1.05);}
-
-/* frame metadata — reads like a contact-sheet annotation, not a caption card */
-.frame-meta{
-  position:absolute;inset:auto 0 0 0;z-index:2;
-  display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;
-  padding:1.4rem .7rem .6rem;
-  font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;
-  color:#fff;
-  background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0));
-  opacity:0;transform:translateY(.4rem);
-  transition:opacity .35s ease,transform .35s ease;
-  pointer-events:none;
-}
-.gallery-thumb:hover .frame-meta,
-.gallery-thumb:focus-visible .frame-meta{opacity:1;transform:none;}
-.frame-meta-view{white-space:nowrap;}
-@media(hover:none){
-  /* nothing to hover with, so the labels simply stay on */
-  .frame-meta,.work-cap{opacity:1;transform:none;}
+@media(max-width:620px){
+  .step-trigger{grid-template-columns:2.6rem 1fr 1.6rem;}
+  .step-body-in p{padding-left:2.6rem;}
 }
 
-/* ── LIGHTBOX ── */
-#lightbox{
-  display:none;position:fixed;inset:0;z-index:9000;
-  background:rgba(0,0,0,.92);
-  align-items:center;justify-content:center;
+/* ══ CONTACT ════════════════════════════════════════════════════════ */
+#contact{padding-top:clamp(4rem,9vw,8rem);padding-bottom:clamp(4rem,8vw,7rem);}
+.contact-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2rem,5vw,5rem);}
+.contact-headline{margin-bottom:2.5rem;}
+.detail{padding-block:1rem;border-bottom:1px solid var(--rule);}
+.detail:first-of-type{border-top:1px solid var(--rule);}
+.detail-k{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:.3rem;}
+.detail-v{font-size:.9rem;}
+.detail-v small{color:var(--mute);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--gut);}
+.field{position:relative;margin-bottom:1.9rem;}
+.field input,.field textarea,.field select{
+  width:100%;padding:.55rem 0;border-bottom:1px solid var(--rule-firm);
+  font-size:.92rem;transition:border-color .3s;
 }
-#lightbox.open{display:flex;}
-#lightbox-img{
-  max-width:90vw;max-height:88vh;
-  object-fit:contain;
-  box-shadow:0 0 60px rgba(0,0,0,.6);
-  outline:2px solid rgba(255,255,255,.8);
+.field textarea{resize:vertical;min-height:7rem;}
+.field select{color:var(--ink-soft);cursor:pointer;-webkit-appearance:none;appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:calc(100% - 10px) 1.05rem,calc(100% - 5px) 1.05rem;background-size:5px 5px;background-repeat:no-repeat;}
+.field input::placeholder,.field textarea::placeholder{color:transparent;}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--signal);}
+.float{
+  position:absolute;left:0;top:.55rem;color:var(--mute);font-size:.92rem;
+  pointer-events:none;transform-origin:left;
+  transition:transform .3s cubic-bezier(.4,0,.2,1),color .3s;
 }
-#lightbox-close{
-  position:absolute;top:1.5rem;right:1.75rem;
-  background:none;border:none;color:#fff;
-  font-size:1.4rem;cursor:pointer;opacity:.7;
-  transition:opacity .2s;line-height:1;
+.field input:focus~.float,.field input:not(:placeholder-shown)~.float,
+.field textarea:focus~.float,.field textarea:not(:placeholder-shown)~.float{
+  transform:translateY(-1.35rem) scale(.72);color:var(--signal);
 }
-#lightbox-close:hover{opacity:1;}
-#lightbox-prev,#lightbox-next{
-  position:absolute;top:50%;transform:translateY(-50%);
-  background:none;border:none;color:#fff;
-  font-size:3rem;cursor:pointer;opacity:.5;
-  transition:opacity .2s;line-height:1;padding:0 1.25rem;
+.char-count{position:absolute;right:0;bottom:-1.3rem;font-size:.62rem;color:var(--mute);letter-spacing:.1em;}
+.char-count.warn{color:var(--signal);}
+.submit-row{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;margin-top:1rem;}
+.submit{
+  padding:.85rem 2.4rem;background:var(--ink);color:var(--ground);
+  font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  border:1px solid var(--ink);transition:background .3s,color .3s;
 }
-#lightbox-prev:hover,#lightbox-next:hover{opacity:1;}
-#lightbox-prev{left:.5rem;}
-#lightbox-next{right:.5rem;}
-
-/* ── RESPONSIVE ── */
-@media(max-width:900px){
-  /* nav */
-  .nav-inner{padding:.9rem 1.5rem;justify-content:space-between;}
-  .nav-links{display:none;}
-  .nav-right{flex:1;justify-content:space-evenly;margin-left:1.5rem;}
-
-  /* hero */
-  #hero{padding-left:1.5rem;padding-right:1.5rem;}
-  .hero-bottom{grid-template-columns:1fr;gap:1.5rem;}
-  .hero-meta{text-align:left;}
-  .hero-typewriter{text-align:left;}
-
-  /* sections */
-  .section-container,.section-header{padding-left:1.5rem;padding-right:1.5rem;}
-
-
-  /* services tabs */
-  .services-pricing-note{padding:.9rem 1.5rem 0;}
-  .tabs-row{padding:0 1.5rem;overflow-x:auto;}
-  .tab-top{flex-wrap:wrap;gap:1rem;padding:1.5rem 1.5rem;}
-  .tab-body{grid-template-columns:1fr;}
-  .tab-desc-col{padding:1.5rem 1.5rem;border-right:none;border-bottom:1px solid var(--rule);}
-  .tab-includes-col{padding:1.5rem 1.5rem;}
-  .tab-gallery{padding:0 1.5rem 1.5rem;}
-
-  /* a phone gets a taller, narrower sheet — same tiles, different sheet shape */
-  #work{--work-cols:3;padding:3rem 1.5rem 1rem;}
-  .work-cols,.work-col{gap:1.25rem;}
-  .work-col:nth-child(2){margin-top:3rem;}
-  .work-col:nth-child(3){margin-top:.75rem;}
-
-  /* hero sheet: three frames is enough evidence on a phone */
-  .hero-sheet{grid-template-columns:repeat(3,1fr);margin-top:1.5rem;}
-  .hero-sheet-frame:nth-child(n+4){display:none;}
-
-  /* galleries collapse to a two-up sheet with a full-width lead and closer */
-  .gallery-grid{grid-template-columns:repeat(2,1fr);}
-  .gallery-thumb.is-feature{grid-column:1/3;grid-row:auto;aspect-ratio:4/3;}
-  .gallery-thumb.is-stack,.gallery-thumb.is-third{grid-column:span 1;aspect-ratio:4/3;}
-  .gallery-thumb:last-child{grid-column:span 2;aspect-ratio:2/1;}
-
-  /* process */
-  .process-trigger{padding-left:1.5rem;padding-right:1.5rem;gap:1.5rem;}
-  .process-body-inner{padding:0 1.5rem 2rem 1.5rem;}
-
-  /* contact */
+.submit:hover:not(:disabled){background:transparent;color:var(--ink);}
+.submit:disabled{opacity:.5;cursor:wait;}
+.submit-note{font-size:.72rem;color:var(--mute);}
+@media(max-width:860px){
   .contact-grid{grid-template-columns:1fr;}
-  .contact-left{border-right:none;border-bottom:1px solid var(--rule);padding:2rem 1.5rem;}
-  .contact-right{padding:2rem 1.5rem;}
-  .form-row{grid-template-columns:1fr;}
-  .submit-row{flex-wrap:wrap;gap:1rem;}
-
-  /* footer */
-  footer{flex-direction:column;gap:1.2rem;padding:2rem 1.5rem;text-align:center;}
-  .footer-social{justify-content:center;}
+  .form-row{grid-template-columns:1fr;gap:0;}
 }
 
-/* ── SMALL PHONES (≤480px) ── */
-@media(max-width:480px){
-  #work{--work-cols:2;padding:2.5rem 1.25rem 1rem;}
-  .work-cols,.work-col{gap:.9rem;}
-  .work-col:nth-child(2){margin-top:2rem;}
-  .work-bar{flex-direction:column;align-items:flex-start;gap:.5rem;--work-bar-top:7.5rem;}
-
-  .gallery-grid{gap:.3rem;}
-  .gallery-thumb.is-feature{aspect-ratio:3/2;}
-  .tab-btn{padding:.8rem 1rem;font-size:.62rem;}
-  .hero-img{display:none;}
+/* ══ FOOTER ═════════════════════════════════════════════════════════ */
+footer{
+  border-top:1px solid var(--rule-firm);padding:2rem var(--pad) 2.5rem;
+  display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem;flex-wrap:wrap;
 }
+.footer-logo{font-family:var(--serif);font-size:1.15rem;}
+.footer-copy,footer a{font-size:.72rem;color:var(--mute);}
+.footer-social a{border-bottom:1px solid var(--rule);transition:color .3s,border-color .3s;}
+.footer-social a:hover{color:var(--signal);border-color:var(--signal);}
 
-/* ── REDUCED MOTION ── */
+/* ══ LIGHTBOX ═══════════════════════════════════════════════════════ */
+#lightbox{
+  position:fixed;inset:0;z-index:1000;background:color-mix(in srgb,var(--ground) 94%,transparent);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  display:none;place-items:center;padding:clamp(2rem,6vw,5rem);
+}
+#lightbox.open{display:grid;}
+#lightbox img{max-width:100%;max-height:85vh;object-fit:contain;box-shadow:0 40px 90px -40px var(--shadow);}
+#lightbox button{
+  position:absolute;color:var(--ink);font-size:1.4rem;line-height:1;
+  width:2.8rem;height:2.8rem;display:grid;place-items:center;
+  border:1px solid var(--rule);transition:background .25s,color .25s;
+}
+#lightbox button:hover{background:var(--ink);color:var(--ground);}
+#lb-close{top:var(--pad);right:var(--pad);}
+#lb-prev{left:var(--pad);top:50%;transform:translateY(-50%);}
+#lb-next{right:var(--pad);top:50%;transform:translateY(-50%);}
+
+/* ══ REVEAL ═════════════════════════════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);}
+.reveal.in{opacity:1;transform:none;}
+
 @media(prefers-reduced-motion:reduce){
-  .reveal{transition:none;opacity:1;transform:none;}
-  .hero-title-main,.hero-title-inner{animation:none!important;transform:none!important;}
-  .process-body,.gallery-grid{transition:none;}
-  .gallery-thumb:hover img,
-  .hero-sheet-frame:hover img{transform:none;}
-  #typewriter-text::after{animation:none;}
-  .availability-dot{animation:none;}
-  /* filtering swaps the prints over without the fade */
-  .work-item{transition:none;}
-  .work-cols.is-swapping .work-item{opacity:1;transform:none;}
-  .frame-meta{transition:none;opacity:1;transform:none;}
+  html{scroll-behavior:auto;}
+  .reveal{opacity:1;transform:none;transition:none;}
+  .dot{animation:none;}
+  .mosaic img,.step-body{transition:none;}
 }
-
 </style>
 </head>
-<body>
+<body id="top">
 
-<div id="noise"></div>
-<div id="progress-bar"></div>
-
-<!-- NAV -->
+<!-- ══ NAV ══ -->
 <nav id="nav">
   <div class="nav-inner">
-    <a href="/" class="nav-logo scramble" data-text="JULIEN MANN">JULIEN MANN</a>
+    <a href="#top" class="nav-logo">Julien Mann<span>.</span></a>
     <ul class="nav-links">
-      <li><a href="#services" class="scramble" data-text="Services" data-i18n="nav.services">Services</a></li>
-      <li><a href="#process" class="scramble" data-text="Process" data-i18n="nav.process">Process</a></li>
-      <li><a href="#contact" class="scramble" data-text="Contact" data-i18n="nav.contact">Contact</a></li>
+      <li><a href="#work" data-i18n="nav.work">Work</a></li>
+      <li><a href="#services" data-i18n="nav.services">Services</a></li>
+      <li><a href="#process" data-i18n="nav.process">Process</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
     </ul>
     <div class="nav-right">
-      <button id="lang-toggle" aria-label="Toggle language">FR</button>
-      <button id="theme-toggle" aria-label="Toggle theme"></button>
-      <a href="#contact" class="nav-cta magnetic" data-i18n="nav.cta">Contact Me</a>
+      <button id="lang-toggle" aria-label="Switch language">FR</button>
+      <a href="#contact" class="nav-cta" data-i18n="nav.cta">Enquire</a>
     </div>
   </div>
 </nav>
 
-<!-- HERO -->
-<div id="markfield">
-<div class="mark-sticky" aria-hidden="true"><div class="mark">MANN CREATIVE</div></div>
-
-<section id="hero">
-  <div class="hero-img" aria-hidden="true"><picture><source media="(min-width:481px)" srcset="sport%20examples/web-optimized/IMG_2018.webp" type="image/webp"><source media="(min-width:481px)" srcset="sport%20examples/web-optimized/IMG_2018.jpg"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" loading="eager" fetchpriority="high" width="1135" height="1280"></picture></div>
-  <h1 class="hero-title">
-    <div class="hero-title-bottom">
-      <span class="hero-title-main is-ghost">MANN CREATIVE</span>
+<!-- ══ HERO ══ -->
+<section id="hero" class="wrap">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <span class="hero-mark">Mann Creative</span>
+      <div>
+        <h1 class="display hero-statement" data-i18n="hero.title">Photographs,<br>not <em>moments</em>.</h1>
+        <div class="hero-sub">
+          <p class="lede" data-i18n="hero.lede">Sport, events, people and commercial work out of Montréal. You brief me, I show up, you get pictures you'll actually use.</p>
+        <p class="hero-avail"><span class="dot"></span><span data-i18n="hero.avail">Booking for 2027 now</span></p>
+        </div>
+      </div>
     </div>
-  </h1>
-  <div class="hero-bottom">
+    <figure class="hero-figure reveal">
+      <canvas id="hero-cloud" role="img" aria-label="Point-cloud drawing of a photographer in profile, camera raised to the eye"></canvas>
+    </figure>
+  </div>
 
-    <p class="hero-desc" data-i18n="hero.desc">Photography for people, sport, and brands.<br>Portraits, events &amp; commercial.</p>
-    <div class="hero-typewriter">
-      <span id="typewriter-text"></span>
-    </div>
-    <div class="hero-meta" data-i18n="hero.meta">↓ Scroll to explore</div>
-  </div>
-  <div class="hero-sheet" data-lb-group="hero">
-    <figure class="hero-sheet-frame js-lb"><span class="hero-sheet-index">01</span><picture><source srcset="event%20examples/web-optimized/DSCF9757.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9757.jpg" alt="Event photograph — Montréal" loading="lazy" width="1280" height="854"></picture></figure>
-    <figure class="hero-sheet-frame js-lb"><span class="hero-sheet-index">02</span><picture><source srcset="people%20examples/web-optimized/DSCF2963.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2963.jpg" alt="Portrait photograph" loading="lazy" width="720" height="1280"></picture></figure>
-    <figure class="hero-sheet-frame js-lb"><span class="hero-sheet-index">03</span><picture><source srcset="sport%20examples/web-optimized/DSCF6163.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF6163.jpg" alt="Sport photograph" loading="lazy" width="720" height="1280"></picture></figure>
-    <figure class="hero-sheet-frame js-lb"><span class="hero-sheet-index">04</span><picture><source srcset="event%20examples/web-optimized/DSCF0433%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF0433%20copy.jpg" alt="Event photograph" loading="lazy" width="1280" height="853"></picture></figure>
-    <figure class="hero-sheet-frame js-lb"><span class="hero-sheet-index">05</span><picture><source srcset="people%20examples/web-optimized/DSCF7999.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF7999.jpg" alt="Portrait photograph" loading="lazy" width="1280" height="720"></picture></figure>
-    <figure class="hero-sheet-frame js-lb"><span class="hero-sheet-index">06</span><picture><source srcset="sport%20examples/web-optimized/IMG_2042.webp" type="image/webp"><img src="sport%20examples/web-optimized/IMG_2042.jpg" alt="Sport photograph" loading="lazy" width="1280" height="854"></picture></figure>
-  </div>
 </section>
 
-<!-- WORK -->
+<!-- ══ WORK — THE WHEEL ══ -->
 <section id="work" aria-label="Selected work">
-  <div class="work-bar">
-    <div class="work-filters" role="group" aria-label="Filter by category">
-      <button type="button" class="work-f is-on" data-f="all" aria-pressed="true" data-i18n="work.f.all">All</button>
-      <button type="button" class="work-f" data-f="SPT" aria-pressed="false" data-i18n="work.f.sport">Sport</button>
-      <button type="button" class="work-f" data-f="EVT" aria-pressed="false" data-i18n="work.f.events">Events</button>
-      <button type="button" class="work-f" data-f="PPL" aria-pressed="false" data-i18n="work.f.people">People</button>
-    </div>
-    <a href="#contact" class="work-f work-contact" data-i18n="work.contact">Contact</a>
-  </div>
-
-  <div class="work-field">
-  <div class="work-cols" data-lb-group="work">
-    <figure class="work-item js-lb" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/IMG_2018.webp" type="image/webp"><img src="sport%20examples/web-optimized/IMG_2018.jpg" alt="Sport photograph" loading="eager" fetchpriority="low" width="1135" height="1280"></picture><figcaption class="work-cap">SPT · 01</figcaption></figure>
-    <figure class="work-item js-lb" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF9492.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9492.jpg" alt="Event photograph" loading="eager" fetchpriority="low" width="1280" height="854"></picture><figcaption class="work-cap">EVT · 02</figcaption></figure>
-    <figure class="work-item js-lb" data-cat="PPL"><picture><source srcset="people%20examples/web-optimized/DSCF2055.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2055.jpg" alt="Portrait photograph" loading="eager" fetchpriority="low" width="720" height="1280"></picture><figcaption class="work-cap">PPL · 03</figcaption></figure>
-    <figure class="work-item js-lb" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/DSCF4981.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF4981.jpg" alt="Sport photograph" loading="eager" fetchpriority="low" width="1280" height="1021"></picture><figcaption class="work-cap">SPT · 04</figcaption></figure>
-    <figure class="work-item js-lb" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF0115%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF0115%20copy.jpg" alt="Event photograph" loading="lazy" width="1280" height="854"></picture><figcaption class="work-cap">EVT · 05</figcaption></figure>
-    <figure class="work-item js-lb" data-cat="PPL"><picture><source srcset="people%20examples/web-optimized/DSCF2981.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2981.jpg" alt="Portrait photograph" loading="lazy" width="720" height="1280"></picture><figcaption class="work-cap">PPL · 06</figcaption></figure>
-    <figure class="work-item js-lb" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/DSCF5056.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF5056.jpg" alt="Sport photograph" loading="lazy" width="720" height="1280"></picture><figcaption class="work-cap">SPT · 07</figcaption></figure>
-    <figure class="work-item js-lb" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF9794%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9794%20copy.jpg" alt="Event photograph" loading="lazy" width="1280" height="854"></picture><figcaption class="work-cap">EVT · 08</figcaption></figure>
-    <figure class="work-item js-lb" data-cat="PPL"><picture><source srcset="people%20examples/web-optimized/DSCF8578%20copy.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF8578%20copy.jpg" alt="Portrait photograph" loading="lazy" width="1280" height="854"></picture><figcaption class="work-cap">PPL · 09</figcaption></figure>
-    <figure class="work-item js-lb" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/IMG_2042.webp" type="image/webp"><img src="sport%20examples/web-optimized/IMG_2042.jpg" alt="Sport photograph" loading="lazy" width="1280" height="854"></picture><figcaption class="work-cap">SPT · 10</figcaption></figure>
-    <figure class="work-item js-lb" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF0605%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF0605%20copy.jpg" alt="Event photograph" loading="lazy" width="853" height="1280"></picture><figcaption class="work-cap">EVT · 11</figcaption></figure>
-    <figure class="work-item js-lb" data-cat="PPL"><picture><source srcset="people%20examples/web-optimized/DSCF8359.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF8359.jpg" alt="Portrait photograph" loading="lazy" width="1280" height="720"></picture><figcaption class="work-cap">PPL · 12</figcaption></figure>
-    <figure class="work-item js-lb" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/DSCF4764.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF4764.jpg" alt="Sport photograph" loading="lazy" width="720" height="1280"></picture><figcaption class="work-cap">SPT · 13</figcaption></figure>
-    <figure class="work-item js-lb" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF0433%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF0433%20copy.jpg" alt="Event photograph" loading="lazy" width="1280" height="853"></picture><figcaption class="work-cap">EVT · 14</figcaption></figure>
-    <figure class="work-item js-lb" data-cat="PPL"><picture><source srcset="people%20examples/web-optimized/DSCF2963.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2963.jpg" alt="Portrait photograph" loading="lazy" width="720" height="1280"></picture><figcaption class="work-cap">PPL · 15</figcaption></figure>
-    <figure class="work-item js-lb" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/DSCF6163.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF6163.jpg" alt="Sport photograph" loading="lazy" width="720" height="1280"></picture><figcaption class="work-cap">SPT · 16</figcaption></figure>
-    <figure class="work-item js-lb" data-cat="EVT"><picture><source srcset="event%20examples/web-optimized/DSCF9757.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9757.jpg" alt="Event photograph" loading="lazy" width="1280" height="854"></picture><figcaption class="work-cap">EVT · 17</figcaption></figure>
-    <figure class="work-item js-lb" data-cat="PPL"><picture><source srcset="people%20examples/web-optimized/DSCF7999.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF7999.jpg" alt="Portrait photograph" loading="lazy" width="1280" height="720"></picture><figcaption class="work-cap">PPL · 18</figcaption></figure>
-    <figure class="work-item js-lb" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/DSCF1351.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF1351.jpg" alt="Sport photograph" loading="lazy" width="1280" height="853"></picture><figcaption class="work-cap">SPT · 19</figcaption></figure>
-    <figure class="work-item js-lb" data-cat="SPT"><picture><source srcset="sport%20examples/web-optimized/DSCF1298.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF1298.jpg" alt="Sport photograph" loading="lazy" width="853" height="1280"></picture><figcaption class="work-cap">SPT · 20</figcaption></figure>
-  </div>
-  </div>
-
-</section>
-</div>
-
-<!-- SERVICES TABS -->
-<section id="services">
-  <div class="section-header">
-    <span class="section-label" data-i18n="services.label">Services</span>
-    <span class="section-num">01 / 03</span>
-  </div>
-
-  <div class="tabs-row">
-    <button class="tab-btn active" data-tab="events" data-i18n="services.tab.events">Events</button>
-    <button class="tab-btn" data-tab="sport" data-i18n="services.tab.sport">Sport</button>
-    <button class="tab-btn" data-tab="portraits" data-i18n="services.tab.portraits">People</button>
-    <button class="tab-btn" data-tab="commercial" data-i18n="services.tab.commercial">Commercial</button>
-  </div>
-  <p class="services-pricing-note" data-i18n="services.pricing.note">Pricing is per job and varies from shoot to shoot. Get in touch for a quote tailored to your project.</p>
-
-  <div class="tab-content" id="tab-portraits">
-    <div class="tab-top">
-      <h3 class="tab-title" data-i18n="services.portraits.title">PEOPLE</h3>
-      <a href="#contact" class="tab-cta magnetic" data-i18n="services.enquire">Enquire Now →</a>
-    </div>
-    <div class="tab-body">
-      <div class="tab-desc-col">
-        <p class="tab-desc" data-i18n="services.portraits.desc">A 2-hour session at a location that works for you. Good for individuals, couples, families, and headshots. We'll have a quick chat beforehand so I know what you're after, and I'll be straight with you about what'll work and what won't.</p>
-      </div>
-      <div class="tab-includes-col">
-        <span class="tab-includes-label" data-i18n="services.included">What's included</span>
-        <div class="include-item" data-i18n="services.portraits.i1">Pre-shoot consultation call</div>
-        <div class="include-item" data-i18n="services.portraits.i2">2-hour session, 1 location</div>
-        <div class="include-item" data-i18n="services.portraits.i3">40+ fully retouched images</div>
-        <div class="include-item" data-i18n="services.portraits.i4">Private online gallery, 12 months</div>
-        <div class="include-item" data-i18n="services.portraits.i5">Commercial use available on request</div>
-      </div>
-    </div>
-    <div class="tab-gallery">
-      <div class="gallery-grid" data-lb-group="people">
-        <figure class="gallery-thumb is-feature js-lb"><picture><source srcset="people%20examples/web-optimized/DSCF8578%20copy.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF8578%20copy.jpg" alt="People example" loading="lazy" width="1280" height="854"></picture><figcaption class="frame-meta"><span>PPL · 01</span><span class="frame-meta-view" data-i18n="gallery.view">View +</span></figcaption></figure>
-        <figure class="gallery-thumb is-stack js-lb"><picture><source srcset="people%20examples/web-optimized/DSCF2055.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2055.jpg" alt="People example" loading="lazy" width="720" height="1280"></picture><figcaption class="frame-meta"><span>PPL · 02</span><span class="frame-meta-view" data-i18n="gallery.view">View +</span></figcaption></figure>
-        <figure class="gallery-thumb is-stack js-lb"><picture><source srcset="people%20examples/web-optimized/DSCF7999.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF7999.jpg" alt="People example" loading="lazy" width="1280" height="720"></picture><figcaption class="frame-meta"><span>PPL · 03</span><span class="frame-meta-view" data-i18n="gallery.view">View +</span></figcaption></figure>
-        <figure class="gallery-thumb is-third js-lb"><picture><source srcset="people%20examples/web-optimized/DSCF2963.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2963.jpg" alt="People example" loading="lazy" width="720" height="1280"></picture><figcaption class="frame-meta"><span>PPL · 04</span><span class="frame-meta-view" data-i18n="gallery.view">View +</span></figcaption></figure>
-        <figure class="gallery-thumb is-third js-lb"><picture><source srcset="people%20examples/web-optimized/DSCF8359.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF8359.jpg" alt="People example" loading="lazy" width="1280" height="720"></picture><figcaption class="frame-meta"><span>PPL · 05</span><span class="frame-meta-view" data-i18n="gallery.view">View +</span></figcaption></figure>
-        <figure class="gallery-thumb is-third js-lb"><picture><source srcset="people%20examples/web-optimized/DSCF2981.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2981.jpg" alt="People example" loading="lazy" width="720" height="1280"></picture><figcaption class="frame-meta"><span>PPL · 06</span><span class="frame-meta-view" data-i18n="gallery.view">View +</span></figcaption></figure>
-      </div>
-    </div>
-  </div>
-
-  <div class="tab-content active" id="tab-events">
-    <div class="tab-top">
-      <h3 class="tab-title" data-i18n="services.events.title">EVENTS</h3>
-      <a href="#contact" class="tab-cta magnetic" data-i18n="services.enquire">Enquire Now →</a>
-    </div>
-    <div class="tab-body">
-      <div class="tab-desc-col">
-        <p class="tab-desc" data-i18n="services.events.desc">Full coverage for corporate and school events, parties, and galas. I keep out of the way and focus on the moments that actually matter, keeping it candid, real, and uninterrupted. Available for half-day or full-day bookings.</p>
-      </div>
-      <div class="tab-includes-col">
-        <span class="tab-includes-label" data-i18n="services.included">What's included</span>
-        <div class="include-item" data-i18n="services.events.i1">Pre-event consultation + venue walkthrough</div>
-        <div class="include-item" data-i18n="services.events.i2">Half or full day coverage</div>
-        <div class="include-item" data-i18n="services.events.i3">200+ retouched images</div>
-        <div class="include-item" data-i18n="services.events.i4">Private online gallery, 12 months</div>
-        <div class="include-item" data-i18n="services.events.i5">Print release included</div>
-      </div>
-    </div>
-    <div class="tab-gallery">
-      <div class="gallery-grid" data-lb-group="events">
-        <figure class="gallery-thumb is-feature js-lb"><picture><source srcset="event%20examples/web-optimized/DSCF9492.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9492.jpg" alt="Event example" loading="lazy" width="1280" height="854"></picture><figcaption class="frame-meta"><span>EVT · 01</span><span class="frame-meta-view" data-i18n="gallery.view">View +</span></figcaption></figure>
-        <figure class="gallery-thumb is-stack js-lb"><picture><source srcset="event%20examples/web-optimized/DSCF0605%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF0605%20copy.jpg" alt="Event example" loading="lazy" width="853" height="1280"></picture><figcaption class="frame-meta"><span>EVT · 02</span><span class="frame-meta-view" data-i18n="gallery.view">View +</span></figcaption></figure>
-        <figure class="gallery-thumb is-stack js-lb"><picture><source srcset="event%20examples/web-optimized/DSCF0115%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF0115%20copy.jpg" alt="Event example" loading="lazy" width="1280" height="854"></picture><figcaption class="frame-meta"><span>EVT · 03</span><span class="frame-meta-view" data-i18n="gallery.view">View +</span></figcaption></figure>
-        <figure class="gallery-thumb is-third js-lb"><picture><source srcset="event%20examples/web-optimized/DSCF9757.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9757.jpg" alt="Event example" loading="lazy" width="1280" height="854"></picture><figcaption class="frame-meta"><span>EVT · 04</span><span class="frame-meta-view" data-i18n="gallery.view">View +</span></figcaption></figure>
-        <figure class="gallery-thumb is-third js-lb"><picture><source srcset="event%20examples/web-optimized/DSCF0433%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF0433%20copy.jpg" alt="Event example" loading="lazy" width="1280" height="853"></picture><figcaption class="frame-meta"><span>EVT · 05</span><span class="frame-meta-view" data-i18n="gallery.view">View +</span></figcaption></figure>
-        <figure class="gallery-thumb is-third js-lb"><picture><source srcset="event%20examples/web-optimized/DSCF9794%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9794%20copy.jpg" alt="Event example" loading="lazy" width="1280" height="854"></picture><figcaption class="frame-meta"><span>EVT · 06</span><span class="frame-meta-view" data-i18n="gallery.view">View +</span></figcaption></figure>
-      </div>
-    </div>
-  </div>
-
-  <div class="tab-content" id="tab-sport">
-    <div class="tab-top">
-      <h3 class="tab-title" data-i18n="services.sport.title">SPORT</h3>
-      <a href="#contact" class="tab-cta magnetic" data-i18n="services.enquire">Enquire Now →</a>
-    </div>
-    <div class="tab-body">
-      <div class="tab-desc-col">
-        <p class="tab-desc" data-i18n="services.sport.desc">Event coverage for races, matches, competitions, and training sessions. I shoot fast, move around the venue, and know where to be to get the good frames. Available for one-off events or ongoing season coverage. Fast turnaround as standard.</p>
-      </div>
-      <div class="tab-includes-col">
-        <span class="tab-includes-label" data-i18n="services.included">What's included</span>
-        <div class="include-item" data-i18n="services.sport.i1">Pre-event venue walkthrough &amp; planning</div>
-        <div class="include-item" data-i18n="services.sport.i2">Full event day coverage</div>
-        <div class="include-item" data-i18n="services.sport.i3">150+ retouched selects delivered</div>
-        <div class="include-item" data-i18n="services.sport.i4">Fast turnaround — 48hr rush available</div>
-        <div class="include-item" data-i18n="services.sport.i5">Editorial &amp; commercial licensing options</div>
-      </div>
-    </div>
-    <div class="tab-gallery">
-      <div class="gallery-grid" data-lb-group="sport">
-        <figure class="gallery-thumb is-feature js-lb"><picture><source srcset="sport%20examples/web-optimized/DSCF4981.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF4981.jpg" alt="Sport example" loading="lazy" width="1280" height="1021"></picture><figcaption class="frame-meta"><span>SPT · 01</span><span class="frame-meta-view" data-i18n="gallery.view">View +</span></figcaption></figure>
-        <figure class="gallery-thumb is-stack js-lb"><picture><source srcset="sport%20examples/web-optimized/DSCF4764.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF4764.jpg" alt="Sport example" loading="lazy" width="720" height="1280"></picture><figcaption class="frame-meta"><span>SPT · 02</span><span class="frame-meta-view" data-i18n="gallery.view">View +</span></figcaption></figure>
-        <figure class="gallery-thumb is-stack js-lb"><picture><source srcset="sport%20examples/web-optimized/IMG_2042.webp" type="image/webp"><img src="sport%20examples/web-optimized/IMG_2042.jpg" alt="Sport example" loading="lazy" width="1280" height="854"></picture><figcaption class="frame-meta"><span>SPT · 03</span><span class="frame-meta-view" data-i18n="gallery.view">View +</span></figcaption></figure>
-        <figure class="gallery-thumb is-third js-lb"><picture><source srcset="sport%20examples/web-optimized/DSCF5056.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF5056.jpg" alt="Sport example" loading="lazy" width="720" height="1280"></picture><figcaption class="frame-meta"><span>SPT · 04</span><span class="frame-meta-view" data-i18n="gallery.view">View +</span></figcaption></figure>
-        <figure class="gallery-thumb is-third js-lb"><picture><source srcset="sport%20examples/web-optimized/IMG_2018.webp" type="image/webp"><img src="sport%20examples/web-optimized/IMG_2018.jpg" alt="Sport example" loading="lazy" width="1135" height="1280"></picture><figcaption class="frame-meta"><span>SPT · 05</span><span class="frame-meta-view" data-i18n="gallery.view">View +</span></figcaption></figure>
-        <figure class="gallery-thumb is-third js-lb"><picture><source srcset="sport%20examples/web-optimized/DSCF6163.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF6163.jpg" alt="Sport example" loading="lazy" width="720" height="1280"></picture><figcaption class="frame-meta"><span>SPT · 06</span><span class="frame-meta-view" data-i18n="gallery.view">View +</span></figcaption></figure>
-      </div>
-    </div>
-  </div>
-
-  <div class="tab-content" id="tab-commercial">
-    <div class="tab-top">
-      <h3 class="tab-title" data-i18n="services.commercial.title">COMMERCIAL</h3>
-      <a href="#contact" class="tab-cta magnetic" data-i18n="services.enquire">Enquire Now →</a>
-    </div>
-    <div class="tab-body">
-      <div class="tab-desc-col">
-        <p class="tab-desc" data-i18n="services.commercial.desc">Product shots, brand campaigns, and corporate portraits. I can handle the full shoot — planning, on-set direction, and post-production — or work within your existing team. Licensing terms are agreed upfront, no surprises later.</p>
-      </div>
-      <div class="tab-includes-col">
-        <span class="tab-includes-label" data-i18n="services.included">What's included</span>
-        <div class="include-item" data-i18n="services.commercial.i1">Creative brief &amp; mood board review</div>
-        <div class="include-item" data-i18n="services.commercial.i2">Multi-day rates available</div>
-        <div class="include-item" data-i18n="services.commercial.i4">Post-production &amp; retouching</div>
-        <div class="include-item" data-i18n="services.commercial.i5">Full commercial licensing</div>
-      </div>
+  <div id="wheel-wrap">
+    <div id="wheel-stage" role="group" aria-label="Selected work" tabindex="0">
+      <div class="wheel-plane" id="wheel-plane"></div>
+      <div class="wheel-label" id="wheel-label" data-i18n="work.ring">Work ’26</div>
+      <div class="wheel-title" id="wheel-title"></div>
+      <ol class="wheel-index" id="wheel-index"></ol>
+      <div class="wheel-hint" id="wheel-hint" data-i18n="work.hint">Scroll to turn · click a frame to enlarge</div>
     </div>
   </div>
 </section>
 
-<!-- PROCESS -->
-<section id="process">
-  <div class="section-header">
-    <span class="section-label" data-i18n="process.label">How It Works</span>
-    <span class="section-num">02 / 03</span>
+<!-- ══ SERVICES ══ -->
+<section id="services" class="wrap">
+  <p class="pricing-note" data-i18n="services.pricing.note">Pricing is per job and varies from shoot to shoot. Get in touch for a quote tailored to your project.</p>
+
+  <div class="plate">
+    <div class="plate-left">
+      <span class="plate-num">01</span>
+      <h3 class="h2 plate-title" data-i18n="services.events.title">Events</h3>
+      <p class="plate-desc" data-i18n="services.events.desc">Full coverage for corporate and school events, parties, and galas. I keep out of the way and focus on the moments that actually matter, keeping it candid, real, and uninterrupted. Available for half-day or full-day bookings.</p>
+      <ul class="includes">
+        <li data-i18n="services.events.i1">Pre-event consultation + venue walkthrough</li>
+        <li data-i18n="services.events.i2">Half or full day coverage</li>
+        <li data-i18n="services.events.i3">200+ retouched images</li>
+        <li data-i18n="services.events.i4">Private online gallery, 12 months</li>
+        <li data-i18n="services.events.i5">Print release included</li>
+      </ul>
+      <a href="#contact" class="plate-cta" data-i18n="services.enquire">Enquire →</a>
+    </div>
+    <div class="mosaic" data-lb-group="events">
+      <figure class="js-lb"><picture><source srcset="event%20examples/web-optimized/DSCF9492.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9492.jpg" alt="Event photograph" loading="lazy" width="1280" height="854"></picture><figcaption><span>EVT · 01</span><span data-i18n="gallery.view">View +</span></figcaption></figure>
+      <figure class="js-lb"><picture><source srcset="event%20examples/web-optimized/DSCF0115%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF0115%20copy.jpg" alt="Event photograph" loading="lazy" width="1280" height="854"></picture><figcaption><span>EVT · 02</span><span data-i18n="gallery.view">View +</span></figcaption></figure>
+      <figure class="js-lb"><picture><source srcset="event%20examples/web-optimized/DSCF9757.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9757.jpg" alt="Event photograph" loading="lazy" width="1280" height="854"></picture><figcaption><span>EVT · 03</span><span data-i18n="gallery.view">View +</span></figcaption></figure>
+      <figure class="js-lb"><picture><source srcset="event%20examples/web-optimized/DSCF0433%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF0433%20copy.jpg" alt="Event photograph" loading="lazy" width="1280" height="853"></picture><figcaption><span>EVT · 04</span><span data-i18n="gallery.view">View +</span></figcaption></figure>
+      <figure class="js-lb"><picture><source srcset="event%20examples/web-optimized/DSCF9794%20copy.webp" type="image/webp"><img src="event%20examples/web-optimized/DSCF9794%20copy.jpg" alt="Event photograph" loading="lazy" width="1280" height="854"></picture><figcaption><span>EVT · 05</span><span data-i18n="gallery.view">View +</span></figcaption></figure>
+    </div>
   </div>
-  <ul class="process-list">
-    <li class="process-item">
-      <div class="process-trigger">
-        <span class="process-step-num">01</span>
-        <span class="process-step-title" data-i18n="process.s1.title">Initial Enquiry</span>
-        <span class="process-icon">+</span>
-      </div>
-      <div class="process-body"><div class="process-body-inner" data-i18n="process.s1.body">Fill in the contact form or email me directly. Tell me roughly what you need — even a vague brief is fine to start. I'll get back to you within 24 hours. I'm not taking on huge numbers of projects at once, so if your dates work, we can usually move quickly.</div></div>
+
+  <div class="plate">
+    <div class="plate-left">
+      <span class="plate-num">02</span>
+      <h3 class="h2 plate-title" data-i18n="services.sport.title">Sport</h3>
+      <p class="plate-desc" data-i18n="services.sport.desc">Event coverage for races, matches, competitions, and training sessions. I shoot fast, move around the venue, and know where to be to get the good frames. Available for one-off events or ongoing season coverage. Fast turnaround as standard.</p>
+      <ul class="includes">
+        <li data-i18n="services.sport.i1">Pre-event venue walkthrough &amp; planning</li>
+        <li data-i18n="services.sport.i2">Full event day coverage</li>
+        <li data-i18n="services.sport.i3">150+ retouched selects delivered</li>
+        <li data-i18n="services.sport.i4">Fast turnaround — 48hr rush available</li>
+        <li data-i18n="services.sport.i5">Editorial &amp; commercial licensing options</li>
+      </ul>
+      <a href="#contact" class="plate-cta" data-i18n="services.enquire">Enquire →</a>
+    </div>
+    <div class="mosaic" data-lb-group="sport">
+      <figure class="js-lb"><picture><source srcset="sport%20examples/web-optimized/DSCF4981.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF4981.jpg" alt="Sport photograph" loading="lazy" width="1280" height="1021"></picture><figcaption><span>SPT · 01</span><span data-i18n="gallery.view">View +</span></figcaption></figure>
+      <figure class="js-lb"><picture><source srcset="sport%20examples/web-optimized/DSCF4764.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF4764.jpg" alt="Sport photograph" loading="lazy" width="720" height="1280"></picture><figcaption><span>SPT · 02</span><span data-i18n="gallery.view">View +</span></figcaption></figure>
+      <figure class="js-lb"><picture><source srcset="sport%20examples/web-optimized/IMG_2042.webp" type="image/webp"><img src="sport%20examples/web-optimized/IMG_2042.jpg" alt="Sport photograph" loading="lazy" width="1280" height="854"></picture><figcaption><span>SPT · 03</span><span data-i18n="gallery.view">View +</span></figcaption></figure>
+      <figure class="js-lb"><picture><source srcset="sport%20examples/web-optimized/DSCF1351.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF1351.jpg" alt="Sport photograph" loading="lazy" width="1280" height="853"></picture><figcaption><span>SPT · 04</span><span data-i18n="gallery.view">View +</span></figcaption></figure>
+      <figure class="js-lb"><picture><source srcset="sport%20examples/web-optimized/DSCF1298.webp" type="image/webp"><img src="sport%20examples/web-optimized/DSCF1298.jpg" alt="Sport photograph" loading="lazy" width="853" height="1280"></picture><figcaption><span>SPT · 05</span><span data-i18n="gallery.view">View +</span></figcaption></figure>
+    </div>
+  </div>
+
+  <div class="plate">
+    <div class="plate-left">
+      <span class="plate-num">03</span>
+      <h3 class="h2 plate-title" data-i18n="services.people.title">People</h3>
+      <p class="plate-desc" data-i18n="services.people.desc">A 2-hour session at a location that works for you. Good for individuals, couples, families, and headshots. We'll have a quick chat beforehand so I know what you're after, and I'll be straight with you about what'll work and what won't.</p>
+      <ul class="includes">
+        <li data-i18n="services.people.i1">Pre-shoot consultation call</li>
+        <li data-i18n="services.people.i2">2-hour session, 1 location</li>
+        <li data-i18n="services.people.i3">40+ fully retouched images</li>
+        <li data-i18n="services.people.i4">Private online gallery, 12 months</li>
+        <li data-i18n="services.people.i5">Commercial use available on request</li>
+      </ul>
+      <a href="#contact" class="plate-cta" data-i18n="services.enquire">Enquire →</a>
+    </div>
+    <div class="mosaic" data-lb-group="people">
+      <figure class="js-lb"><picture><source srcset="people%20examples/web-optimized/DSCF8578%20copy.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF8578%20copy.jpg" alt="Portrait photograph" loading="lazy" width="1280" height="854"></picture><figcaption><span>PPL · 01</span><span data-i18n="gallery.view">View +</span></figcaption></figure>
+      <figure class="js-lb"><picture><source srcset="people%20examples/web-optimized/DSCF2055.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2055.jpg" alt="Portrait photograph" loading="lazy" width="720" height="1280"></picture><figcaption><span>PPL · 02</span><span data-i18n="gallery.view">View +</span></figcaption></figure>
+      <figure class="js-lb"><picture><source srcset="people%20examples/web-optimized/DSCF7999.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF7999.jpg" alt="Portrait photograph" loading="lazy" width="1280" height="720"></picture><figcaption><span>PPL · 03</span><span data-i18n="gallery.view">View +</span></figcaption></figure>
+      <figure class="js-lb"><picture><source srcset="people%20examples/web-optimized/DSCF2963.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2963.jpg" alt="Portrait photograph" loading="lazy" width="720" height="1280"></picture><figcaption><span>PPL · 04</span><span data-i18n="gallery.view">View +</span></figcaption></figure>
+      <figure class="js-lb"><picture><source srcset="people%20examples/web-optimized/DSCF2981.webp" type="image/webp"><img src="people%20examples/web-optimized/DSCF2981.jpg" alt="Portrait photograph" loading="lazy" width="720" height="1280"></picture><figcaption><span>PPL · 05</span><span data-i18n="gallery.view">View +</span></figcaption></figure>
+    </div>
+  </div>
+
+  <div class="plate">
+    <div class="plate-left">
+      <span class="plate-num">04</span>
+      <h3 class="h2 plate-title" data-i18n="services.commercial.title">Commercial</h3>
+      <p class="plate-desc" data-i18n="services.commercial.desc">Product shots, brand campaigns, and corporate portraits. I can handle the full shoot — planning, on-set direction, and post-production — or work within your existing team. Licensing terms are agreed upfront, no surprises later.</p>
+      <ul class="includes">
+        <li data-i18n="services.commercial.i1">Creative brief &amp; mood board review</li>
+        <li data-i18n="services.commercial.i2">Multi-day rates available</li>
+        <li data-i18n="services.commercial.i4">Post-production &amp; retouching</li>
+        <li data-i18n="services.commercial.i5">Full commercial licensing</li>
+      </ul>
+      <a href="#contact" class="plate-cta" data-i18n="services.enquire">Enquire →</a>
+    </div>
+    <div class="plate-left" style="position:static;">
+      <p class="lede" data-i18n="services.commercial.note">Commercial examples are shared on request — most of that work sits under client agreements. Tell me what you're planning and I'll send the closest relevant set.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROCESS ══ -->
+<section id="process" class="wrap">
+  <ul class="ledger">
+    <li class="step">
+      <button class="step-trigger" type="button" aria-expanded="false">
+        <span class="step-n">01</span>
+        <span class="step-t" data-i18n="process.s1.title">Initial enquiry</span>
+        <span class="step-i" aria-hidden="true">+</span>
+      </button>
+      <div class="step-body"><div class="step-body-in"><p data-i18n="process.s1.body">Fill in the contact form or email me directly. Tell me roughly what you need — even a vague brief is fine to start. I'll get back to you within 24 hours. I'm not taking on huge numbers of projects at once, so if your dates work, we can usually move quickly.</p></div></div>
     </li>
-    <li class="process-item">
-      <div class="process-trigger">
-        <span class="process-step-num">02</span>
-        <span class="process-step-title" data-i18n="process.s2.title">Consultation</span>
-        <span class="process-icon">+</span>
-      </div>
-      <div class="process-body"><div class="process-body-inner" data-i18n="process.s2.body">A quick call to talk through what you need, where, and when. We'll cover the logistics, the look you're after, and the budget. No obligation — if it's not the right fit for either of us, that's fine too.</div></div>
+    <li class="step">
+      <button class="step-trigger" type="button" aria-expanded="false">
+        <span class="step-n">02</span>
+        <span class="step-t" data-i18n="process.s2.title">Consultation</span>
+        <span class="step-i" aria-hidden="true">+</span>
+      </button>
+      <div class="step-body"><div class="step-body-in"><p data-i18n="process.s2.body">A quick call to talk through what you need, where, and when. We'll cover the logistics, the look you're after, and the budget. No obligation — if it's not the right fit for either of us, that's fine too.</p></div></div>
     </li>
-    <li class="process-item">
-      <div class="process-trigger">
-        <span class="process-step-num">03</span>
-        <span class="process-step-title" data-i18n="process.s3.title">Proposal &amp; Booking</span>
-        <span class="process-icon">+</span>
-      </div>
-      <div class="process-body"><div class="process-body-inner" data-i18n="process.s3.body">I'll send over a short proposal with the scope, what's included, the timeline, and the price. A deposit secures the date. The paperwork is straightforward — a one-page agreement in plain language.</div></div>
+    <li class="step">
+      <button class="step-trigger" type="button" aria-expanded="false">
+        <span class="step-n">03</span>
+        <span class="step-t" data-i18n="process.s3.title">Proposal &amp; booking</span>
+        <span class="step-i" aria-hidden="true">+</span>
+      </button>
+      <div class="step-body"><div class="step-body-in"><p data-i18n="process.s3.body">I'll send over a short proposal with the scope, what's included, the timeline, and the price. A deposit secures the date. The paperwork is straightforward — a one-page agreement in plain language.</p></div></div>
     </li>
-    <li class="process-item">
-      <div class="process-trigger">
-        <span class="process-step-num">04</span>
-        <span class="process-step-title" data-i18n="process.s4.title">The Shoot</span>
-        <span class="process-icon">+</span>
-      </div>
-      <div class="process-body"><div class="process-body-inner" data-i18n="process.s4.body">I show up on time, get on with it, and don't make the day about me. For events I stay until it's done. For portraits and commercial work I'll flag if something isn't working so we can adjust on the spot.</div></div>
+    <li class="step">
+      <button class="step-trigger" type="button" aria-expanded="false">
+        <span class="step-n">04</span>
+        <span class="step-t" data-i18n="process.s4.title">The shoot</span>
+        <span class="step-i" aria-hidden="true">+</span>
+      </button>
+      <div class="step-body"><div class="step-body-in"><p data-i18n="process.s4.body">I show up on time, get on with it, and don't make the day about me. For events I stay until it's done. For portraits and commercial work I'll flag if something isn't working so we can adjust on the spot.</p></div></div>
     </li>
-    <li class="process-item">
-      <div class="process-trigger">
-        <span class="process-step-num">05</span>
-        <span class="process-step-title" data-i18n="process.s5.title">Delivery</span>
-        <span class="process-icon">+</span>
-      </div>
-      <div class="process-body"><div class="process-body-inner" data-i18n="process.s5.body">Edited photos delivered via a private online gallery, usually within 2–3 weeks. You get everything in full resolution with a print licence. Sport and editorial jobs can be turned around in 48 hours if needed.</div></div>
+    <li class="step">
+      <button class="step-trigger" type="button" aria-expanded="false">
+        <span class="step-n">05</span>
+        <span class="step-t" data-i18n="process.s5.title">Delivery</span>
+        <span class="step-i" aria-hidden="true">+</span>
+      </button>
+      <div class="step-body"><div class="step-body-in"><p data-i18n="process.s5.body">Edited photos delivered via a private online gallery, usually within 2–3 weeks. You get everything in full resolution with a print licence. Sport and editorial jobs can be turned around in 48 hours if needed.</p></div></div>
     </li>
   </ul>
 </section>
 
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-header">
-    <span class="section-label" data-i18n="contact.label">Get in Touch</span>
-    <span class="section-num">03 / 03</span>
-  </div>
+<!-- ══ CONTACT ══ -->
+<section id="contact" class="wrap">
   <div class="contact-grid">
-    <div class="contact-left reveal">
-      <h2 class="contact-headline" data-i18n="contact.headline">GET IN<br>TOUCH</h2>
-      <div class="contact-detail">
-        <div class="contact-detail-label" data-i18n="contact.avail.label">Availability</div>
-        <div class="contact-detail-val">
-          <span class="availability-dot"></span><span data-i18n="contact.avail.val">Currently booking for 2026–2027</span>
-        </div>
-
+    <div class="reveal">
+      <h2 class="display contact-headline" data-i18n="contact.headline">Let's<br><em>talk</em>.</h2>
+      <div class="detail">
+        <div class="detail-k" data-i18n="contact.avail.label">Availability</div>
+        <div class="detail-v"><span class="dot"></span><span data-i18n="contact.avail.val">Currently booking for 2027</span></div>
       </div>
-      <div class="contact-detail">
-        <div class="contact-detail-label" data-i18n="contact.base.label">Base</div>
-        <div class="contact-detail-val">Montréal, QC<br><span style="color:var(--mid);font-size:.8rem;" data-i18n="contact.base.sub">Available worldwide</span></div>
+      <div class="detail">
+        <div class="detail-k" data-i18n="contact.base.label">Base</div>
+        <div class="detail-v">Montréal, QC — <small data-i18n="contact.base.sub">Available worldwide</small></div>
       </div>
-      <div class="contact-detail" style="border:none;margin-bottom:0;padding-bottom:0;">
-        <div class="contact-detail-label" data-i18n="contact.response.label">Response Time</div>
-        <div class="contact-detail-val" data-i18n="contact.response.val">Within 24 hours</div>
+      <div class="detail">
+        <div class="detail-k" data-i18n="contact.response.label">Response time</div>
+        <div class="detail-v" data-i18n="contact.response.val">Within 24 hours</div>
       </div>
     </div>
-    <div class="contact-right reveal">
-      <form id="contact-form" onsubmit="handleSubmit(event)">
+    <div class="reveal">
+      <form id="contact-form">
         <input type="hidden" name="access_key" value="3da1f7ac-99e9-49bd-8aa1-c3b621510613">
         <input type="hidden" name="subject" value="New Photography Enquiry — Mann Photography">
-        <input type="checkbox" name="botcheck" style="display:none;">
+        <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" aria-hidden="true">
         <div class="form-row">
-          <div class="form-field">
-            <input class="form-input" type="text" id="fname" name="fname" placeholder="x" autocomplete="off" required>
-            <label class="form-label-float" for="fname" data-i18n="contact.form.fname">First Name</label>
+          <div class="field">
+            <input type="text" id="fname" name="fname" placeholder="x" autocomplete="given-name" required>
+            <label class="float" for="fname" data-i18n="contact.form.fname">First name</label>
           </div>
-          <div class="form-field">
-            <input class="form-input" type="text" id="lname" name="lname" placeholder="x" autocomplete="off" required>
-            <label class="form-label-float" for="lname" data-i18n="contact.form.lname">Last Name</label>
+          <div class="field">
+            <input type="text" id="lname" name="lname" placeholder="x" autocomplete="family-name" required>
+            <label class="float" for="lname" data-i18n="contact.form.lname">Last name</label>
           </div>
         </div>
-        <div class="form-field">
-          <input class="form-input" type="email" id="email" name="email" placeholder="x" autocomplete="off" required>
-          <label class="form-label-float" for="email" data-i18n="contact.form.email">Email Address</label>
+        <div class="field">
+          <input type="email" id="email" name="email" placeholder="x" autocomplete="email" required>
+          <label class="float" for="email" data-i18n="contact.form.email">Email address</label>
         </div>
-        <div class="form-field">
-          <select class="form-select" id="service" name="service">
+        <div class="field">
+          <select id="service" name="service" aria-label="Service">
             <option value="" disabled selected data-i18n="contact.form.select">— Select a service</option>
-            <option data-i18n="services.portraits.title">People</option>
             <option data-i18n="services.events.title">Events</option>
             <option data-i18n="services.sport.title">Sport</option>
+            <option data-i18n="services.people.title">People</option>
             <option data-i18n="services.commercial.title">Commercial</option>
             <option data-i18n="contact.form.other">Other</option>
           </select>
         </div>
-        <div class="form-field" style="position:relative;">
-          <textarea class="form-textarea" id="message" name="message" placeholder="x" maxlength="300" required></textarea>
-          <label class="form-label-float" for="message" data-i18n="contact.form.message">Your Message</label>
+        <div class="field">
+          <textarea id="message" name="message" placeholder="x" maxlength="300" required></textarea>
+          <label class="float" for="message" data-i18n="contact.form.message">Your message</label>
           <span class="char-count" id="char-count">300</span>
         </div>
         <div class="submit-row">
-          <button class="form-submit magnetic" type="submit">
-            <span data-i18n="contact.form.submit">Send Enquiry</span>
-          </button>
+          <button class="submit" type="submit"><span data-i18n="contact.form.submit">Send enquiry</span></button>
           <span class="submit-note" id="submit-status" data-i18n="contact.form.note">All enquiries answered personally.</span>
         </div>
       </form>
@@ -1113,155 +615,690 @@ footer{
   </div>
 </section>
 
-<!-- LIGHTBOX -->
-<div id="lightbox" aria-modal="true" role="dialog">
-  <button id="lightbox-close" aria-label="Close">✕</button>
-  <button id="lightbox-prev" aria-label="Previous">‹</button>
-  <img id="lightbox-img" src="" alt="">
-  <button id="lightbox-next" aria-label="Next">›</button>
+<!-- ══ LIGHTBOX ══ -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph">
+  <button id="lb-close" aria-label="Close">✕</button>
+  <button id="lb-prev" aria-label="Previous">‹</button>
+  <img id="lb-img" src="" alt="">
+  <button id="lb-next" aria-label="Next">›</button>
 </div>
 
-<!-- FOOTER -->
 <footer>
-  <a href="/" class="footer-logo">JULIEN MANN</a>
-  <p class="footer-copy" data-i18n="footer.copy">© 2026 Mann Photography. All rights reserved.</p>
+  <a href="#top" class="footer-logo">Julien Mann</a>
+  <p class="footer-copy" data-i18n="footer.copy">© 2026 Julien Mann. All rights reserved. Montréal.</p>
   <div class="footer-social">
-    <a href="https://www.linkedin.com/in/julien-mann-b153aa404/" target="_blank" rel="noopener" class="scramble" data-text="LinkedIn">LinkedIn</a>
+    <a href="https://www.linkedin.com/in/julien-mann-b153aa404/" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 </footer>
 
-
 <script>
-// ── SCROLL PROGRESS ──
-const bar = document.getElementById('progress-bar');
-window.addEventListener('scroll',()=>{
-  const pct = window.scrollY/(document.documentElement.scrollHeight-window.innerHeight)*100;
-  bar.style.width=pct+'%';
+/* ═══ NAV ═══ */
+(() => {
+  const nav = document.getElementById('nav');
+  let last = 0;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    nav.style.transform = (y > last && y > 120) ? 'translateY(-100%)' : 'translateY(0)';
+    last = y;
+  }, {passive:true});
+})();
+
+/* ═══ REVEAL ═══ */
+(() => {
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+
+/* ═══ PROCESS LEDGER ═══ */
+document.querySelectorAll('.step').forEach(step => {
+  const trigger = step.querySelector('.step-trigger');
+  trigger.addEventListener('click', () => {
+    const wasOpen = step.classList.contains('open');
+    document.querySelectorAll('.step.open').forEach(s => {
+      s.classList.remove('open');
+      s.querySelector('.step-trigger').setAttribute('aria-expanded','false');
+    });
+    if (!wasOpen) { step.classList.add('open'); trigger.setAttribute('aria-expanded','true'); }
+  });
 });
 
-// ── NAV HIDE/SHOW ──
-let lastScroll=0;
-const nav=document.getElementById('nav');
-window.addEventListener('scroll',()=>{
-  const s=window.scrollY;
-  if(s>lastScroll&&s>100)nav.style.transform='translateY(-100%)';
-  else nav.style.transform='translateY(0)';
-  lastScroll=s;
-},{passive:true});
-
-// ── THEME TOGGLE ──
-document.getElementById('theme-toggle').addEventListener('click',()=>{
-  const html=document.documentElement;
-  html.setAttribute('data-theme',html.getAttribute('data-theme')==='dark'?'light':'dark');
+/* ═══ LIGHTBOX ═══ */
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lb-img');
+let lbSet = [], lbIndex = 0;
+function openLightbox(srcs, index) {
+  lbSet = srcs; lbIndex = index;
+  lightboxImg.src = srcs[index];
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+const lbStep = d => {
+  lbIndex = (lbIndex + d + lbSet.length) % lbSet.length;
+  lightboxImg.src = lbSet[lbIndex];
+};
+document.getElementById('lb-close').addEventListener('click', closeLightbox);
+document.getElementById('lb-next').addEventListener('click', () => lbStep(1));
+document.getElementById('lb-prev').addEventListener('click', () => lbStep(-1));
+lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+addEventListener('keydown', e => {
+  if (!lightbox.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowRight') lbStep(1);
+  if (e.key === 'ArrowLeft') lbStep(-1);
 });
 
-// ── TYPEWRITER ──
-let phrases=['good photos, no fuss.','show up, get the shot.','real moments, kept forever.','freezing the peak moment.','straightforward. reliable. sharp.','photos you\'ll actually use.'];
-let pi=0,ci=0,deleting=false;
-const tw=document.getElementById('typewriter-text');
-function type(){
-  const phrase=phrases[pi];
-  if(!deleting){
-    tw.textContent=phrase.slice(0,ci+1);
-    ci++;
-    if(ci===phrase.length){setTimeout(()=>{deleting=true;},2200);setTimeout(type,2400);return;}
-  }else{
-    tw.textContent=phrase.slice(0,ci-1);
-    ci--;
-    if(ci===0){deleting=false;pi=(pi+1)%phrases.length;}
+const webpOK = document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp') === 0;
+const srcOf = frame => {
+  const img = frame.querySelector('img');
+  if (img.currentSrc) return img.currentSrc;
+  const source = webpOK && frame.querySelector('source[type="image/webp"]');
+  return source ? new URL(source.srcset, document.baseURI).href : img.src;
+};
+document.querySelectorAll('[data-lb-group]').forEach(group => {
+  const frames = Array.from(group.querySelectorAll('.js-lb'));
+  frames.forEach((frame, i) => {
+    const open = () => openLightbox(frames.map(srcOf), i);
+    frame.setAttribute('role','button');
+    frame.setAttribute('tabindex','0');
+    const img = frame.querySelector('img');
+    frame.setAttribute('aria-label', img && img.alt ? img.alt : 'View photograph');
+    frame.addEventListener('click', open);
+    frame.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+    });
+  });
+});
+
+/* ═══ WORKS WHEEL ═══════════════════════════════════════════════════
+   After crafterui's Works Wheel (21st.dev/@crafterui/components/works-wheel),
+   ported to plain DOM and driven by page scroll rather than by trapping the
+   wheel event: the stage is sticky inside a tall wrapper, so `turn` is simply
+   how far through that wrapper the page has come. 0 is the ring; 1 is the drum
+   with the first frame at the front; every whole number after that is one more
+   frame turned past.                                                         */
+const WORKS = [
+  {dir:'sport examples',  file:'IMG_2018',        cat:'sport',  alt:'Sport photograph'},
+  {dir:'event examples',  file:'DSCF9492',        cat:'events', alt:'Event photograph'},
+  {dir:'people examples', file:'DSCF2055',        cat:'people', alt:'Portrait photograph'},
+  {dir:'sport examples',  file:'DSCF4981',        cat:'sport',  alt:'Sport photograph'},
+  {dir:'event examples',  file:'DSCF0115 copy',   cat:'events', alt:'Event photograph'},
+  {dir:'people examples', file:'DSCF7999',        cat:'people', alt:'Portrait photograph'},
+  {dir:'sport examples',  file:'DSCF1298',        cat:'sport',  alt:'Sport photograph'},
+  {dir:'event examples',  file:'DSCF0605 copy',   cat:'events', alt:'Event photograph'},
+  {dir:'people examples', file:'DSCF8578 copy',   cat:'people', alt:'Portrait photograph'},
+  {dir:'sport examples',  file:'DSCF6163',        cat:'sport',  alt:'Sport photograph'},
+];
+
+(() => {
+  const wrap  = document.getElementById('wheel-wrap');
+  const stage = document.getElementById('wheel-stage');
+  const plane = document.getElementById('wheel-plane');
+  const labelEl = document.getElementById('wheel-label');
+  const titleEl = document.getElementById('wheel-title');
+  const indexEl = document.getElementById('wheel-index');
+  const hintEl  = document.getElementById('wheel-hint');
+  if (!wrap || !stage) return;
+
+  /* Geometry. Everything is measured against the front card, so a narrow
+     stage scales the whole wheel down with it. */
+  const CARD_H = .38, CARD_RATIO = 1.45;
+  const STEP = 40;      // degrees between frames on the drum
+  const DRUM = 2.22;    // drum radius, in card heights
+  const LENS = 2.7;     // perspective distance
+  const RING_R = 1.14;  // ring radius
+  const BOW = 1.82;     // the arc the drum curves away around, centred off left
+  const CULL = 1.6;     // frames past this are edge-on; stop drawing them
+  const EASE = .12;
+  const SCROLL_PER_ITEM = .62; // viewport heights of scroll per frame turned
+
+  const clamp = (v,lo,hi) => Math.min(hi, Math.max(lo, v));
+  const lerp  = (a,b,t) => a + (b-a)*t;
+  const rad   = d => d*Math.PI/180;
+
+  const count = WORKS.length, last = count - 1;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ── build the frames ── */
+  const cards = WORKS.map((w, i) => {
+    const card = document.createElement('div');
+    card.className = 'wheel-card';
+    card.setAttribute('role','button');
+    card.setAttribute('tabindex','-1');
+    card.setAttribute('aria-label', w.alt);
+    const base = encodeURI(w.dir + '/web-optimized/' + w.file);
+    card.innerHTML =
+      '<span class="face"><picture>' +
+      '<source srcset="' + base + '.webp" type="image/webp">' +
+      '<img src="' + base + '.jpg" alt="' + w.alt + '" loading="lazy" draggable="false">' +
+      '</picture></span>';
+    plane.appendChild(card);
+    return card;
+  });
+
+  const srcs = () => cards.map(c => srcOf(c));
+  const titleOf = i => (window.wheelCat ? window.wheelCat(WORKS[i].cat) : WORKS[i].cat)
+                       + ' · ' + String(i+1).padStart(2,'0');
+
+  /* ── the index down the right-hand side ── */
+  const indexItems = WORKS.map((w, i) => {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.addEventListener('click', () => scrollTo({top: offsetFor(i), behavior:'smooth'}));
+    li.appendChild(b);
+    indexEl.appendChild(li);
+    return {li, b};
+  });
+  const paintIndex = () => indexItems.forEach((it, i) => { it.b.textContent = titleOf(i); });
+  window.wheelRelabel = () => { paintIndex(); titleEl.innerHTML = titleHTML(active); };
+
+  /* ── metrics ── */
+  let M = null;
+  const measure = () => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    const maxW = w < 720 ? .78 : .34;
+    const cardW = Math.min(h * CARD_H * CARD_RATIO, w * maxW);
+    const cardH = cardW / CARD_RATIO;
+    // the ring has to fit the stage, not just the card: on a short, wide
+    // viewport the card is capped by width and the circle would run off the
+    // top and bottom of the frame.
+    const ringR = Math.min(cardH * RING_R, h * .37);
+    M = {
+      cardW, cardH, ringR,
+      drumR: cardH * DRUM,
+      bow:   cardH * BOW,
+      ringScale: clamp((2*Math.PI*ringR/count) * .82 / (cardW || 1), .16, 1),
+    };
+    stage.style.perspective = (cardH * LENS) + 'px';
+    labelEl.style.fontSize = (cardH * .2) + 'px';
+    titleEl.style.fontSize = (cardH * .17) + 'px';
+    cards.forEach(c => {
+      c.style.width = cardW + 'px';
+      c.style.height = cardH + 'px';
+      c.style.marginLeft = (-cardW/2) + 'px';
+      c.style.marginTop  = (-cardH/2) + 'px';
+    });
+    // the wrapper is as tall as the turn it has to carry
+    wrap.style.height = (h * (1 + count * SCROLL_PER_ITEM)) + 'px';
+    // ...and where it starts, in the document. offsetTop would answer against
+    // the positioned section around it, which is not where the page scrolls to.
+    docTop = wrap.getBoundingClientRect().top + scrollY;
+  };
+  let docTop = 0;
+
+  /* how far down the page frame `i` sits at the front */
+  const offsetFor = i => {
+    const h = stage.clientHeight;
+    const span = wrap.offsetHeight - h;
+    return docTop + span * ((i + 1) / (last + 1));
+  };
+
+  /* ── the one number ── */
+  let turn = 0, target = 0, active = 0;
+  const readScroll = () => {
+    const h = stage.clientHeight;
+    const span = Math.max(1, wrap.offsetHeight - h);
+    const p = clamp((scrollY - docTop) / span, 0, 1);
+    target = p * (last + 1);
+  };
+
+  const bowAt = (deg, bow) => -bow * (1 - Math.cos(rad(deg)));
+  const place = (ringDeg, drumDeg, ringR, drumR, bow, m) =>
+    'translateX(' + (m * bowAt(drumDeg, bow)) + 'px)' +
+    ' rotateZ(' + ((1-m) * ringDeg) + 'deg) translateY(' + (-(1-m) * ringR) + 'px)' +
+    ' rotateX(' + (m * drumDeg) + 'deg) translateZ(' + (m * drumR) + 'px)';
+
+  const titleHTML = i =>
+    '<small>' + String(i+1).padStart(2,'0') + ' / ' + String(count).padStart(2,'0') + '</small>' +
+    (window.wheelCat ? window.wheelCat(WORKS[i].cat) : WORKS[i].cat);
+
+  const draw = () => {
+    requestAnimationFrame(draw);
+    if (!M) return;
+    const gap = target - turn;
+    if (Math.abs(gap) < .0005) turn = target;
+    else turn += gap * (reduced.matches ? 1 : EASE);
+
+    const m = clamp(turn, 0, 1);
+    const pos = Math.max(0, turn - 1);
+
+    // the drum is pulled back so its front face lands on the picture plane
+    plane.style.transform = 'translateZ(' + (-m * M.drumR) + 'px)';
+
+    for (let i = 0; i < count; i++) {
+      const d = i - pos, card = cards[i];
+      card.style.transform = place(d * (360/count), d * STEP, M.ringR, M.drumR, M.bow, m);
+      card.style.opacity = (m > .5 && Math.abs(d) > CULL) ? '0' : '1';
+      card.style.zIndex = String(Math.round(100 - Math.abs(d) * 2));
+      card.firstElementChild.style.transform = 'scale(' + lerp(M.ringScale, 1, m) + ')';
+    }
+
+    labelEl.style.opacity = String(1 - m);
+    titleEl.style.opacity = String(m);
+    hintEl.style.opacity = String(1 - m * .85);
+
+    const near = clamp(Math.round(pos), 0, last);
+    if (near !== active) {
+      active = near;
+      titleEl.innerHTML = titleHTML(active);
+      indexItems.forEach((it, i) => it.li.classList.toggle('on', i === active));
+      cards.forEach((c, i) => c.setAttribute('tabindex', i === active ? '0' : '-1'));
+    }
+  };
+
+  /* ── clicking a frame ── */
+  let dragFrom = null, dragMoved = 0;
+  cards.forEach((card, i) => {
+    const act = () => {
+      if (dragMoved > 6) return;          // that was a drag, not a click
+      if (i === active && turn > .9) openLightbox(srcs(), i);
+      else scrollTo({top: offsetFor(i), behavior:'smooth'});
+    };
+    card.addEventListener('click', act);
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); }
+    });
+  });
+
+  /* ── drag, for a mouse: it moves the page, so nothing fights the scroll.
+     No pointer capture — that would retarget the click away from the frame
+     the visitor pressed on, and a frame has to stay clickable. ── */
+  stage.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    dragFrom = e.clientY; dragMoved = 0;
+    stage.style.cursor = 'grabbing';
+  });
+  addEventListener('pointermove', e => {
+    if (dragFrom === null) return;
+    const dy = dragFrom - e.clientY;
+    dragMoved += Math.abs(dy);
+    scrollBy(0, dy * 2.2);
+    dragFrom = e.clientY;
+  });
+  const endDrag = () => { dragFrom = null; stage.style.cursor = ''; };
+  addEventListener('pointerup', endDrag);
+  addEventListener('pointercancel', endDrag);
+
+  stage.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') scrollTo({top: offsetFor(Math.min(active+1, last)), behavior:'smooth'});
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') scrollTo({top: offsetFor(Math.max(active-1, 0)), behavior:'smooth'});
+    else return;
+    e.preventDefault();
+  });
+
+  const onResize = () => { measure(); readScroll(); };
+  addEventListener('scroll', readScroll, {passive:true});
+  addEventListener('resize', onResize, {passive:true});
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(onResize);
+
+  measure();
+  paintIndex();
+  titleEl.innerHTML = titleHTML(0);
+  indexItems[0].li.classList.add('on');
+  readScroll();
+  turn = target;
+  requestAnimationFrame(draw);
+})();
+
+/* ═══ HERO POINT CLOUD ══════════════════════════════════════════════
+   A photographer in profile, camera to the eye, drawn as a nuage de
+   points.
+
+   The figure is built part by part — head, neck, torso, arms, camera,
+   lens — and each part is rasterised on its own so it keeps its own
+   contour. Union the lot into one silhouette and the whole thing reads
+   as a blob; kept apart, the arm still reads as an arm where it crosses
+   the chest. A part's contour is dropped only where a part in front of
+   it covers it, so nothing shows through the body.
+
+   The colour is a hierarchy, not decoration — it says where to look:
+
+     signal   lens        the point of the whole picture
+     ink      camera      what the picture is about
+     ink-soft arms, hands what is holding it
+     mute     head, body  the person, receding
+
+   Density and dot size follow the same order, so the hierarchy survives
+   in greyscale and at thumbnail size.                                  */
+(() => {
+  const canvas = document.getElementById('hero-cloud');
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext('2d');
+  const W = 800, H = 1000;              // the drawing's own coordinates
+  const css = getComputedStyle(document.documentElement);
+  const v = (n, f) => css.getPropertyValue(n).trim() || f;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* The palette is close in value, so the hierarchy is carried by density
+     and dot size as much as by colour — alphas stay high or the lighter
+     tones disappear into the ground. */
+  const TIER = {
+    lens:  {c: v('--ink','#0d1e21'),      d: .66, r: [1.25, 2.0], a: [.92, 1]},
+    gear:  {c: v('--ink','#0d1e21'),      d: .48, r: [1.05, 1.6], a: [.78, 1]},
+    hands: {c: v('--ink-soft','#2d464b'), d: .36, r: [.95, 1.5],  a: [.62, .9]},
+    body:  {c: v('--mute','#899da0'),     d: .26, r: [.9, 1.4],   a: [.70, .95]},
+  };
+
+  /* ── the parts, back to front ── */
+  const cap = (c, x1, y1, x2, y2, w) => {
+    c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+  };
+  const ell = (c, x, y, rx, ry, rot) => {
+    c.beginPath(); c.ellipse(x, y, rx, ry, rot || 0, 0, 6.2832); c.fill();
+  };
+  const box = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
+
+  const PARTS = [
+    {t:'body',  draw:c => { cap(c, 300, 514, 400, 676, 60); cap(c, 400, 676, 500, 424, 50); }},
+    {t:'body',  draw:c => ell(c, 512, 394, 36, 32)},
+    {t:'body',  draw:c => {            // torso
+      c.beginPath();
+      c.moveTo(168, 1000); c.lineTo(180, 720);
+      c.bezierCurveTo(188, 596, 216, 520, 272, 494);
+      c.bezierCurveTo(320, 474, 388, 494, 410, 552);
+      c.bezierCurveTo(432, 628, 438, 840, 442, 1000);
+      c.closePath(); c.fill();
+    }},
+    {t:'body',  draw:c => {            // neck
+      c.beginPath();
+      c.moveTo(290, 368); c.lineTo(366, 352); c.lineTo(382, 500); c.lineTo(284, 500);
+      c.closePath(); c.fill();
+    }},
+    {t:'body',  draw:c => {            // skull, face profile and jaw
+      ell(c, 316, 292, 92, 104, -.05);
+      c.beginPath();
+      c.moveTo(300, 236);
+      c.bezierCurveTo(390, 240, 406, 272, 392, 292);   // brow
+      c.bezierCurveTo(414, 302, 428, 316, 424, 326);   // nose
+      c.bezierCurveTo(414, 334, 400, 332, 392, 338);
+      c.bezierCurveTo(404, 346, 404, 356, 392, 362);   // lips
+      c.bezierCurveTo(406, 370, 402, 388, 386, 398);   // chin
+      c.bezierCurveTo(358, 418, 318, 414, 298, 394);   // jaw
+      c.closePath(); c.fill();
+    }},
+    {t:'body',  draw:c => {            // hair, kept as its own part for a hairline
+      c.beginPath();
+      c.moveTo(222, 302);
+      c.bezierCurveTo(216, 216, 268, 172, 332, 178);
+      c.bezierCurveTo(386, 184, 408, 222, 402, 254);
+      c.bezierCurveTo(378, 224, 328, 212, 290, 232);
+      c.bezierCurveTo(250, 254, 230, 278, 222, 302);
+      c.closePath(); c.fill();
+    }},
+    {t:'body',  draw:c => ell(c, 322, 320, 18, 24)},   // ear
+    {t:'gear',  draw:c => { box(c, 392, 232, 142, 118, 10); box(c, 428, 200, 58, 34, 6); }},
+    {t:'gear',  draw:c => box(c, 504, 226, 36, 130, 8)},   // grip
+    {t:'gear',  draw:c => box(c, 532, 248, 68, 90, 6)},    // barrel
+    {t:'lens',  draw:c => ell(c, 622, 293, 34, 48)},       // front element
+    {t:'lens',  draw:c => ell(c, 640, 293, 12, 52)},       // hood ring
+    {t:'hands', draw:c => cap(c, 372, 520, 500, 712, 76)}, // upper arm
+    {t:'hands', draw:c => cap(c, 500, 712, 528, 410, 62)}, // forearm
+    {t:'hands', draw:c => ell(c, 556, 378, 44, 38)},       // hand under the lens
+  ];
+
+  /* ── rasterise each part on its own ── */
+  const S = .62;
+  const ow = Math.round(W * S), oh = Math.round(H * S);
+  const off = document.createElement('canvas');
+  off.width = ow; off.height = oh;
+  const octx = off.getContext('2d', {willReadFrequently:true});
+
+  const masks = PARTS.map(part => {
+    octx.setTransform(1, 0, 0, 1, 0, 0);
+    octx.clearRect(0, 0, ow, oh);
+    octx.scale(S, S);
+    octx.fillStyle = '#000'; octx.strokeStyle = '#000';
+    part.draw(octx);
+    const px = octx.getImageData(0, 0, ow, oh).data;
+    const m = new Uint8Array(ow * oh);
+    for (let i = 0, j = 3; i < m.length; i++, j += 4) m[i] = px[j] > 128 ? 1 : 0;
+    return m;
+  });
+
+  // what sits in front of each part, and the whole figure
+  const inFront = new Array(masks.length);
+  const acc = new Uint8Array(ow * oh);
+  for (let i = masks.length - 1; i >= 0; i--) {
+    inFront[i] = acc.slice();
+    const m = masks[i];
+    for (let k = 0; k < acc.length; k++) if (m[k]) acc[k] = 1;
   }
-  setTimeout(type,deleting?45:80);
+  const union = acc;
+
+  /* ── a contour per part, sparse fill through the whole ── */
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) * .9;
+  const pts = [];
+  const emit = (x, y, tier, edge) => {
+    const T = TIER[tier];
+    pts.push({
+      x: (x + rand(-.6, .6)) / ow,
+      y: (y + rand(-.6, .6)) / oh,
+      r: edge ? rand(T.r[0], T.r[1]) : rand(.9, 1.6),
+      a: edge ? rand(T.a[0], T.a[1]) : rand(.22, .42),
+      c: T.c,
+      ox: gauss() * .13, oy: gauss() * .09,
+      d: Math.random() * .45,
+    });
+  };
+
+  PARTS.forEach((part, i) => {
+    const m = masks[i], front = inFront[i], out = [];
+    for (let y = 2; y < oh - 2; y++) for (let x = 2; x < ow - 2; x++) {
+      const k = y * ow + x;
+      if (!m[k] || front[k]) continue;
+      if (m[k-2] && m[k+2] && m[k-2*ow] && m[k+2*ow]) continue;   // interior
+      out.push(k);
+    }
+    const n = Math.round(out.length * TIER[part.t].d);
+    for (let j = 0; j < n && out.length; j++) {
+      const k = out[(Math.random() * out.length) | 0];
+      emit(k % ow, (k / ow) | 0, part.t, true);
+    }
+  });
+
+  const inside = [];
+  for (let k = 0; k < union.length; k++) if (union[k]) inside.push(k);
+  for (let j = 0; j < 2200 && inside.length; j++) {
+    const k = inside[(Math.random() * inside.length) | 0];
+    emit(k % ow, (k / ow) | 0, 'body', false);
+  }
+  if (!pts.length) return;
+
+  /* ── paint ── */
+  let dpr = 1, w = 0, h = 0;
+  const fit = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    w = Math.round(rect.width * dpr); h = Math.round(rect.height * dpr);
+    canvas.width = w; canvas.height = h;
+  };
+
+  const paint = t => {
+    ctx.clearRect(0, 0, w, h);
+    const scale = Math.min(w, h) / 620;
+    for (const p of pts) {
+      const k = Math.min(1, Math.max(0, (t - p.d) / .55));
+      const e = 1 - Math.pow(1 - k, 3);
+      if (e <= 0) continue;
+      ctx.globalAlpha = p.a * e;
+      ctx.fillStyle = p.c;
+      ctx.beginPath();
+      ctx.arc((p.x + p.ox * (1 - e)) * w, (p.y + p.oy * (1 - e)) * h,
+              Math.max(.6, p.r * scale), 0, 6.2832);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  };
+
+  let settled = false;
+  const settle = () => {
+    const start = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - start) / 1500);
+      paint(t);
+      if (t < 1) requestAnimationFrame(step);
+      else settled = true;
+    };
+    requestAnimationFrame(step);
+  };
+
+  fit();
+  if (reduced.matches) { paint(1); settled = true; }
+  else {
+    paint(0);
+    new IntersectionObserver((es, io) => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect(); settle();
+    }, {threshold:.2}).observe(canvas);
+  }
+
+  let rt;
+  new ResizeObserver(() => {
+    clearTimeout(rt);
+    rt = setTimeout(() => { fit(); paint(settled ? 1 : 0); }, 120);
+  }).observe(canvas);
+})();
+
+/* ═══ CHAR COUNT ═══ */
+const msg = document.getElementById('message');
+const charCount = document.getElementById('char-count');
+if (msg) msg.addEventListener('input', () => {
+  const left = 300 - msg.value.length;
+  charCount.textContent = left;
+  charCount.classList.toggle('warn', left < 60);
+});
+
+/* ═══ LANGUAGE ═══ */
+const translations = {
+  en: {
+    'nav.work':'Work','nav.services':'Services','nav.process':'Process','nav.contact':'Contact','nav.cta':'Enquire',
+    'hero.title':'Photographs,<br>not <em>moments</em>.',
+    'hero.lede':"Sport, events, people and commercial work out of Montréal. You brief me, I show up, you get pictures you'll actually use.",
+    'hero.avail':'Booking for 2027 now',
+    'work.label':'Selected work','work.ring':'Work ’26','work.hint':'Scroll to turn · click a frame to enlarge',
+    'wheel.sport':'Sport','wheel.events':'Events','wheel.people':'People',
+    'services.label':'Services',
+    'services.pricing.note':'Pricing is per job and varies from shoot to shoot. Get in touch for a quote tailored to your project.',
+    'services.enquire':'Enquire →',
+    'services.events.title':'Events',
+    'services.events.desc':'Full coverage for corporate and school events, parties, and galas. I keep out of the way and focus on the moments that actually matter, keeping it candid, real, and uninterrupted. Available for half-day or full-day bookings.',
+    'services.events.i1':'Pre-event consultation + venue walkthrough','services.events.i2':'Half or full day coverage','services.events.i3':'200+ retouched images','services.events.i4':'Private online gallery, 12 months','services.events.i5':'Print release included',
+    'services.sport.title':'Sport',
+    'services.sport.desc':'Event coverage for races, matches, competitions, and training sessions. I shoot fast, move around the venue, and know where to be to get the good frames. Available for one-off events or ongoing season coverage. Fast turnaround as standard.',
+    'services.sport.i1':'Pre-event venue walkthrough &amp; planning','services.sport.i2':'Full event day coverage','services.sport.i3':'150+ retouched selects delivered','services.sport.i4':'Fast turnaround — 48hr rush available','services.sport.i5':'Editorial &amp; commercial licensing options',
+    'services.people.title':'People',
+    'services.people.desc':"A 2-hour session at a location that works for you. Good for individuals, couples, families, and headshots. We'll have a quick chat beforehand so I know what you're after, and I'll be straight with you about what'll work and what won't.",
+    'services.people.i1':'Pre-shoot consultation call','services.people.i2':'2-hour session, 1 location','services.people.i3':'40+ fully retouched images','services.people.i4':'Private online gallery, 12 months','services.people.i5':'Commercial use available on request',
+    'services.commercial.title':'Commercial',
+    'services.commercial.desc':'Product shots, brand campaigns, and corporate portraits. I can handle the full shoot — planning, on-set direction, and post-production — or work within your existing team. Licensing terms are agreed upfront, no surprises later.',
+    'services.commercial.i1':'Creative brief &amp; mood board review','services.commercial.i2':'Multi-day rates available','services.commercial.i4':'Post-production &amp; retouching','services.commercial.i5':'Full commercial licensing',
+    'services.commercial.note':"Commercial examples are shared on request — most of that work sits under client agreements. Tell me what you're planning and I'll send the closest relevant set.",
+    'gallery.view':'View +',
+    'process.label':'How it works',
+    'process.s1.title':'Initial enquiry','process.s1.body':"Fill in the contact form or email me directly. Tell me roughly what you need — even a vague brief is fine to start. I'll get back to you within 24 hours. I'm not taking on huge numbers of projects at once, so if your dates work, we can usually move quickly.",
+    'process.s2.title':'Consultation','process.s2.body':"A quick call to talk through what you need, where, and when. We'll cover the logistics, the look you're after, and the budget. No obligation — if it's not the right fit for either of us, that's fine too.",
+    'process.s3.title':'Proposal &amp; booking','process.s3.body':"I'll send over a short proposal with the scope, what's included, the timeline, and the price. A deposit secures the date. The paperwork is straightforward — a one-page agreement in plain language.",
+    'process.s4.title':'The shoot','process.s4.body':"I show up on time, get on with it, and don't make the day about me. For events I stay until it's done. For portraits and commercial work I'll flag if something isn't working so we can adjust on the spot.",
+    'process.s5.title':'Delivery','process.s5.body':'Edited photos delivered via a private online gallery, usually within 2–3 weeks. You get everything in full resolution with a print licence. Sport and editorial jobs can be turned around in 48 hours if needed.',
+    'contact.label':'Get in touch','contact.headline':"Let's<br><em>talk</em>.",
+    'contact.avail.label':'Availability','contact.avail.val':'Currently booking for 2027',
+    'contact.base.label':'Base','contact.base.sub':'Available worldwide',
+    'contact.response.label':'Response time','contact.response.val':'Within 24 hours',
+    'contact.form.fname':'First name','contact.form.lname':'Last name','contact.form.email':'Email address',
+    'contact.form.select':'— Select a service','contact.form.other':'Other',
+    'contact.form.message':'Your message','contact.form.submit':'Send enquiry',
+    'contact.form.note':'All enquiries answered personally.',
+    'footer.copy':'© 2026 Julien Mann. All rights reserved. Montréal.',
+  },
+  fr: {
+    'nav.work':'Travaux','nav.services':'Services','nav.process':'Processus','nav.contact':'Contact','nav.cta':'Demander',
+    'hero.title':'Des photos,<br>pas des <em>instants</em>.',
+    'hero.lede':'Sport, événements, portraits et commercial, depuis Montréal. Vous me donnez le brief, je suis là, vous repartez avec des images que vous utiliserez vraiment.',
+    'hero.avail':'Réservations ouvertes pour 2027',
+    'work.label':'Travaux choisis','work.ring':'Travaux ’26','work.hint':'Défilez pour tourner · cliquez une image pour l’agrandir',
+    'wheel.sport':'Sport','wheel.events':'Événements','wheel.people':'Personnes',
+    'services.label':'Services',
+    'services.pricing.note':"Les tarifs sont établis au projet et varient d'une séance à l'autre — contactez-moi pour un devis adapté à votre projet.",
+    'services.enquire':'Faire une demande →',
+    'services.events.title':'Événements',
+    'services.events.desc':"Couverture complète pour événements d'entreprise et scolaires, soirées et galas. Je reste discret et me concentre sur les moments qui comptent vraiment, en gardant ça spontané, réel et non interrompu. Disponible à la demi-journée ou à la journée.",
+    'services.events.i1':"Consultation + visite du lieu avant l'événement",'services.events.i2':'Couverture demi-journée ou journée complète','services.events.i3':'200+ photos retouchées','services.events.i4':'Galerie privée en ligne, 12 mois','services.events.i5':"Droit d'impression inclus",
+    'services.sport.title':'Sport',
+    'services.sport.desc':"Couverture d'événements : courses, matchs, compétitions et entraînements. Je travaille vite, me déplace sur le terrain et sais où me positionner pour obtenir les meilleures images. Disponible pour des événements uniques ou une couverture sur toute la saison.",
+    'services.sport.i1':'Visite du lieu &amp; planification','services.sport.i2':'Couverture journée complète','services.sport.i3':'150+ sélections retouchées livrées','services.sport.i4':'Livraison rapide — urgence 48h disponible','services.sport.i5':'Options de licence éditoriale &amp; commerciale',
+    'services.people.title':'Personnes',
+    'services.people.desc':"Une séance de 2 heures à un endroit qui vous convient. Idéal pour les individus, couples, familles et photos professionnelles. On discutera brièvement avant pour que je comprenne ce que vous cherchez.",
+    'services.people.i1':'Appel de consultation avant la séance','services.people.i2':'Séance 2h, 1 lieu','services.people.i3':'40+ photos retouchées','services.people.i4':'Galerie privée en ligne, 12 mois','services.people.i5':'Usage commercial disponible sur demande',
+    'services.commercial.title':'Commercial',
+    'services.commercial.desc':"Photos produit, campagnes de marque et portraits corporate. Je peux gérer toute la prise de vue — planification, direction sur place, post-production — ou m'intégrer à votre équipe existante. Les conditions de licence sont fixées en amont.",
+    'services.commercial.i1':'Révision du brief &amp; moodboard','services.commercial.i2':'Tarifs multi-jours disponibles','services.commercial.i4':'Post-production &amp; retouche','services.commercial.i5':'Licence commerciale complète',
+    'services.commercial.note':"Les exemples commerciaux sont partagés sur demande — la majorité de ces travaux est couverte par des accords clients. Dites-moi ce que vous préparez et je vous enverrai la sélection la plus proche.",
+    'gallery.view':'Voir +',
+    'process.label':'Comment ça marche',
+    'process.s1.title':'Première prise de contact','process.s1.body':"Remplissez le formulaire de contact ou envoyez-moi un e-mail directement. Dites-moi globalement ce dont vous avez besoin — même une idée vague suffit pour commencer. Je vous répondrai dans les 24 heures.",
+    'process.s2.title':'Consultation','process.s2.body':"Un rapide appel pour discuter de ce dont vous avez besoin, où et quand. On abordera la logistique, le rendu souhaité et le budget. Sans engagement — si ça ne correspond pas à l'un ou l'autre, pas de problème.",
+    'process.s3.title':'Proposition &amp; réservation','process.s3.body':"Je vous envoie une courte proposition avec le périmètre, ce qui est inclus, le calendrier et le tarif. Un acompte réserve la date. Les documents sont simples — un accord d'une page en langage clair.",
+    'process.s4.title':'La séance','process.s4.body':"J'arrive à l'heure, je fais mon travail sans me mettre en avant. Pour les événements, je reste jusqu'à la fin. Pour les portraits et travaux commerciaux, je signale si quelque chose ne fonctionne pas pour qu'on puisse ajuster sur place.",
+    'process.s5.title':'Livraison','process.s5.body':"Photos retouchées livrées via une galerie privée en ligne, généralement sous 2–3 semaines. Vous recevez tout en haute résolution avec une licence d'impression. Les travaux sportifs et éditoriaux peuvent être livrés en 48h si nécessaire.",
+    'contact.label':'Nous contacter','contact.headline':'On en<br><em>parle</em>?',
+    'contact.avail.label':'Disponibilité','contact.avail.val':'Réservations ouvertes pour 2027',
+    'contact.base.label':'Base','contact.base.sub':'Disponible partout dans le monde',
+    'contact.response.label':'Délai de réponse','contact.response.val':'Sous 24 heures',
+    'contact.form.fname':'Prénom','contact.form.lname':'Nom','contact.form.email':'Adresse e-mail',
+    'contact.form.select':'— Sélectionner un service','contact.form.other':'Autre',
+    'contact.form.message':'Votre message','contact.form.submit':'Envoyer la demande',
+    'contact.form.note':'Toutes les demandes reçoivent une réponse personnelle.',
+    'footer.copy':'© 2026 Julien Mann. Tous droits réservés. Montréal.',
+  }
+};
+
+let currentLang = 'en';
+window.wheelCat = cat => translations[currentLang]['wheel.' + cat] || cat;
+
+function applyLang(lang) {
+  const t = translations[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+  document.documentElement.lang = lang;
+  if (window.wheelRelabel) window.wheelRelabel();
 }
-setTimeout(type,1200);
 
-// ── PROCESS ACCORDION ──
-document.querySelectorAll('.process-item').forEach(item=>{
-  item.querySelector('.process-trigger').addEventListener('click',()=>{
-    const wasOpen=item.classList.contains('open');
-    document.querySelectorAll('.process-item.open').forEach(i=>i.classList.remove('open'));
-    if(!wasOpen)item.classList.add('open');
-  });
+document.getElementById('lang-toggle').addEventListener('click', () => {
+  currentLang = currentLang === 'en' ? 'fr' : 'en';
+  document.getElementById('lang-toggle').textContent = currentLang === 'en' ? 'FR' : 'EN';
+  applyLang(currentLang);
 });
+applyLang('en');
 
-// ── TABS ──
-document.querySelectorAll('.tab-btn').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-    document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
-  });
-});
-
-// ── REVEAL ON SCROLL ──
-const revObs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
-},{threshold:.1});
-document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
-
-
-// ── TEXT SCRAMBLE ──
-const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%';
-function scramble(el){
-  const original=el.dataset.text||el.textContent;
-  let iter=0;
-  const interval=setInterval(()=>{
-    el.textContent=original.split('').map((c,i)=>{
-      if(c===' ')return ' ';
-      if(i<iter)return original[i];
-      return chars[Math.floor(Math.random()*chars.length)];
-    }).join('');
-    if(iter>=original.length)clearInterval(interval);
-    iter+=.5;
-  },40);
-}
-document.querySelectorAll('.scramble').forEach(el=>{
-  el.addEventListener('mouseenter',()=>scramble(el));
-});
-
-// ── MAGNETIC BUTTONS ──
-document.querySelectorAll('.magnetic').forEach(btn=>{
-  btn.addEventListener('mousemove',e=>{
-    const rect=btn.getBoundingClientRect();
-    const x=e.clientX-rect.left-rect.width/2;
-    const y=e.clientY-rect.top-rect.height/2;
-    btn.style.transform=`translate(${x*.2}px,${y*.3}px)`;
-  });
-  btn.addEventListener('mouseleave',()=>{btn.style.transform='';});
-});
-
-// ── CHAR COUNTER ──
-const msgArea=document.getElementById('message');
-const charCount=document.getElementById('char-count');
-if(msgArea){
-  msgArea.addEventListener('input',()=>{
-    const left=300-msgArea.value.length;
-    charCount.textContent=left;
-    charCount.classList.toggle('warn',left<60);
-  });
-}
-
-// ── FORM SUBMIT ──
-function handleSubmit(e){
+/* ═══ FORM ═══ */
+document.getElementById('contact-form').addEventListener('submit', e => {
   e.preventDefault();
   const status = document.getElementById('submit-status');
-  const btn = e.target.querySelector('.form-submit');
+  const btn = e.target.querySelector('.submit');
   status.textContent = currentLang === 'fr' ? 'Envoi en cours…' : 'Sending…';
   btn.disabled = true;
 
-  const data = Object.fromEntries(new FormData(e.target));
-
   fetch('https://api.web3forms.com/submit', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify(data)
+    method:'POST',
+    headers:{'Content-Type':'application/json', Accept:'application/json'},
+    body: JSON.stringify(Object.fromEntries(new FormData(e.target)))
   })
-  .then(res => res.json())
+  .then(r => r.json())
   .then(json => {
     if (json.success) {
       status.textContent = currentLang === 'fr'
         ? '✓ Message reçu. Je vous répondrai bientôt.'
-        : '✓ Message received. I\'ll be in touch soon.';
+        : "✓ Message received. I'll be in touch soon.";
       e.target.reset();
       if (charCount) charCount.textContent = '300';
     } else {
@@ -1272,343 +1309,7 @@ function handleSubmit(e){
     status.textContent = currentLang === 'fr' ? 'Erreur. Réessayez.' : 'Error. Please try again.';
   })
   .finally(() => { btn.disabled = false; });
-}
-// ── LANGUAGE TOGGLE ──
-const translations = {
-  en: {
-    'nav.services':'Services','nav.process':'Process',
-    'nav.contact':'Contact','nav.cta':'Book Now',
-    'hero.desc':'Photography for people, sport, and brands.<br>Portraits, events &amp; commercial.',
-    'hero.meta':'↓ Scroll to explore',
-    'work.f.all':'All','work.f.sport':'Sport','work.f.events':'Events','work.f.people':'People','work.contact':'Contact',
-    'services.label':'Services','services.pricing.note':'Pricing is per job and varies from shoot to shoot. Get in touch for a quote tailored to your project.',
-    'services.tab.portraits':'People','services.tab.events':'Events','services.tab.sport':'Sport','services.tab.commercial':'Commercial',
-    'services.enquire':'Enquire Now →','services.included':'What\'s included',
-    'services.portraits.title':'PEOPLE',
-    'services.portraits.desc':'A 2-hour session at a location that works for you. Good for individuals, couples, families, and headshots. We\'ll have a quick chat beforehand so I know what you\'re after, and I\'ll be straight with you about what\'ll work and what won\'t.',
-    'services.portraits.i1':'Pre-shoot consultation call','services.portraits.i2':'2-hour session, 1 location','services.portraits.i3':'40+ fully retouched images','services.portraits.i4':'Private online gallery, 12 months','services.portraits.i5':'Commercial use available on request',
-    'services.events.title':'EVENTS',
-    'services.events.desc':'Full coverage for corporate and school events, parties, and galas. I keep out of the way and focus on the moments that actually matter, keeping it candid, real, and uninterrupted. Available for half-day or full-day bookings.',
-    'services.events.i1':'Pre-event consultation + venue walkthrough','services.events.i2':'Half or full day coverage','services.events.i3':'200+ retouched images','services.events.i4':'Private online gallery, 12 months','services.events.i5':'Print release included',
-    'services.sport.title':'SPORT',
-    'services.sport.desc':'Event coverage for races, matches, competitions, and training sessions. I shoot fast, move around the venue, and know where to be to get the good frames. Available for one-off events or ongoing season coverage. Fast turnaround as standard.',
-    'services.sport.i1':'Pre-event venue walkthrough &amp; planning','services.sport.i2':'Full event day coverage','services.sport.i3':'150+ retouched selects delivered','services.sport.i4':'Fast turnaround — 48hr rush available','services.sport.i5':'Editorial &amp; commercial licensing options',
-    'services.commercial.title':'COMMERCIAL',
-    'services.commercial.desc':'Product shots, brand campaigns, and corporate portraits. I can handle the full shoot — planning, on-set direction, and post-production — or work within your existing team. Licensing terms are agreed upfront, no surprises later.',
-    'services.commercial.i1':'Creative brief &amp; mood board review','services.commercial.i2':'Multi-day rates available','services.commercial.i4':'Post-production &amp; retouching','services.commercial.i5':'Full commercial licensing',
-    'process.label':'How It Works',
-    'process.s1.title':'Initial Enquiry','process.s1.body':'Fill in the contact form or email me directly. Tell me roughly what you need — even a vague brief is fine to start. I\'ll get back to you within 24 hours. I\'m not taking on huge numbers of projects at once, so if your dates work, we can usually move quickly.',
-    'process.s2.title':'Consultation','process.s2.body':'A quick call to talk through what you need, where, and when. We\'ll cover the logistics, the look you\'re after, and the budget. No obligation — if it\'s not the right fit for either of us, that\'s fine too.',
-    'process.s3.title':'Proposal &amp; Booking','process.s3.body':'I\'ll send over a short proposal with the scope, what\'s included, the timeline, and the price. A deposit secures the date. The paperwork is straightforward — a one-page agreement in plain language.',
-    'process.s4.title':'The Shoot','process.s4.body':'I show up on time, get on with it, and don\'t make the day about me. For events and weddings I stay until it\'s done. For portraits and commercial work I\'ll flag if something isn\'t working so we can adjust on the spot.',
-    'process.s5.title':'Delivery','process.s5.body':'Edited photos delivered via a private online gallery, usually within 2–3 weeks. You get everything in full resolution with a print licence. Sport and editorial jobs can be turned around in 48 hours if needed.',
-    'contact.label':'Get in Touch','contact.headline':'GET IN<br>TOUCH',
-    'contact.avail.label':'Availability','contact.avail.val':'Currently booking for 2026–2027',
-    'contact.base.label':'Base','contact.base.sub':'Available worldwide',
-    'contact.response.label':'Response Time','contact.response.val':'Within 24 hours',
-    'contact.form.fname':'First Name','contact.form.lname':'Last Name','contact.form.email':'Email Address',
-    'contact.form.select':'— Select a service','contact.form.other':'Other',
-    'contact.form.message':'Your Message','contact.form.submit':'Send Enquiry',
-    'contact.form.note':'All enquiries answered personally.',
-    'gallery.note':'More examples available on request.','gallery.view':'View +',
-    'footer.copy':'© 2026 Mann Photography. All rights reserved. Montréal.',
-  },
-  fr: {
-    'nav.services':'Services','nav.process':'Processus',
-    'nav.contact':'Contact','nav.cta':'Réserver',
-    'hero.desc':'Photographie pour les personnes, le sport et les marques.<br>Portraits, événements &amp; commercial.',
-    'hero.meta':'↓ Défiler pour explorer',
-    'work.f.all':'Tout','work.f.sport':'Sport','work.f.events':'Événements','work.f.people':'Personnes','work.contact':'Contact',
-
-    'services.label':'Services','services.pricing.note':'Les tarifs sont établis au projet et varient d\'une séance à l\'autre — contactez-moi pour un devis adapté à votre projet.',
-    'services.tab.portraits':'Personnes','services.tab.events':'Événements','services.tab.sport':'Sport','services.tab.commercial':'Commercial',
-    'services.enquire':'Faire une demande →','services.included':'Ce qui est inclus',
-    'services.portraits.title':'PEOPLE',
-    'services.portraits.desc':'Une séance de 2 heures à un endroit qui vous convient. Idéal pour les individus, couples, familles et photos professionnelles. On discutera brièvement avant pour que je comprenne ce que vous cherchez.',
-    'services.portraits.i1':'Appel de consultation avant la séance','services.portraits.i2':'Séance 2h, 1 lieu','services.portraits.i3':'40+ photos retouchées','services.portraits.i4':'Galerie privée en ligne, 12 mois','services.portraits.i5':'Usage commercial disponible sur demande',
-    'services.events.title':'ÉVÉNEMENTS',
-    'services.events.desc':'Couverture complète pour événements d\'entreprise et scolaires, soirées et galas. Je reste discret et me concentre sur les moments qui comptent vraiment, en gardant ça spontané, réel et non interrompu. Disponible à la demi-journée ou à la journée.',
-    'services.events.i1':'Consultation + visite du lieu avant l\'événement','services.events.i2':'Couverture demi-journée ou journée complète','services.events.i3':'200+ photos retouchées','services.events.i4':'Galerie privée en ligne, 12 mois','services.events.i5':'Droit d\'impression inclus',
-    'services.sport.title':'SPORT',
-    'services.sport.desc':'Couverture d\'événements : courses, matchs, compétitions et entraînements. Je travaille vite, me déplace sur le terrain et sais où me positionner pour obtenir les meilleures images. Disponible pour des événements uniques ou une couverture sur toute la saison.',
-    'services.sport.i1':'Visite du lieu &amp; planification','services.sport.i2':'Couverture journée complète','services.sport.i3':'150+ sélections retouchées livrées','services.sport.i4':'Livraison rapide — urgence 48h disponible','services.sport.i5':'Options de licence éditoriale &amp; commerciale',
-    'services.commercial.title':'COMMERCIAL',
-    'services.commercial.desc':'Photos produit, campagnes de marque et portraits corporate. Je peux gérer toute la prise de vue — planification, direction sur place, post-production — ou m\'intégrer à votre équipe existante. Les conditions de licence sont fixées en amont.',
-    'services.commercial.i1':'Révision du brief &amp; moodboard','services.commercial.i2':'Tarifs multi-jours disponibles','services.commercial.i4':'Post-production &amp; retouche','services.commercial.i5':'Licence commerciale complète',
-    'process.label':'Comment ça marche',
-    'process.s1.title':'Première prise de contact','process.s1.body':'Remplissez le formulaire de contact ou envoyez-moi un e-mail directement. Dites-moi globalement ce dont vous avez besoin — même une idée vague suffit pour commencer. Je vous répondrai dans les 24 heures.',
-    'process.s2.title':'Consultation','process.s2.body':'Un rapide appel pour discuter de ce dont vous avez besoin, où et quand. On abordera la logistique, le rendu souhaité et le budget. Sans engagement — si ça ne correspond pas à l\'un ou l\'autre, pas de problème.',
-    'process.s3.title':'Proposition &amp; réservation','process.s3.body':'Je vous envoie une courte proposition avec le périmètre, ce qui est inclus, le calendrier et le tarif. Un acompte réserve la date. Les documents sont simples — un accord d\'une page en langage clair.',
-    'process.s4.title':'La séance','process.s4.body':'J\'arrive à l\'heure, je fais mon travail sans me mettre en avant. Pour les événements, je reste jusqu\'à la fin. Pour les portraits et travaux commerciaux, je signale si quelque chose ne fonctionne pas pour qu\'on puisse ajuster sur place.',
-    'process.s5.title':'Livraison','process.s5.body':'Photos retouchées livrées via une galerie privée en ligne, généralement sous 2–3 semaines. Vous recevez tout en haute résolution avec une licence d\'impression. Les travaux sportifs et éditoriaux peuvent être livrés en 48h si nécessaire.',
-    'contact.label':'Nous contacter','contact.headline':'PRENDRE<br>CONTACT',
-    'contact.avail.label':'Disponibilité','contact.avail.val':'Réservations ouvertes pour 2026–2027',
-    'contact.base.label':'Base','contact.base.sub':'Disponible partout dans le monde',
-    'contact.response.label':'Délai de réponse','contact.response.val':'Sous 24 heures',
-    'contact.form.fname':'Prénom','contact.form.lname':'Nom','contact.form.email':'Adresse e-mail',
-    'contact.form.select':'— Sélectionner un service','contact.form.other':'Autre',
-    'contact.form.message':'Votre message','contact.form.submit':'Envoyer la demande',
-    'contact.form.note':'Toutes les demandes reçoivent une réponse personnelle.',
-    'gallery.note':'Plus d\'exemples disponibles sur demande.','gallery.view':'Voir +',
-    'footer.copy':'© 2026 Mann Photography. Tous droits réservés. Montréal.',
-  }
-};
-
-let currentLang = 'en';
-const typewriterPhrases = {
-  en: ['good photos, no fuss.','show up, get the shot.','real moments, kept forever.','freezing the peak moment.','straightforward. reliable. sharp.','photos you\'ll actually use.'],
-  fr: ['de bonnes photos, sans chichi.','présent, efficace, précis.','des vrais moments, pour toujours.','figer l\'instant décisif.','simple. fiable. net.','des photos que vous utiliserez vraiment.']
-};
-
-function applyLang(lang) {
-  const t = translations[lang];
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (t[key] !== undefined) el.innerHTML = t[key];
-  });
-  // update scramble data-text attrs too
-  document.querySelectorAll('[data-i18n].scramble').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (t[key]) el.setAttribute('data-text', t[key]);
-  });
-  // swap typewriter phrases
-  phrases.length = 0;
-  typewriterPhrases[lang].forEach(p => phrases.push(p));
-  pi = 0; ci = 0; deleting = false;
-}
-
-document.getElementById('lang-toggle').addEventListener('click', () => {
-  currentLang = currentLang === 'en' ? 'fr' : 'en';
-  const btn = document.getElementById('lang-toggle');
-  btn.textContent = currentLang === 'en' ? 'FR' : 'EN';
-  btn.classList.toggle('active', currentLang === 'fr');
-  applyLang(currentLang);
 });
-
-
-// ── LIGHTBOX ──
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightbox-img');
-let lightboxImages = [];
-let lightboxIndex = 0;
-
-function openLightbox(imgs, index) {
-  lightboxImages = imgs;
-  lightboxIndex = index;
-  lightboxImg.src = imgs[index];
-  lightbox.classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-function closeLightbox() {
-  lightbox.classList.remove('open');
-  document.body.style.overflow = '';
-}
-function showNext() {
-  lightboxIndex = (lightboxIndex + 1) % lightboxImages.length;
-  lightboxImg.src = lightboxImages[lightboxIndex];
-}
-function showPrev() {
-  lightboxIndex = (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length;
-  lightboxImg.src = lightboxImages[lightboxIndex];
-}
-
-document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
-document.getElementById('lightbox-next').addEventListener('click', showNext);
-document.getElementById('lightbox-prev').addEventListener('click', showPrev);
-lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
-document.addEventListener('keydown', e => {
-  if (!lightbox.classList.contains('open')) return;
-  if (e.key === 'Escape') closeLightbox();
-  if (e.key === 'ArrowRight') showNext();
-  if (e.key === 'ArrowLeft') showPrev();
-});
-
-document.querySelectorAll('.tab-gallery').forEach(gallery => {
-  // galleries that already carry their own caveat line don't need the boilerplate
-  if (!gallery.querySelector('.gallery-grid') || gallery.querySelector('.gallery-header')) return;
-  const note = document.createElement('p');
-  note.className = 'gallery-note visible';
-  note.setAttribute('data-i18n', 'gallery.note');
-  note.textContent = 'More examples available on request.';
-  gallery.appendChild(note);
-});
-
-// ── WORDMARK ──
-// The sticky wordmark pins at whatever height the hero's own heading sits at, so
-// the two read as one object: measure the ghost heading once the fonts are in,
-// and hand the figure to CSS.
-(() => {
-  const field = document.getElementById('markfield');
-  const ghost = document.querySelector('.hero-title-main.is-ghost');
-  if (!field || !ghost) return;
-  // the ghost's distance from the field's top does not depend on scroll position
-  const measure = () => {
-    const top = ghost.getBoundingClientRect().top - field.getBoundingClientRect().top;
-    field.style.setProperty('--mark-top', Math.round(top) + 'px');
-  };
-  // Measuring once is not enough: the display face lands after first paint and
-  // relays the hero, moving the heading ~100px. ResizeObserver alone will not
-  // catch it — the heading *moves* rather than resizes, and now that the
-  // typewriter line is reserved nothing around it resizes either — so the font
-  // and load events are the real signals. The observer stays for viewport
-  // changes. Writing --mark-top only sets a sticky offset, so none of this can
-  // feed back into layout.
-  // The wordmark rides over the hero photograph until the gold rule climbs past
-  // it; from there down it sits behind the imagery, which is where it stays for
-  // the whole gallery.
-  const rule = document.querySelector('.hero-bottom');
-  const sticky = document.querySelector('.mark-sticky');
-  if (rule && sticky) {
-    let queued = false;
-    const depth = () => {
-      queued = false;
-      measure();            // cheap, and keeps the pin true after any late reflow
-      sticky.classList.toggle('is-behind',
-        sticky.getBoundingClientRect().top >= rule.getBoundingClientRect().top);
-    };
-    addEventListener('scroll', () => {
-      if (!queued) { queued = true; requestAnimationFrame(depth); }
-    }, {passive: true});
-    addEventListener('resize', () => { if (!queued) { queued = true; requestAnimationFrame(depth); } }, {passive: true});
-    depth();
-  }
-
-  // The heading does not jump once and settle — it drifts ~100px over the first
-  // ~800ms as the three display faces land one after another, each reflowing the
-  // hero's text. There is no single event at the end of that, and ResizeObserver
-  // reports none of it (the heading moves rather than resizes), so the honest
-  // thing is to keep measuring until it stops: a bounded rAF settle loop, then
-  // scroll and resize keep it true. Two rect reads a frame for a second or so.
-  let settleUntil = 0;
-  let settling = false;
-  const settle = () => {
-    measure();
-    if (performance.now() < settleUntil) requestAnimationFrame(settle);
-    else settling = false;
-  };
-  const resettle = ms => {
-    settleUntil = performance.now() + ms;
-    if (!settling) { settling = true; requestAnimationFrame(settle); }
-  };
-  measure();
-  resettle(3000);
-  addEventListener('load', () => resettle(600));
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => resettle(400));
-  addEventListener('resize', () => resettle(400), {passive: true});
-})();
-
-// ── WORK ──
-// The figures are dealt round-robin into however many columns the breakpoint
-// asks for, so a column is a real element that can be offset and the prints keep
-// their own heights. Filtering hides figures and deals again, which keeps the
-// columns balanced instead of leaving one of them stranded.
-(() => {
-  const cols = document.querySelector('.work-cols');
-  if (!cols) return;
-  const items = Array.from(cols.querySelectorAll('.work-item'));
-  if (!items.length) return;
-  const buttons = Array.from(document.querySelectorAll('.work-f[data-f]'));
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let filter = 'all';
-
-  const colCount = () =>
-    Math.max(1, parseInt(getComputedStyle(cols).getPropertyValue('--work-cols')) || 4);
-
-  const deal = () => {
-    const n = colCount();
-    const shown = items.filter(el => filter === 'all' || el.dataset.cat === filter);
-    items.forEach(el => { el.hidden = !shown.includes(el); });
-
-    cols.textContent = '';
-    const lanes = [];
-    for (let i = 0; i < n; i++) {
-      const lane = document.createElement('div');
-      lane.className = 'work-col';
-      cols.appendChild(lane);
-      lanes.push(lane);
-    }
-    shown.forEach((el, i) => lanes[i % n].appendChild(el));
-  };
-
-  const setFilter = next => {
-    if (next === filter) return;
-    filter = next;
-    buttons.forEach(b => {
-      const on = b.dataset.f === filter;
-      b.classList.toggle('is-on', on);
-      b.setAttribute('aria-pressed', String(on));
-    });
-    if (reduce.matches) { deal(); return; }
-    // fade the sheet out, swap it, fade it back — a reflow this large reads
-    // better as a change of sheet than as every print flying to a new place
-    cols.classList.add('is-swapping');
-    setTimeout(() => {
-      deal();
-      requestAnimationFrame(() => cols.classList.remove('is-swapping'));
-    }, 340);
-  };
-
-  buttons.forEach(b => b.addEventListener('click', () => setFilter(b.dataset.f)));
-
-  // The generic lightbox wiring below takes every print in the group, which would
-  // arrow a visitor who filtered to Sport straight into an event photo. These
-  // handlers run first and hand it just what is on screen.
-  const srcOf = el => {
-    const im = el.querySelector('img');
-    if (im.currentSrc) return im.currentSrc;
-    const src = webpOK && el.querySelector('source[type="image/webp"]');
-    return src ? new URL(src.srcset, document.baseURI).href : im.src;
-  };
-  const openShown = el => {
-    const shown = items.filter(x => !x.hidden);
-    openLightbox(shown.map(srcOf), Math.max(0, shown.indexOf(el)));
-  };
-  items.forEach(el => {
-    el.addEventListener('click', e => { e.stopImmediatePropagation(); e.preventDefault(); openShown(el); });
-    el.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.stopImmediatePropagation(); e.preventDefault(); openShown(el); }
-    });
-  });
-
-  let lanes = colCount(), rt;
-  window.addEventListener('resize', () => {
-    clearTimeout(rt);
-    rt = setTimeout(() => { const n = colCount(); if (n !== lanes) { lanes = n; deal(); } }, 180);
-  }, {passive: true});
-
-  deal();
-})();
-
-// ── LIGHTBOX WIRING ──
-// Any container with data-lb-group turns its .js-lb frames into one set.
-const webpOK = document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp') === 0;
-document.querySelectorAll('[data-lb-group]').forEach(group => {
-  const frames = Array.from(group.querySelectorAll('.js-lb'));
-  const originals = frames.filter(f => f.dataset.clone === undefined);
-  if (!originals.length) return;
-  const srcOf = f => {
-    const im = f.querySelector('img');
-    if (im.currentSrc) return im.currentSrc;
-    // frames below the fold haven't picked a source yet — resolve it ourselves
-    const source = webpOK && f.querySelector('source[type="image/webp"]');
-    return source ? new URL(source.srcset, document.baseURI).href : im.src;
-  };
-
-  frames.forEach((frame, i) => {
-    const index = i % originals.length;
-    const open = () => openLightbox(originals.map(srcOf), index);
-    frame.addEventListener('click', open);
-    if (frame.dataset.clone !== undefined) return;
-    const img = frame.querySelector('img');
-    frame.setAttribute('role', 'button');
-    frame.setAttribute('tabindex', '0');
-    frame.setAttribute('aria-label', img && img.alt ? img.alt : 'View photograph');
-    frame.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
-    });
-  });
-});
-
 </script>
 </body>
 </html>
